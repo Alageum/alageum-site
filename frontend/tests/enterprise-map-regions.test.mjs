@@ -41,8 +41,8 @@ test('map includes factories and supplied offices without residential listings',
 
 test('new offices enable their regions and preserve same-site factory aliases', () => {
   assert.equal(mapRegions.filter(region => region.cities.length).length, 11);
-  assert.equal(locationsInCity('Астана').length, 2);
-  assert.equal(locationsInCity('Шымкент').length, 3);
+  assert.equal(locationsInCity('Астана').length, 1);
+  assert.equal(locationsInCity('Шымкент').length, 2);
   assert.equal(locationsInCity('Алматы').length, 3);
   assert.equal(locationsInCity('Актобе').length, 1);
   assert.deepEqual(mapRegions.find(region => region.name === 'Akmola Region').cities, ['astana']);

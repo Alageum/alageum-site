@@ -30,9 +30,10 @@ test('map city centres use attributed bounded geography, not factory coordinates
   assert.match(readFileSync('components/public/EnterpriseDirectory.js','utf8'), /не точные адреса заводов/);
 });
 test('regional directory contains unique official contacts and no invented manager promises', () => {
-  assert.equal(offices.length, 11); assert.equal(new Set(offices.map(item => item.city)).size, 11);
+  assert.equal(offices.length, 10); assert.equal(new Set(offices.map(item => item.city)).size, 10);
   for (const office of offices) { assert.match(office.email, /@alageum\.com$/); assert.match(office.tel, /^\+7\d{10}$/); }
-  assert.equal(offices.find(item => item.city === 'Алматы').tel, '+77710011411');
+  assert.equal(offices.find(item => item.city === 'Алматы').tel, '+77710050118');
+  assert.ok(!offices.some(item => item.city === 'Туркестан'));
 });
 test('corporate history has an official source for every event', () => {
   assert.deepEqual(companyHistory.map(item => item.year), ['1997','1999','2012','2021']);

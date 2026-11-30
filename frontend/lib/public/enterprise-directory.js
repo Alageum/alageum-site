@@ -1,5 +1,4 @@
-import { mapLocations, mapCities } from './enterprise-map-locations.js';
-import { offices } from './content.js';
+import { mapLocations, mapCities, salesOfficeLocations } from './enterprise-map-locations.js';
 import { engineeringOrganizations } from './engineering-organizations.js';
 
 // Navigation taxonomy supplied by the company, November 2026. Locations are
@@ -11,7 +10,6 @@ const added = (id, title, city, address, addressSource, extra = {}) => ({
   contact: { city, address, label: 'Адрес по открытому источнику' },
   addressSource, href: null, ...extra,
 });
-const salesCities = ['Астана', 'Алматы', 'Караганда', 'Усть-Каменогорск', 'Павлодар', 'Актау', 'Уральск', 'Актобе', 'Атырау'];
 const production = [
   existing('asia-trafo'), existing('ktz'), existing('utz'), existing('petz'),
   existing('batys-electric', 'Batys Electric'), existing('ural-electric'), existing('aemz'),
@@ -29,10 +27,7 @@ export const enterpriseDirectoryGroups = [
     ? added(item.id, 'КазНИПИ Энергия', 'Алматы', 'пр. Абылай хана, 58', 'https://energia.kz/ru/page/kontakty_2', { ...item, title: 'КазНИПИ Энергия', contact: { city: 'Алматы', address: 'пр. Абылай хана, 58', phone: '+7 727 355 18 88', tel: '+77273551888', email: 'info@energia.kz' } })
     : added(item.id, 'ПромЭнерго', 'Астана', 'ул. Сарайшык, 11, н. п. 7', 'https://procurement.gov.kz/ru/registry/show_supplier/96014', { ...item, title: 'ПромЭнерго' })) },
   { id: 'production', title: 'Производственные площадки', items: production },
-  { id: 'sales', title: 'Офисы продаж Alageum Sales', items: salesCities.map((city, index) => {
-    const contact = offices.find(item => item.city === city);
-    return { id: `sales-${index}`, title: `Филиал ТОО Alageum Sales г. ${city}`, short: city, city, kind: 'office', contact: { ...contact, label: 'Отдел продаж' }, description: '', capabilities: [], href: `https://2gis.kz/search/${encodeURIComponent(`${city} Alageum Sales ${contact.address}`)}` };
-  }) },
+  { id: 'sales', title: 'Офисы продаж Alageum Sales', items: salesOfficeLocations },
   { id: 'installation', title: 'Электромонтаж', items: [existing('elmo'), added('transformer-service', 'Alageum Transformer Service', 'Шымкент', 'ж. м. Тассай, 142/2', 'https://procurement.gov.kz/ru/registry/show_supplier/944944')] },
   { id: 'logistics', title: 'Логистика', items: [added('alageum-logistic', 'Alageum Logistic', 'Алматы', 'ул. Утеген батыра, 7/1', 'https://procurement.gov.kz/ru/registry/show_supplier/788656')] },
 ];
