@@ -1,0 +1,207 @@
+.timeline {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.archive {
+  position: sticky;
+  top: 100px;
+  min-width: 0;
+  padding: clamp(18px, 3vw, 38px);
+  background: #222527;
+  color: #fff;
+}
+
+.timeline .archiveYear {
+  color: #fff;
+  font-size: clamp(52px, 6.6vw, 110px);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.timeline .archiveLead {
+  max-width: 30ch;
+  margin-top: 14px;
+  color: #fff;
+}
+
+.timeline .archivePhoto {
+  margin-top: 24px;
+}
+
+.archivePhoto img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: cover;
+}
+
+.archivePhoto figcaption {
+  color: #d5d8da;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.events {
+  --year-width: 7.75rem;
+  --event-gap: 16px;
+  --event-inset: 36px;
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.events::before {
+  position: absolute;
+  inset: 0 auto 0 9px;
+  width: 1px;
+  background: #d2d7d9;
+  content: "";
+  pointer-events: none;
+}
+
+.events li {
+  margin: 0 0 0 22px;
+  border-top: 1px solid #d2d7d9;
+}
+
+.events li:last-child {
+  border-bottom: 1px solid #d2d7d9;
+}
+
+.milestone summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--year-width) minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: var(--event-gap);
+  min-height: 62px;
+  padding: 12px 12px 12px calc(var(--event-inset) - 22px);
+  list-style: none;
+  cursor: pointer;
+}
+
+.milestone summary::-webkit-details-marker {
+  display: none;
+}
+
+.milestone summary::before {
+  position: absolute;
+  top: 50%;
+  left: -17px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #78848a;
+  border-radius: 50%;
+  background: #fff;
+  transform: translateY(-50%);
+  content: "";
+}
+
+.milestone[open] summary::before,
+.milestone summary:hover::before {
+  border-color: #aa1424;
+  background: #aa1424;
+  box-shadow: 0 0 0 3px #f9e8eb;
+}
+
+.milestone summary:focus-visible {
+  outline: 2px solid #bf1829;
+  outline-offset: -2px;
+}
+
+.milestone[open],
+.milestone summary:hover {
+  background: #f0f2f4;
+}
+
+.year {
+  color: #aa1424;
+  font-size: clamp(16px, 1.7vw, 25px);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  display: grid;
+  gap: 4px;
+  color: #222527;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.label small {
+  justify-self: start;
+  padding: 3px 8px;
+  border: 1px solid #d2d7d9;
+  background: #fff;
+  color: #435057;
+  font-size: 0.75rem;
+}
+
+.indicator {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #9da5aa;
+  border-radius: 50%;
+  color: #343b40;
+}
+
+.indicator::before,
+.indicator::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 10px;
+  height: 1px;
+  background: currentColor;
+}
+
+.indicator::after {
+  transform: rotate(90deg);
+}
+
+.milestone[open] .indicator {
+  border-color: #aa1424;
+  background: #aa1424;
+  color: #fff;
+}
+
+.milestone[open] .indicator::after {
+  display: none;
+}
+
+.description {
+  padding: 0 16px 20px calc(var(--event-inset) - 22px + var(--year-width) + var(--event-gap));
+}
+
+.description p + p {
+  margin-top: 10px;
+}
+
+@media (max-width: 800px) {
+  .timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .archive {
+    position: static;
+  }
+
+  .events {
+    --year-width: 5.25rem;
+    --event-gap: 10px;
+    --event-inset: 28px;
+  }
+
+  .description {
+    padding-left: calc(var(--event-inset) - 22px + var(--event-gap));
+  }
+}

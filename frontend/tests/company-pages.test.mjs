@@ -35,9 +35,10 @@ test('regional directory contains unique official contacts and no invented manag
   assert.equal(offices.find(item => item.city === 'Алматы').tel, '+77710050118');
   assert.ok(!offices.some(item => item.city === 'Туркестан'));
 });
-test('corporate history has an official source for every event', () => {
-  assert.deepEqual(companyHistory.map(item => item.year), ['1997','1999','2012','2021']);
-  for (const item of companyHistory) assert.equal(new URL(item.source).hostname, 'alageum.com');
+test('corporate history includes all supplied periods and marks future plans', () => {
+  assert.deepEqual(companyHistory.map(item => item.year), ['1997','1999','2006','2009','2011','2012','2013–2014','2014','2016','2018','2019','2021','2022','2024–2026','2027–2030']);
+  for (const item of companyHistory) assert.ok(item.events.length && item.events.every(event => event.trim()));
+  assert.deepEqual(companyHistory.filter(item => item.planned).map(item => item.year), ['2027–2030']);
   assert.equal(projectStages.length, 4);
 });
 test('corporate pages use local verified assets, keep contact preparation truthful and link to live routes', () => {
@@ -47,5 +48,6 @@ test('corporate pages use local verified assets, keep contact preparation truthf
   assert.doesNotMatch(contact, /href="\/inquiry/);
   assert.ok(!contact.includes('<form')); assert.ok(!contact.includes('fetch('));
   const home = readFileSync('app/(site)/page.js','utf8');
-  assert.match(home, /1997/); assert.match(home, /getCorporatePhoto/); assert.match(home, /manufacturer/);
+  assert.match(readFileSync('components/public/StaticCompanyPage.js','utf8'), /Группа работает с 1997 года/);
+  assert.match(home, /getCorporatePhoto/); assert.match(home, /manufacturer/);
 });

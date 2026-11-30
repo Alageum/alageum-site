@@ -1,15 +1,11 @@
 import E from '@/components/locale/LocaleElement';
 import {Section,Source,Jump} from '../story/Story';
 import AwardGallery from './AwardGallery';
-import CorporatePhoto from '../CorporatePhoto';
-import {companyHistory} from '@/lib/public/company';
-import {storyPhotos} from '@/lib/public/story-photography';
+import HistoryExplorer from '../story/HistoryExplorer';
 const awardsSource='https://alageum.com/ru/kompaniya/dostizheniya';
 export default function CompanyHistory(){return <>
- <Section id="history" label="ИСТОРИЯ ГРУППЫ" title="История группы">
-  <CorporatePhoto photo={storyPhotos.history} className="company-archive-photo" sizes="90vw"/>
-  <ol className="company-milestones">{companyHistory.map(item=><li key={item.year}><time>{item.year}</time><E as="h3">{item.title}</E><E as="p">{item.text}</E><Source href={item.source}/></li>)}</ol>
-  <div className="company-history-context"><E as="p">Алматинский электромеханический завод основан в 1959 году и вошёл в группу в 1999 году.</E><Jump href="/manufacturers/aemz">История и специализация АЭМЗ</Jump><Source href="https://alageum.com/ru/predpriyatiya/too-aemz"/></div>
+ <Section id="history" title="История группы">
+  <HistoryExplorer />
  </Section>
  <Section id="achievements" tone="paper" title="Награды предприятий и основателя">
   <AwardGallery />
