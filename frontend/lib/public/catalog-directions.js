@@ -883,40 +883,37 @@ export const catalogEquipmentDirections = equipmentSections.map(section => ({
 // The navigation follows the equipment breakdown supplied by Alageum.
 export const catalogEquipmentGroups = [
   {
+    id: 'transformers',
     label: 'Силовые трансформаторы',
     items: [
       'oil-transformers-6-20', 'dry-transformers-6-20', 'oil-transformers-35', 'railway-transformers-27-5',
-      'concrete-heating-transformers', 'single-phase-transformers', 'instrument-transformers',
+      'concrete-heating-transformers', 'single-phase-transformers', 'instrument-transformers', 'furnace-transformers',
       'autotransformers-220-500', ['power-transformers', 'Силовые трансформаторы 110–500 кВ'], 'reactors',
     ],
   },
   {
+    id: 'substations',
     label: 'Комплектные трансформаторные подстанции (КТП)',
     items: [
       'outdoor-substations', 'urban-substations', 'industrial-substations', 'special-purpose-substations',
       'pole-substations', 'modular-substation-buildings', 'modular-substations', 'concrete-substations',
     ],
   },
-  { label: 'Комплектные распределительные устройства (КРУ)', items: ['indoor-fixed-switchgear', 'indoor-withdrawable-switchgear', 'outdoor-switchgear'] },
-  { label: 'Низковольтные комплектные устройства (НКУ)', items: ['low-voltage-04-assemblies'] },
-  { label: 'Релейная защита и автоматика', items: ['relay-control-cabinets'] },
-  { label: 'ОРУ с КТПБ(К)', items: ['oru-with-ktpb'] },
-  { label: 'Железнодорожная отрасль', items: ['railway-equipment'] },
-  { label: 'Рудодобывающая промышленность', items: ['mining-equipment'] },
-  { label: 'Нефтеперерабатывающая промышленность', items: ['oil-processing-equipment'] },
+  { id: 'kru', label: 'Комплектные распределительные устройства (КРУ)', items: ['indoor-fixed-switchgear', 'indoor-withdrawable-switchgear', 'outdoor-switchgear'] },
+  { id: 'nku', label: 'Низковольтные комплектные устройства (НКУ)', items: ['low-voltage-04-assemblies'] },
+  { id: 'control', label: 'Релейная защита и автоматика', items: ['relay-control-cabinets'] },
+  { id: 'oru', label: 'ОРУ с КТПБ(К)', items: ['oru-with-ktpb'] },
+  { id: 'railway', label: 'Железнодорожная отрасль', items: ['railway-equipment'] },
+  { id: 'mining', label: 'Рудодобывающая промышленность', items: ['mining-equipment'] },
+  { id: 'oil', label: 'Нефтеперерабатывающая промышленность', items: ['oil-processing-equipment'] },
   {
+    id: 'high-voltage',
     label: 'Высоковольтное распределительное оборудование',
-    items: ['gis-110-500', ['hv-oru', 'ОРУ 35–220 кВ'], ['hv-opu', 'ОПУ'], ['high-voltage-switching', 'Коммутационная аппаратура']],
+    items: ['gis-110-500', ['hv-oru', 'ОРУ 35–220 кВ'], ['hv-opu', 'ОПУ']],
   },
-  {
-    label: 'Другие разделы каталога',
-    items: [
-      'furnace-transformers', 'autotransformers', 'oil-dry-transformers', 'substations', 'high-voltage-switchgear',
-      'hv-kru', 'hv-zru', 'gis', 'low-voltage-switchgear', 'lv-assemblies', 'lv-power-cabinets',
-      'lv-special-cabinets', 'relay-protection', 'cable-systems', 'electrical-components',
-    ],
-  },
-].map(({ label, items }) => ({
+  { id: 'switching', label: 'Коммутационная аппаратура', items: [['high-voltage-switching', 'Коммутационная аппаратура']] },
+].map(({ id, label, items }) => ({
+  id,
   label,
   items: items.map(item => typeof item === 'string' ? { id: item } : { id: item[0], label: item[1] }),
 }));

@@ -8,8 +8,8 @@ import HomeContactForm from '@/components/public/HomeContactForm';
 import { catalogDirectionById, catalogDirectionHref, catalogEquipmentGroups } from '@/lib/public/catalog-directions';
 import styles from './designers.module.css';
 
-const groupIds = ['transformers', 'substations', 'kru', 'nku', 'control', 'oru', 'railway', 'mining', 'oil', 'high-voltage'];
-const groups = groupIds.map((id, i) => ({ id, title: catalogEquipmentGroups[i].label, items: catalogEquipmentGroups[i].items }));
+const groups = catalogEquipmentGroups.map(({ id, label, items }) => ({ id, title: label, items }));
+const priorityGroup = groups.find(group => group.id === 'high-voltage');
 const equipmentOptions = [...groups, { id: 'other', title: 'Другое оборудование' }].map(({ id, title }) => ({ id, title }));
 
 export default function DesignerWorkspace({ children }) {
@@ -25,7 +25,7 @@ export default function DesignerWorkspace({ children }) {
       </div>
       <div className={styles.equipment}>
         <E as="div" className={styles.equipmentNav} role="group" aria-label="Направления оборудования">
-          {[groups.at(-1), ...groups.slice(0, -1)].map(({ id, title }) => (
+          {[priorityGroup, ...groups.filter(group => group !== priorityGroup)].map(({ id, title }) => (
             <E as="button" type="button" key={id} aria-pressed={id === activeId} aria-controls="designer-equipment-panel" onClick={() => setActiveId(id)}>
               <E>{title}</E><CorporateArrow />
             </E>

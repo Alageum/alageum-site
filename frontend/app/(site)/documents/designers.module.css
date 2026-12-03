@@ -40,6 +40,9 @@
 }
 .sectionHeading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
 .sectionHeading h2 { margin: 0; font-size: clamp(24px, 3.5vw, 44px); line-height: 1.15; letter-spacing: -.025em; }
+.archiveLink { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--site-line); color: #a91626; font-size: 14px; }
+.archiveLink:hover { text-decoration: underline; }
+.archiveLink svg { flex-shrink: 0; }
 .lead, .note { max-width: 68ch; color: var(--site-muted); line-height: 1.55; }
 .equipment {
   display: grid;

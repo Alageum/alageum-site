@@ -1,4 +1,6 @@
 // Original questionnaires supplied by Alageum Electric.
+export const transformerQuestionnaireArchive = "/documents/questionnaires/transformers-35-110-kv.zip";
+
 export const designerQuestionnaires = [
   { id: "transformers", title: "Трансформаторы и автотрансформаторы", files: [
     ["АТДЦТН-125000/220", "atdctn-125000-220.docx"],

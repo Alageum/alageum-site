@@ -3,7 +3,7 @@ import Link from '@/components/locale/LocaleLink';
 import CorporateArrow from '@/components/public/CorporateArrow';
 import CorporatePhoto from '@/components/public/CorporatePhoto';
 import { documents } from '@/lib/public/content';
-import { designerQuestionnaires } from '@/lib/public/designer-questionnaires';
+import { designerQuestionnaires, transformerQuestionnaireArchive } from '@/lib/public/designer-questionnaires';
 import { getManufacturerPhoto } from '@/lib/public/photography';
 import '@/components/public/corporate-home.css';
 import DesignerWorkspace from './DesignerWorkspace';
@@ -46,7 +46,12 @@ export default function Documents() {
 
     <DesignerWorkspace>
       <section id="questionnaires" className={styles.section} aria-labelledby="designer-questionnaires">
-        <div className={styles.sectionHeading}><E as="h2" id="designer-questionnaires">Опросные листы</E></div>
+        <div className={styles.sectionHeading}>
+          <E as="h2" id="designer-questionnaires">Опросные листы</E>
+          <E as="a" className={styles.archiveLink} href={transformerQuestionnaireArchive} download>
+            <E>Скачать опросные листы 35–110 кВ</E><small>ZIP</small><CorporateArrow direction="down" />
+          </E>
+        </div>
         <E as="p" className={styles.lead}>Скачайте бланк для нужной модели и заполните параметры объекта.</E>
         <div className={styles.questionnaires}>
           {designerQuestionnaires.map(({ id, title, files }) => (
