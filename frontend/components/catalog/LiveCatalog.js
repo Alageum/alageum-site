@@ -1,7 +1,7 @@
 'use client';
 import { sourcePageUrl } from '@/lib/catalog/sources';
 import E from '@/components/locale/LocaleElement';
-import { useTranslate } from '@/components/locale/LocaleProvider';
+import { useLocale, useTranslate } from '@/components/locale/LocaleProvider';
 import LocalResourceAnchor from '@/components/locale/LocalResourceAnchor';
 import Link from '@/components/locale/LocaleLink';
 import { useEffect, useState } from 'react';
@@ -26,9 +26,10 @@ import { useApiSelection } from './ApiSelectionProvider';
 import { useUrlComparison } from './useUrlComparison';
 
 function useLiveProducts() {
+ const locale=useLocale();
  const [data,setData]=useState({status:'loading',items:[],error:''});
  const [attempt,setAttempt]=useState(0);
- useEffect(()=>{let active=true;loadApiCatalog().then(items=>{if(active)setData({status:'ready',items,error:''});}).catch(error=>{if(active)setData({status:'error',items:[],error:error.message});});return()=>{active=false;};},[attempt]);
+ useEffect(()=>{let active=true;loadApiCatalog({locale}).then(items=>{if(active)setData({status:'ready',items,error:''});}).catch(error=>{if(active)setData({status:'error',items:[],error:error.message});});return()=>{active=false;};},[attempt,locale]);
  return {...data,retry:()=>{setData({status:'loading',items:[],error:''});setAttempt(value=>value+1);}};
 }
 function LiveStatus({data}) {

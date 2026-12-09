@@ -4,7 +4,7 @@
   "info": {
     "singularName": "news-article",
     "pluralName": "news-articles",
-    "displayName": "Новости / News",
+    "displayName": "Новости",
     "description": "Новости сайта: черновик, редактирование и публикация."
   },
   "options": {
@@ -21,7 +21,6 @@
   "attributes": {
     "slug": {
       "type": "uid",
-      "required": true,
       "maxLength": 160,
       "targetField": "title"
     },
@@ -71,6 +70,12 @@
       "allowedTypes": [
         "images"
       ]
+    },
+    "translations": {
+      "type": "component",
+      "component": "editorial.news-translation",
+      "repeatable": true,
+      "max": 4
     },
     "cover_alt": {
       "type": "string",

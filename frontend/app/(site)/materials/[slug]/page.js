@@ -1,10 +1,12 @@
 import { localResourceHref } from '@/lib/public/localResources';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import E from '@/components/locale/LocaleElement';
 import Image from '@/components/locale/LocaleImage';
 import index from '@/lib/public/materials-index.json';
 import { translateArchiveText as translateText } from '@/lib/i18n/archive';
 import { localizeMaterial } from '@/lib/public/material-localization';
+import { archivedNewsSlug } from '@/lib/public/news';
+import { newsSource } from '@/lib/api/newsServer';
 import './materials.css';
 import { Story, Hero, Jump } from '@/components/public/story/Story';
 
@@ -20,7 +22,10 @@ export async function generateMetadata({ params }) {
 
 export default async function Material({ params }) {
   const { slug, locale = 'ru' } = await params;
-  if (!index.items.some(item => item.id === slug)) notFound();
+  const entry = index.items.find(item => item.id === slug);
+  if (!entry) notFound();
+  const newsSlug = archivedNewsSlug(entry);
+  if (newsSlug && locale === 'ru' && newsSource() === 'api') redirect(`/news/${newsSlug}`);
   const source = (await import(`@/lib/public/materials/${slug}.json`)).default;
   // Apply source-dependent visibility before translating a document title.
   const blocks = source.blocks.filter(block => !source.attachments?.some(file =>

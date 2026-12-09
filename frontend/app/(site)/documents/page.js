@@ -2,8 +2,8 @@ import E from '@/components/locale/LocaleElement';
 import Link from '@/components/locale/LocaleLink';
 import CorporateArrow from '@/components/public/CorporateArrow';
 import CorporatePhoto from '@/components/public/CorporatePhoto';
-import { documents } from '@/lib/public/content';
-import { designerQuestionnaires, transformerQuestionnaireArchive } from '@/lib/public/designer-questionnaires';
+import { designerCatalogues, designerQuestionnaires, transformerQuestionnaireArchive } from '@/lib/public/designer-questionnaires';
+import { loadSiteSection } from '@/lib/api/siteEditorServer';
 import { getManufacturerPhoto } from '@/lib/public/photography';
 import '@/components/public/corporate-home.css';
 import DesignerWorkspace from './DesignerWorkspace';
@@ -14,13 +14,23 @@ export const metadata = {
   description: 'Опросные листы, технические каталоги и запрос документации на оборудование Alageum Electric.',
 };
 
-const catalogues = [
-  { title: 'Каталог трансформаторов', description: 'Печатное техническое издание · 187 страниц', href: '/documents/transformers-2026-print.pdf' },
-  { title: 'Каталог подстанций и шкафных конструкций', description: 'Печатное техническое издание · 104 страницы', href: '/documents/substations-local-edition.pdf' },
-  ...documents.filter(item => item.format === 'PDF'),
-];
+function formatOf(href) {
+  return new URL(href, 'http://localhost').pathname.split('.').at(-1).toUpperCase();
+}
 
-export default function Documents() {
+export default async function Documents({ params }) {
+  const records = await loadSiteSection('documents', (await params)?.locale);
+  const questionnaires = designerQuestionnaires.map(({ id, title, files }) => ({
+    id, title, files: records === null
+      ? files.map(([name, file]) => [name, `/documents/questionnaires/${file}`])
+      : records.filter(item => item.group === title).map(item => [item.title, item.file_url]),
+  })).filter(group => group.files.length);
+  const catalogues = records === null ? designerCatalogues : records
+    .filter(item => item.group === 'Каталоги и список поставок')
+    .map(item => ({ ...item, href: item.file_url }));
+  const archives = records === null
+    ? [{ title: 'Скачать опросные листы 35–110 кВ', file_url: transformerQuestionnaireArchive }]
+    : records.filter(item => item.group === 'Архив опросных листов');
   return <div className={`site-container ${styles.page}`}>
     <header className={styles.hero}>
       <div className={styles.heroCopy}>
@@ -48,21 +58,21 @@ export default function Documents() {
       <section id="questionnaires" className={styles.section} aria-labelledby="designer-questionnaires">
         <div className={styles.sectionHeading}>
           <E as="h2" id="designer-questionnaires">Опросные листы</E>
-          <E as="a" className={styles.archiveLink} href={transformerQuestionnaireArchive} download>
-            <E>Скачать опросные листы 35–110 кВ</E><small>ZIP</small><CorporateArrow direction="down" />
-          </E>
+          {archives.map(archive => <E key={archive.file_url} as="a" className={styles.archiveLink} href={archive.file_url} download>
+            <E>{archive.title}</E><small>{formatOf(archive.file_url)}</small><CorporateArrow direction="down" />
+          </E>)}
         </div>
         <E as="p" className={styles.lead}>Скачайте бланк для нужной модели и заполните параметры объекта.</E>
         <div className={styles.questionnaires}>
-          {designerQuestionnaires.map(({ id, title, files }) => (
+          {questionnaires.map(({ id, title, files }) => (
             <details key={id} className={styles.questionnaireGroup}>
               <summary><E>{title}</E><span className={styles.count}>{files.length}</span><span className={styles.chevron} aria-hidden="true" /></summary>
               <ul className={styles.files}>
                 {files.map(([name, file]) => (
                   <li key={file}>
                     <E>{name}</E>
-                    <E as="a" href={`/documents/questionnaires/${file}`} download aria-label={`Скачать опросный лист ${name}`}>
-                      <E as="small">{file.split('.').at(-1).toUpperCase()}</E><CorporateArrow direction="down" />
+                    <E as="a" href={file} download aria-label={`Скачать опросный лист ${name}`}>
+                      <E as="small">{formatOf(file)}</E><CorporateArrow direction="down" />
                     </E>
                   </li>
                 ))}
@@ -77,7 +87,7 @@ export default function Documents() {
         <ul className={styles.files}>
           {catalogues.map(file => <li key={file.href}>
             <div><E as="h3">{file.title}</E><E as="p">{file.description}</E></div>
-            <E as="a" href={file.href} target="_blank" rel="noopener noreferrer" aria-label={`${file.title} (PDF)`}><E as="small">PDF</E><CorporateArrow /></E>
+            <E as="a" href={file.href} target="_blank" rel="noopener noreferrer" aria-label={`${file.title} (${formatOf(file.href)})`}><E as="small">{formatOf(file.href)}</E><CorporateArrow /></E>
           </li>)}
         </ul>
         <E as="p" className={styles.note}>Габариты, схемы и комплектация зависят от исполнения. Для рабочей документации запросите чертежи по параметрам вашего проекта.</E>

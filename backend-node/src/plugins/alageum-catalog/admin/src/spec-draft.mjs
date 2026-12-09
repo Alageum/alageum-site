@@ -3,15 +3,15 @@ import Decimal from "decimal.js";
 // The form never interprets source strings as numbers or invents absent values.
 // Draft cells keep unfinished input separate from the existing v1 JSON contract.
 export const scalarFields = [
-  ["power", "Power", "number"],
-  ["voltage", "Voltage", "text"],
-  ["voltageUnit", "Voltage unit", "text"],
-  ["cooling", "Cooling", "text"],
-  ["installation", "Installation", "text"],
-  ["subtype", "Equipment subtype", "text"],
-  ["manufacturer", "Manufacturer", "text"],
-  ["series", "Series", "text"],
-  ["isOrderableSku", "Orderable SKU", "boolean"],
+  ["power", "Мощность", "number"],
+  ["voltage", "Напряжение", "text"],
+  ["voltageUnit", "Единица напряжения", "text"],
+  ["cooling", "Охлаждение", "text"],
+  ["installation", "Установка", "text"],
+  ["subtype", "Тип оборудования", "text"],
+  ["manufacturer", "Производитель", "text"],
+  ["series", "Серия", "text"],
+  ["isOrderableSku", "Доступно для заказа", "boolean"],
 ];
 export const categoryPriorities = {
   transformers: ["power", "voltage", "voltageUnit", "cooling"],

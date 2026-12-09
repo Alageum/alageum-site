@@ -12,15 +12,15 @@ export const liveHref = id => `/catalog/${encodeURIComponent(id)}?source=api`;
 export const safeSourceUrl = url => typeof url === 'string' && /^https?:\/\//i.test(url) ? url : null;
 const text = value => typeof value === 'string' || typeof value === 'number' ? value : null;
 const normalizeSpecRows = value => Array.isArray(value) ? value.filter(row => row && typeof row === 'object').map(row => ({ label: String(row.label || ''), value: String(text(row.value) ?? '—'), unit: String(row.unit || ''), page: Number.isInteger(row.page) ? row.page : null })) : [];
-export function normalizeApiProduct(product) {
+export function normalizeApiProduct(product, locale = 'ru') {
  const specs = product.specs || {}, provenance = product.provenance || {};
  const technicalSpecs = normalizeSpecRows(specs.technicalSpecs);
  const sourceImage = selectApiProductImage(null, product.media, null);
  const image = selectApiProductImage(product.public_key || product.id, product.media, product.id);
  return {
   id: product.public_key || product.id, databaseId: product.id, slug: product.slug,
-  name: product.translations?.ru?.name || product.translations?.en?.name || product.slug,
-  description: product.translations?.ru?.description || product.translations?.en?.description || '',
+  name: product.translations?.[locale]?.name || product.translations?.ru?.name || product.translations?.en?.name || product.slug,
+  description: product.translations?.[locale]?.description || product.translations?.ru?.description || product.translations?.en?.description || '',
   category: product.category_public_key || '', sku: product.sku, source: 'api',
   price: product.price, currency: product.currency, price_mode: product.price_mode, version: product.version, comparable: product.comparable,
   ...Object.fromEntries(['designation','execution','productKind','sourceRecordType','power','voltage','voltageUnit','cooling','installation','subtype','manufacturer','recordKind','recordType','series','familyId','familyName'].map(key => [key,text(specs[key])])),
@@ -40,8 +40,8 @@ export function normalizeApiProduct(product) {
 }
 // Facet metadata belongs to the catalog listing. Keep the shared product
 // representation stable for evidence checks, selection and quote consumers.
-export function normalizeApiCatalogProduct(product) {
- const record = normalizeApiProduct(product);
+export function normalizeApiCatalogProduct(product, locale) {
+ const record = normalizeApiProduct(product, locale);
  const specs = product.specs || {};
  const manufacturers = Array.isArray(specs.manufacturers)
   ? specs.manufacturers.filter(value => typeof value === 'string' && value.trim()) : [];

@@ -1,5 +1,12 @@
 // Original questionnaires supplied by Alageum Electric.
+import { documents } from './content.js';
+
 export const transformerQuestionnaireArchive = "/documents/questionnaires/transformers-35-110-kv.zip";
+export const designerCatalogues = [
+  { title: 'Каталог трансформаторов', description: 'Печатное техническое издание · 187 страниц', href: '/documents/transformers-2026-print.pdf' },
+  { title: 'Каталог подстанций и шкафных конструкций', description: 'Печатное техническое издание · 104 страницы', href: '/documents/substations-local-edition.pdf' },
+  ...documents.filter(item => item.format === 'PDF'),
+];
 
 export const designerQuestionnaires = [
   { id: "transformers", title: "Трансформаторы и автотрансформаторы", files: [

@@ -4,7 +4,9 @@ import {getManufacturerPhoto} from '@/lib/public/photography';
 import {storyPhotos} from '@/lib/public/story-photography';
 import {getProjectPhoto} from '@/lib/public/photography';
 import Link from "@/components/locale/LocaleLink";
-import { activityDirections } from '@/lib/public/activity-directions';
+import { editorialActivities } from '@/lib/public/site-editor-content';
+import { editorialPhoto } from '@/lib/public/site-editor-media';
+import { loadSiteSection } from '@/lib/api/siteEditorServer';
 import { projectStages } from '@/lib/public/company';
 import {localSourceHref} from '@/lib/public/localResources';
 import SectionEyebrow from './SectionEyebrow';
@@ -13,16 +15,17 @@ export function SectionHeading({ number, label, title, href, link, newTab = fals
   return <LocaleElement as="div" className="corp-section-heading"><LocaleElement as="div">{label && <SectionEyebrow number={number} label={label} />}<LocaleElement as="h2">{title}</LocaleElement></LocaleElement>{href && <Link className="site-text-link" href={href} target={newTab ? "_blank" : undefined} rel={newTab ? "noopener noreferrer" : undefined}>{link} <CorporateArrow /></Link>}</LocaleElement>;
 }
 const stagePhotos = { '01': storyPhotos.asiaEngineering, '02': getManufacturerPhoto('aemz'), '03': getProjectPhoto('petropavlovsk'), '04': storyPhotos.ktzProducts };
-export function ProjectStages() {
-  const illustrated = activityDirections.filter(item => item.stage !== undefined);
-  const additional = activityDirections.filter(item => item.stage === undefined);
+export async function ProjectStages({ locale }) {
+  const activityDirections = editorialActivities(await loadSiteSection('activities', locale));
+  const illustrated = activityDirections.filter(item => item.stage !== undefined || item.description || item.photo);
+  const additional = activityDirections.filter(item => !illustrated.includes(item));
 
   return (
     <>
       <ul className="corp-stages activity-stages">
-        {illustrated.map(({ id, title, stage: stageIndex }) => {
+        {illustrated.map(({ id, title, stage: stageIndex, description, link, photo: uploaded }) => {
           const stage = projectStages[stageIndex];
-          const photo = stagePhotos[stage.number];
+          const photo = editorialPhoto(uploaded, title) || stagePhotos[stage?.number];
           return (
             <li key={id}>
               {photo && (
@@ -34,9 +37,9 @@ export function ProjectStages() {
                 </>
               )}
               <LocaleElement as="h3">{title}</LocaleElement>
-              <LocaleElement as="p">{stage.text}</LocaleElement>
+              <LocaleElement as="p">{description || stage?.text}</LocaleElement>
               {stage?.period && <Link href={localSourceHref(stage.source)} className="site-metadata">{stage.period}</Link>}
-              <Link href={stage.href} aria-label={title} className="corp-stage-link"><CorporateArrow /></Link>
+              <Link href={link || stage?.href || `/directions#${id}`} aria-label={title} className="corp-stage-link"><CorporateArrow /></Link>
             </li>
           );
         })}

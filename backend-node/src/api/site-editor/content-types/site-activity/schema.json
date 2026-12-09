@@ -1,0 +1,51 @@
+{
+  "kind": "collectionType",
+  "collectionName": "alageum_site_activitys",
+  "info": {
+    "singularName": "site-activity",
+    "pluralName": "site-activitys",
+    "displayName": "Направления деятельности"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "maxLength": 160
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 240,
+      "required": true
+    },
+    "position": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 10000
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 2000
+    },
+    "link": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "translations": {
+      "type": "component",
+      "component": "editorial.site-translation",
+      "repeatable": true,
+      "max": 4
+    }
+  }
+}

@@ -4,7 +4,7 @@ import SelectionIndicator from '@/components/ui/SelectionIndicator';
 import QuickProductDetails from './QuickProductDetails';
 import ParametricFilters from './ParametricFilters';
 import { filterAdvancedProducts as filterProducts, advancedFacetKeys, hasProduct3D, hasProductPhoto, readFacetSelection } from '@/lib/catalog/advancedQuery';
-import { useTranslate } from '@/components/locale/LocaleProvider';
+import { useLocale, useTranslate } from '@/components/locale/LocaleProvider';
 import './ParametricCatalog.css';
 import { isApiCatalog } from '@/lib/catalog/apiData';
 import { catalogPrice } from '@/lib/catalog/admin';
@@ -40,6 +40,7 @@ const demoFacets = [
 export default function Catalog() {
   const router = useRouter();
   const tx = useTranslate();
+  const locale = useLocale();
   const [categorySearch, setCategorySearch] = useState('');
   const [compact, setCompact] = useState(true);
   const pathname = usePathname();
@@ -61,9 +62,9 @@ export default function Catalog() {
   useEffect(() => {
     if (!apiMode) return;
     let active = true;
-    loadApiCatalog({ withFilters: true }).then((items) => {if (active) setRemote({ items, status: 'ready', error: '' });}).catch((error) => {if (active) setRemote({ items: [], status: 'error', error: error.message });});
+    loadApiCatalog({ withFilters: true, locale }).then((items) => {if (active) setRemote({ items, status: 'ready', error: '' });}).catch((error) => {if (active) setRemote({ items: [], status: 'error', error: error.message });});
     return () => {active = false;};
-  }, [apiMode, retry]);
+  }, [apiMode, retry, locale]);
   const products = apiMode ? remote.items : demoMode ? demoProducts : officialProducts;
   const availableMedia = useMemo(() => {
     if (!apiMode) return mediaOptions;

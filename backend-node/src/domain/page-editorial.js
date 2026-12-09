@@ -57,11 +57,21 @@ function editorialMiddleware(strapi, recordAudit = audit, options = {}) {
         // every supplied Page field after locking fresh grants, never silently
         // accept a partially sanitized write after authority changes.
         const input = Object.fromEntries(fields.filter(field => Object.hasOwn(context.params.data || {}, field)).map(field => [field, context.params.data[field]]));
-        for (const field of Object.keys(input)) if (!checker.can[action](draft, field)) throw new errors.ForbiddenError(`Page field permission required: ${field}`);
+        for (const field of Object.keys(input)) {
+          const attribute = strapi.contentType(model)?.attributes[field];
+          const component = attribute?.type === "component" ? strapi.components[attribute.component] : null;
+          // Native roles grant component leaves, not the parent container.
+          // Require all leaves because replacing a component can remove fields.
+          const paths = component ? Object.keys(component.attributes).map(name => `${field}.${name}`) : [field];
+          if (paths.some(path => !checker.can[action](draft, path))) throw new errors.ForbiddenError(`Permissions required for: ${field}`);
+        }
         await checker.validateInput(`plugin::content-manager.explorer.${action}`, input, draft);
       }
       if (["create", "update", "publish"].includes(context.action)) {
-        try { validate({ locale_code: "ru", ...draft, ...context.params.data }); }
+        try {
+          if (options.prepare) await options.prepare(context, draft);
+          validate({ locale_code: "ru", ...draft, ...context.params.data });
+        }
         catch (error) { throw new errors.ValidationError(error.message); }
       }
       const result = await next();

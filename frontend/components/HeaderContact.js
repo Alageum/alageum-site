@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 import E from '@/components/locale/LocaleElement';
-
-const contacts = [
-  { text: '+7 771 005 22 22', href: 'tel:+77710052222', label: 'Позвонить в отдел продаж: +7 771 005 22 22' },
-  { text: 'sales@alageum.com', href: 'mailto:sales@alageum.com', label: 'Написать в отдел продаж: sales@alageum.com' },
-];
+import { useSalesContact } from '@/components/public/EditorialSalesContact';
 
 export default function HeaderContact() {
+  const sales = useSalesContact();
+  const contacts = [
+    { text: sales.phone, href: `tel:${sales.tel}`, label: `Позвонить в отдел продаж: ${sales.phone}` },
+    { text: sales.email, href: `mailto:${sales.email}`, label: `Написать в отдел продаж: ${sales.email}` },
+  ];
   const [index, setIndex] = useState(0);
   const linkRef = useRef(null);
 
@@ -22,7 +23,7 @@ export default function HeaderContact() {
       timer = window.setInterval(() => {
         // Keep the destination stable while someone is about to use the link.
         if (!linkRef.current?.matches(':hover, :focus-within')) {
-          setIndex(previous => (previous + 1) % contacts.length);
+          setIndex(previous => 1 - previous);
         }
       }, 2000);
     }

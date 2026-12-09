@@ -31,6 +31,6 @@ test('live outages and malformed responses never fall back to bundled archive', 
 test('static preview is explicit and never connects to backend', async () => {
   assert.equal(newsSource({ ALAGEUM_PUBLIC_ONLY: '1' }), 'static'); assert.equal(newsSource({}), 'api');
   const result = await loadNews('ru', 1, 3, { env: { NEWS_SOURCE: 'static' }, fetchImpl() { assert.fail('No network'); }, connectionImpl() { assert.fail('No request-time API'); } });
-  assert.equal(result.data.length, 3); assert.equal(result.pagination.total, 3);
+  assert.equal(result.data.length, 3); assert.equal(result.pagination.total, 4);
   assert.throws(() => newsSource({ ALAGEUM_PUBLIC_ONLY: '1', NEWS_SOURCE: 'api' }));
 });

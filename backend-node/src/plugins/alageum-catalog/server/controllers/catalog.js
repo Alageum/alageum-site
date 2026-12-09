@@ -1,5 +1,6 @@
 "use strict";
 const { AppError } = require("../../../../domain/errors");
+const { randomUUID } = require("node:crypto");
 module.exports = ({ strapi }) => {
   const handler =
     (method, ...args) =>
@@ -24,7 +25,14 @@ module.exports = ({ strapi }) => {
     list: handler("list", true),
     get: handler("get", true),
     categories: handler("categoryList", true),
-    create: handler("create"),
+    create: async ctx => {
+      const data = ctx.request.body;
+      if (data && typeof data === "object" && !Array.isArray(data) && data.public_key === undefined && data.slug === undefined) {
+        const key = `equipment-${randomUUID()}`;
+        ctx.request.body = { ...data, public_key: key, slug: key };
+      }
+      await handler("create")(ctx);
+    },
     update: handler("update"),
     hide: handler("update", "hide"),
     restore: handler("update", "restore"),

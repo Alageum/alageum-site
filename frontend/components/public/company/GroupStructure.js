@@ -10,7 +10,7 @@ const directions=[
  {id:'engineering',label:'СТРОИТЕЛЬСТВО И МОНТАЖ',title:'Инжиниринг и строительство',text:'Проектирование, строительство, электромонтаж и пусконаладка энергообъектов.',plants:[['Электромонтаж','elmo']],href:'/manufacturers/elmo',action:'Об «Электромонтаже»'},
 ];
 function DirectionIcon({id}){return <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">{id==='transformers'?<><path d="M9 10v28m30-28v28M15 12c10 0 10 8 0 8 10 0 10 8 0 8 10 0 10 8 0 8m18-24c-10 0-10 8 0 8-10 0-10 8 0 8-10 0-10 8 0 8M23 8v32m3-32v32"/></>:id==='distribution'?<><path d="M6 10h36v30H6zM18 10v30m12-30v30M12 5v5m12-5v5m12-5v5M10 18h4m8 0h4m8 0h4M12 25v6m12-6v6m12-6v6"/></>:<><path d="m24 5-9 36m9-36 9 36M12 15h24M9 24h30M18 15l12 9-12 11h12M15 41h18M5 15h7m24 0h7M5 24h4m30 0h4"/></>}</svg>;}
-export default function GroupStructure(){return <GroupStructureMotion>
+export default function GroupStructure({ locations }){return <GroupStructureMotion>
  <header className="grp-intro"><E as="p" className="grp-eyebrow">СТРУКТУРА ГРУППЫ</E><E as="h2" id="group-structure-title">Производство, проектирование и строительство</E></header>
  <div className="grp-network">
   <span>Alageum Electric</span>
@@ -21,7 +21,10 @@ export default function GroupStructure(){return <GroupStructureMotion>
  </div>
  <div className="grp-cards">{directions.map((item,index)=><article key={item.id} className="grp-card" style={{'--grp-order':index}}>
   <div className="grp-card-body"><div className="grp-card-caption"><span className="grp-icon"><DirectionIcon id={item.id}/></span><E>{item.label}</E></div><E as="h3">{item.title}</E><E as="p" className="grp-description">{item.text}</E>
-   <E as="ul" className="grp-plants" aria-label={item.title}>{item.plants.map(([name,id])=><li key={id}><Link href={`/manufacturers/${id}`}>{name}<span aria-hidden="true">↗</span></Link></li>)}</E>
+   <E as="ul" className="grp-plants" aria-label={item.title}>{item.plants.flatMap(([name,id])=>{
+    const location=locations?.find(record=>record.slug===id);
+    return locations&&!location?[]:[<li key={id}><Link href={`/manufacturers/${id}`}>{location?.short_name||name}<span aria-hidden="true">↗</span></Link></li>];
+   })}</E>
    <Link href={item.href} className="grp-direction-link"><E>{item.action}</E><span aria-hidden="true">↗</span></Link>
   </div>
  </article>)}</div>

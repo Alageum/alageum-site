@@ -8,6 +8,7 @@ import {careerFooterGroups} from '@/components/careers/navigation';
 import Image from '@/components/locale/LocaleImage';
 import Link from '@/components/locale/LocaleLink';
 import styles from './SiteFooter.module.css';
+import { useSalesContact } from '@/components/public/EditorialSalesContact';
 
 const homeLinks = [
   ['Компания', '/company'], ['Предприятия', '/manufacturers'], ['Каталог', '/catalog'], ['Контакты', '/contacts'],
@@ -39,6 +40,7 @@ const wording = {
 };
 
 export default function SiteFooter() {
+  const sales = useSalesContact();
   const pathname = usePathname();
   const area = ecosystemArea(pathname);
   const isCareer = area === 'careers';
@@ -61,9 +63,9 @@ export default function SiteFooter() {
         <div className={styles.contact}>
           <span className={styles.contactLabel}>{isCareer ? text.hr : text.contact}</span>
           <div className={styles.channels}>
-            {!isCareer && <a href="tel:+77710052222" className={styles.phone}>+7 771 005 22 22</a>}
-            <a href={isCareer ? 'mailto:cv@alageum.com' : 'mailto:sales@alageum.com'} className={isCareer ? styles.phone : styles.email}>
-              {isCareer ? 'cv@alageum.com' : 'sales@alageum.com'}<span aria-hidden="true">↗</span>
+            {!isCareer && <a href={`tel:${sales.tel}`} className={styles.phone}>{sales.phone}</a>}
+            <a href={`mailto:${isCareer ? 'cv@alageum.com' : sales.email}`} className={isCareer ? styles.phone : styles.email}>
+              {isCareer ? 'cv@alageum.com' : sales.email}<span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>

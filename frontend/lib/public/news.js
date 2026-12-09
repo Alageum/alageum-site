@@ -3,6 +3,14 @@ const fail = () => { throw new Error('Invalid published news response'); };
 const text = (value, max, nullable = false) => { if (nullable && value === null) return null; if (typeof value !== 'string' || value.length > max || (!nullable && !value.trim())) fail(); return value; };
 const stamp = value => { if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T/.test(value) || !Number.isFinite(Date.parse(value))) fail(); return value; };
 const cardFields = ['slug', 'title', 'locale_code', 'summary', 'topic', 'date', 'cover', 'published_at', 'updated_at'];
+
+export function archivedNewsSlug(item) {
+  const prefix = 'ru-novosti-';
+  if (!item.id.startsWith(prefix)) return null;
+  const original = item.url.split('/').at(-1);
+  return isPageRoute('ru', original) ? original : item.id.slice(prefix.length);
+}
+
 export function validateNewsArticle(value, { locale, slug, detail = true }) {
   if (!value || typeof value !== 'object' || Array.isArray(value) || !isPageRoute(locale, value.slug) || value.locale_code !== locale || (slug && value.slug !== slug)) fail();
   const fields = detail ? [...cardFields, 'body', 'seo_title', 'seo_description'] : cardFields;

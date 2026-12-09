@@ -44,7 +44,8 @@ test('corporate history includes all supplied periods and marks future plans', (
 test('corporate pages use local verified assets, keep contact preparation truthful and link to live routes', () => {
   for (const path of ['public/company/ktz-production.webp','public/company/aemz-engineers.webp']) assert.ok(existsSync(path));
   const contact = readFileSync('app/(site)/contacts/page.js','utf8');
-  assert.match(contact, /tel:\+77710052222/); assert.match(contact, /mailto:sales@alageum.com/);
+  assert.match(contact, /editorialSalesContact\(records\)/);
+  assert.match(contact, /tel:\$\{sales.tel\}/); assert.match(contact, /mailto:\$\{sales.email\}/);
   assert.doesNotMatch(contact, /href="\/inquiry/);
   assert.ok(!contact.includes('<form')); assert.ok(!contact.includes('fetch('));
   const home = readFileSync('app/(site)/page.js','utf8');

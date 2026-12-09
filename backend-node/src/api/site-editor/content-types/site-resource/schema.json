@@ -1,0 +1,57 @@
+{
+  "kind": "collectionType",
+  "collectionName": "alageum_site_resources",
+  "info": {
+    "singularName": "site-resource",
+    "pluralName": "site-resources",
+    "displayName": "Документы проектировщикам"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "maxLength": 160
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 240,
+      "required": true
+    },
+    "position": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 10000
+    },
+    "group": {
+      "type": "enumeration",
+      "enum": [
+        "Трансформаторы и автотрансформаторы",
+        "Трансформаторные подстанции",
+        "Распределительные устройства и панели",
+        "Блочно-модульные здания",
+        "Каталоги и список поставок",
+        "Архив опросных листов"
+      ],
+      "required": true
+    },
+    "file_url": {
+      "type": "customField",
+      "customField": "global::editorial-file",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 2000
+    },
+    "translations": {
+      "type": "component",
+      "component": "editorial.site-translation",
+      "repeatable": true,
+      "max": 4
+    }
+  }
+}

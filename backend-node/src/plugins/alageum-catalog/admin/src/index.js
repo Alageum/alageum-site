@@ -8,10 +8,10 @@ export default {
     app.addMenuLink({
       to: "plugins/alageum-catalog",
       icon: Icon,
-      intlLabel: { id: "alageum-catalog.name", defaultMessage: "ALAGEUM catalog" },
+      intlLabel: { id: "alageum-catalog.name", defaultMessage: "Оборудование" },
       Component: () => import("./pages/Catalog"),
       permissions: [{ action: "plugin::alageum-catalog.manage", subject: null }],
     });
-    app.registerPlugin({ id: "alageum-catalog", name: "ALAGEUM catalog" });
+    app.registerPlugin({ id: "alageum-catalog", name: "Оборудование" });
   },
 };

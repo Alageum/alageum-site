@@ -1,0 +1,60 @@
+{
+  "kind": "collectionType",
+  "collectionName": "alageum_site_awards",
+  "info": {
+    "singularName": "site-award",
+    "pluralName": "site-awards",
+    "displayName": "Награды"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "maxLength": 160
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 240,
+      "required": true
+    },
+    "position": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 10000
+    },
+    "group": {
+      "type": "enumeration",
+      "enum": [
+        "Кубки и награды",
+        "Дипломы и сертификаты",
+        "Другие награды"
+      ],
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 2000
+    },
+    "year": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "translations": {
+      "type": "component",
+      "component": "editorial.site-translation",
+      "repeatable": true,
+      "max": 4
+    }
+  }
+}

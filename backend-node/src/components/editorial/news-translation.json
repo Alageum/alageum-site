@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_editorial_news_translations",
+  "info": {
+    "displayName": "Перевод новости",
+    "description": "Выберите язык и заполните заголовок, анонс и текст."
+  },
+  "attributes": {
+    "language": {
+      "type": "enumeration",
+      "enum": ["RU", "KZ", "EN", "CN", "UZ"],
+      "required": true
+    },
+    "title": { "type": "string", "required": true, "maxLength": 240 },
+    "summary": { "type": "text", "required": true, "maxLength": 1200 },
+    "body": { "type": "blocks" },
+    "topic": { "type": "string", "maxLength": 120 },
+    "cover_alt": { "type": "string", "maxLength": 300 },
+    "seo_title": { "type": "string", "maxLength": 240 },
+    "seo_description": { "type": "text", "maxLength": 500 }
+  }
+}

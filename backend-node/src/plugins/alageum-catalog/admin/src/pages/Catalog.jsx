@@ -32,6 +32,7 @@ function Editor({ id, categories, token, onClose, onSaved }) {
   const [mediaOptionsLoading, setMediaOptionsLoading] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
   const [busy, setBusy] = useState(false);
+  const [language, setLanguage] = useState("ru");
   const active = useRef(true);
   const inFlight = useRef(false);
   const loadGeneration = useRef(0);
@@ -119,15 +120,15 @@ function Editor({ id, categories, token, onClose, onSaved }) {
       let response;
       if (action !== "save") response = await post(`${ROOT}/products/${id}/${action}`, { version: product.version }, options);
       else {
-        const body = { slug: form.slug, sku: form.sku || null, category_id: form.category_id, translations: form.translations, status: form.status, comparable: form.comparable, price_mode: form.price_mode, price: form.price_mode === "fixed" ? form.price : null, currency: form.price_mode === "fixed" ? form.currency : null };
+        const body = { ...(!isNew ? { slug: form.slug } : {}), sku: form.sku || null, category_id: form.category_id, translations: form.translations, status: form.status, comparable: form.comparable, price_mode: form.price_mode, price: form.price_mode === "fixed" ? form.price : null, currency: form.price_mode === "fixed" ? form.currency : null };
         if (specsResult) body.specs = specsResult.specs;
         Object.assign(body, mediaResult.body);
-        response = isNew ? await post(`${ROOT}/products`, { ...body, public_key: form.public_key }, options) : await put(`${ROOT}/products/${id}`, { ...body, version: product.version }, options);
+        response = isNew ? await post(`${ROOT}/products`, body, options) : await put(`${ROOT}/products/${id}`, { ...body, version: product.version }, options);
       }
       acceptMutationResponse(response);
       if (!active.current) return;
       populate(response.data);
-      setNotice("Product saved");
+      setNotice("Карточка сохранена");
       onSaved(response.data);
       if (!isNew) await loadMediaOptions(response.data, ++loadGeneration.current);
     } catch (e) {
@@ -138,36 +139,35 @@ function Editor({ id, categories, token, onClose, onSaved }) {
     }
   }
   const currencyErrors = fieldErrors.currency ? { ...fieldErrors, currency: `Enter a valid ISO currency code, such as KZT, USD or EUR. ${fieldErrors.currency}` } : fieldErrors;
-  return <section className="alageum-editor" aria-label="Catalog product editor" aria-busy={busy}>
-    <div className="alageum-toolbar"><h2>{isNew ? "Create product" : "Edit product"}</h2><button type="button" onClick={onClose}>Close editor</button></div>
+  return <section className="alageum-editor" aria-label="Карточка оборудования" aria-busy={busy}>
+    <div className="alageum-toolbar"><h2>{isNew ? "Добавить оборудование" : "Редактировать оборудование"}</h2><button type="button" onClick={onClose}>Закрыть карточку</button></div>
     {error && <p className="alageum-error" role="alert">{error}</p>}
     {notice && <p role="status" className="alageum-success">{notice}</p>}
-    {!form ? <p>Loading product…</p> : <form onSubmit={(e) => { e.preventDefault(); save(); }}>
+    {!form ? <p>Загружаем карточку…</p> : <form onSubmit={(e) => { e.preventDefault(); save(); }}>
       <fieldset disabled={busy}>
         <div className="alageum-grid">
-          <Field label="Public key"><input required maxLength={240} value={form.public_key} readOnly={!isNew} onChange={(e) => field("public_key", e.target.value)} /></Field>
-          <Field label="Slug"><input required maxLength={240} value={form.slug} onChange={(e) => field("slug", e.target.value)} /></Field>
-          <SpecField label="Category" path="category_id" errors={fieldErrors}><select value={form.category_id} onChange={(e) => field("category_id", e.target.value)}>{categories.map((c) => <option key={c.id} value={c.id}>{nameOf(c)}{c.is_published ? "" : " (unpublished)"}</option>)}</select></SpecField>
-          <Field label="SKU"><input maxLength={120} value={form.sku} onChange={(e) => field("sku", e.target.value)} /></Field>
-          <Field label="Status"><select value={form.status} onChange={(e) => field("status", e.target.value)}><option value="draft">Draft</option><option value="published">Published</option><option value="hidden">Hidden</option></select></Field>
-          <Field label="Version"><input value={product.version || "New product"} readOnly /></Field>
+          <SpecField label="Категория" path="category_id" errors={fieldErrors}><select value={form.category_id} onChange={(e) => field("category_id", e.target.value)}>{categories.map((c) => <option key={c.id} value={c.id}>{nameOf(c)}{c.is_published ? "" : " (unpublished)"}</option>)}</select></SpecField>
+          <Field label="Артикул"><input maxLength={120} value={form.sku} onChange={(e) => field("sku", e.target.value)} /></Field>
+          <Field label="Статус"><select value={form.status} onChange={(e) => field("status", e.target.value)}><option value="draft">Черновик</option><option value="published">Опубликовано</option><option value="hidden">Скрыто</option></select></Field>
         </div>
-        {LOCALES.map(([locale, label]) => <details key={locale} open={locale === "ru" || undefined}><summary>{label} content</summary>
-          <Field label={`Name (${label})`}><input maxLength={500} value={form.translations[locale]?.name || ""} onChange={(e) => translation(locale, "name", e.target.value)} /></Field>
-          <Field label={`Description (${label})`}><textarea rows={4} maxLength={20000} value={form.translations[locale]?.description || ""} onChange={(e) => translation(locale, "description", e.target.value)} /></Field>
-        </details>)}
+        <div className="alageum-actions" role="group" aria-label="Язык карточки">
+          {LOCALES.map(([locale, label]) => <button key={locale} type="button" aria-pressed={locale === language} onClick={() => setLanguage(locale)}>
+            {label}{form.translations[locale]?.name?.trim() ? " ✓" : ""}
+          </button>)}
+        </div>
+        <Field label="Название оборудования"><input maxLength={500} value={form.translations[language]?.name || ""} onChange={(e) => translation(language, "name", e.target.value)} /></Field>
+        <Field label="Описание"><textarea rows={4} maxLength={20000} value={form.translations[language]?.description || ""} onChange={(e) => translation(language, "description", e.target.value)} /></Field>
         <div className="alageum-grid">
-          <Field label="Price mode"><select value={form.price_mode} onChange={(e) => field("price_mode", e.target.value)}><option value="on_request">On request</option><option value="fixed">Fixed price</option></select></Field>
-          {form.price_mode === "fixed" && <><SpecField label="Price" path="price" errors={fieldErrors}><input required inputMode="decimal" value={form.price} onChange={(e) => field("price", e.target.value)} /></SpecField><SpecField label="Currency" path="currency" errors={currencyErrors}><input required maxLength={3} pattern="[A-Z]{3}" value={form.currency} onChange={(e) => field("currency", e.target.value.toUpperCase())} /></SpecField></>}
+          <Field label="Цена"><select value={form.price_mode} onChange={(e) => field("price_mode", e.target.value)}><option value="on_request">По запросу</option><option value="fixed">Фиксированная цена</option></select></Field>
+          {form.price_mode === "fixed" && <><SpecField label="Цена" path="price" errors={fieldErrors}><input required inputMode="decimal" value={form.price} onChange={(e) => field("price", e.target.value)} /></SpecField><SpecField label="Валюта" path="currency" errors={currencyErrors}><input required maxLength={3} pattern="[A-Z]{3}" value={form.currency} onChange={(e) => field("currency", e.target.value.toUpperCase())} /></SpecField></>}
         </div>
         <Specifications draft={specDraft} category={categories.find((c) => c.id === form.category_id)} errors={fieldErrors} onChange={(next) => { setSpecDraft(next); setSpecDirty(true); }} />
         <Media draft={mediaDraft} options={mediaOptions} optionsError={mediaOptionsError} optionsLoading={mediaOptionsLoading} productId={product.id} token={token} isNew={isNew} dirty={mediaDirty} errors={fieldErrors} onChange={(next) => { setMediaDraft(next); setMediaDirty(true); }} />
-        <label className="alageum-checkbox"><input type="checkbox" checked={form.comparable} onChange={(e) => field("comparable", e.target.checked)} />Available for comparison</label>
-        {!isNew && <p className="alageum-muted">Public ID: {product.id}. Source evidence and fields outside this editor are retained.</p>}
+        <label className="alageum-checkbox"><input type="checkbox" checked={form.comparable} onChange={(e) => field("comparable", e.target.checked)} />Показывать в сравнении</label>
         {!isNew && (specDirty || mediaDirty) && <p className="alageum-muted">Save or reload your specification and media edits before using Hide product or Restore draft.</p>}
-        <div className="alageum-actions"><button className="alageum-primary" type="submit">{busy ? "Saving…" : "Save product"}</button>
-          {!isNew && <button type="button" disabled={specDirty || mediaDirty} onClick={() => save(product.status === "hidden" ? "restore" : "hide")}>{product.status === "hidden" ? "Restore draft" : "Hide product"}</button>}
-          {!isNew && <button type="button" onClick={load}>Reload product</button>}
+        <div className="alageum-actions"><button className="alageum-primary" type="submit">{busy ? "Сохраняем…" : "Сохранить"}</button>
+          {!isNew && <button type="button" disabled={specDirty || mediaDirty} onClick={() => save(product.status === "hidden" ? "restore" : "hide")}>{product.status === "hidden" ? "Вернуть в черновики" : "Скрыть с сайта"}</button>}
+          {!isNew && <button type="button" onClick={load}>Обновить карточку</button>}
         </div>
       </fieldset>
     </form>}
@@ -198,14 +198,14 @@ function CatalogContents({ token }) {
   }, [page, search, revision]);
   function select(product) { setSearchParams(product ? { product } : {}); }
   return <main className="alageum-catalog">
-    <div className="alageum-toolbar"><div><p className="alageum-eyebrow">ALAGEUM</p><h1>Catalog</h1><p>Edit catalog content and publication status</p></div><button disabled={!categories.length} onClick={() => select("new")}>Create product</button></div>
+    <div className="alageum-toolbar"><div><p className="alageum-eyebrow">ALAGEUM</p><h1>Оборудование</h1><p>Карточки, характеристики и публикация на сайте</p></div><button disabled={!categories.length} onClick={() => select("new")}>Добавить оборудование</button></div>
     {error && <p className="alageum-error" role="alert">{error}</p>}
     {id && categories.length > 0 && <Editor key={id} id={id} token={token} categories={categories} onClose={() => select(null)} onSaved={(product) => { setRevision((n) => n + 1); if (id === "new") select(product.id); }} />}
-    <form className="alageum-search" onSubmit={(e) => { e.preventDefault(); setPage(1); setSearch(query.trim()); }}><Field label="Search catalog"><input maxLength={200} value={query} onChange={(e) => setQuery(e.target.value)} /></Field><button type="submit">Search</button></form>
-    <p role="status">{loading ? "Loading catalog…" : `${result.total} products`}</p>
-    <div className="alageum-table-wrap"><table><thead><tr><th>Product</th><th>Public key</th><th>Status</th><th>Version</th></tr></thead><tbody>{result.items.map((p) => <tr key={p.id}><td><button className="alageum-link" onClick={() => select(p.id)}>{nameOf(p)}</button></td><td>{p.public_key}</td><td>{p.status}</td><td>{p.version}</td></tr>)}</tbody></table></div>
-    {!loading && result.items.length === 0 && !error && <p>No matching products</p>}
-    <nav className="alageum-actions" aria-label="Catalog pagination"><button disabled={page === 1 || loading} onClick={() => setPage((n) => n - 1)}>Previous</button><span>Page {page}</span><button disabled={page * 20 >= result.total || loading} onClick={() => setPage((n) => n + 1)}>Next</button></nav>
+    <form className="alageum-search" onSubmit={(e) => { e.preventDefault(); setPage(1); setSearch(query.trim()); }}><Field label="Поиск оборудования"><input maxLength={200} value={query} onChange={(e) => setQuery(e.target.value)} /></Field><button type="submit">Найти</button></form>
+    <p role="status">{loading ? "Загружаем каталог…" : `Найдено: ${result.total}`}</p>
+    <div className="alageum-table-wrap"><table><thead><tr><th>Product</th><th>Public key</th><th>Статус</th><th>Version</th></tr></thead><tbody>{result.items.map((p) => <tr key={p.id}><td><button className="alageum-link" onClick={() => select(p.id)}>{nameOf(p)}</button></td><td>{{ draft: "Черновик", published: "Опубликовано", hidden: "Скрыто" }[p.status]}</td></tr>)}</tbody></table></div>
+    {!loading && result.items.length === 0 && !error && <p>Оборудование не найдено</p>}
+    <nav className="alageum-actions" aria-label="Страницы каталога"><button disabled={page === 1 || loading} onClick={() => setPage((n) => n - 1)}>Назад</button><span>Страница {page}</span><button disabled={page * 20 >= result.total || loading} onClick={() => setPage((n) => n + 1)}>Далее</button></nav>
   </main>;
 }
 

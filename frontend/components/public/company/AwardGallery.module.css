@@ -22,7 +22,7 @@
   cursor: zoom-in;
 }
 
-.featureImage svg { width: 100%; height: clamp(220px, 25vw, 360px); }
+.featureImage :is(svg, img) { width: 100%; height: clamp(220px, 25vw, 360px); }
 .featureImage > span { position: absolute; inset: 14px 16px auto auto; color: #a91626; font-size: 24px; }
 .featureCopy { display: grid; align-content: center; gap: 12px; padding: clamp(24px, 5vw, 70px); }
 .featureCopy time { color: #ff8a97; font-size: clamp(44px, 6vw, 86px); font-weight: 650; line-height: 1; letter-spacing: -.05em; }
@@ -81,7 +81,7 @@
 
 .card:hover { border-color: #a91626; }
 .picture { display: block; width: 100%; padding: 10px; }
-.picture svg { display: block; width: 100%; height: clamp(105px, 12vw, 156px); }
+.picture :is(svg, img) { display: block; width: 100%; height: clamp(105px, 12vw, 156px); }
 .caption {
   display: flex;
   align-items: flex-start;
@@ -129,7 +129,7 @@
 }
 .viewerHeader button:hover, .viewerControls button:hover { color: #a91626; border-color: #a91626; }
 .viewerBody { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: center; gap: 18px; padding-block: 18px; }
-.viewerImage svg { display: block; width: 100%; height: clamp(180px, 46vh, 390px); }
+.viewerImage :is(svg, img) { display: block; width: 100%; height: clamp(180px, 46vh, 390px); }
 .gallery .viewerText h3 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 34px); line-height: 1.2; }
 .gallery .viewerText p { margin: 0; color: #52565a; font-size: 15px; line-height: 1.55; }
 .viewerControls { justify-content: center; padding-top: 10px; border-top: 1px solid #dedfe0; }
@@ -138,7 +138,9 @@
 @media(max-width: 660px) {
   .feature, .viewerBody { grid-template-columns: minmax(0, 1fr); }
   .featureImage { min-height: 0; }
-  .featureImage svg { height: 220px; }
+  .featureImage :is(svg, img) { height: 220px; }
   .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .viewerImage svg { height: min(38dvh, 260px); }
+  .viewerImage :is(svg, img) { height: min(38dvh, 260px); }
 }
+
+.gallery img { object-fit: contain; }

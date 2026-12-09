@@ -13,6 +13,7 @@ import HomeContactForm from '@/components/public/HomeContactForm';
 import { corporateProfileHref, manufacturerById } from '@/lib/public/content';
 import { industries } from '@/lib/public/industries';
 import { getCorporatePhoto, getManufacturerPhoto } from '@/lib/public/photography';
+import { loadSiteSection } from '@/lib/api/siteEditorServer';
 import '@/components/public/corporate-home.css';
 
 export const metadata = { title: 'ALAGEUM Electric — трансформаторы, подстанции и строительство', description: 'Электротехническая группа Казахстана. Производство трансформаторов и распределительного оборудования, проектирование, строительство и сервис.' };
@@ -35,6 +36,11 @@ const industryIcons = {
 
 export default async function HomePage({ params }) {
   const locale = (await params)?.locale || 'ru';
+  const locations = await loadSiteSection('locations', locale);
+  const keyLocations = locations === null ? keyEnterprises : keyEnterprises.flatMap(item => {
+    const record = locations.find(location => location.slug === item.id);
+    return record ? [{ ...item, legal: record.title }] : [];
+  });
   return <CorporatePage wide className="corp-home">
     <LocaleElement as="div" className="corp-hero-band"><LocaleElement as="section" className="corp-home-hero site-container">
       <LocaleElement as="div" className="corp-hero-copy">
@@ -53,15 +59,15 @@ export default async function HomePage({ params }) {
     </LocaleElement></LocaleElement>
     <LocaleElement as="section" id="equipment" className="corp-white-band"><LocaleElement as="div" className="site-container corp-section"><SectionHeading label="Каталог" title="Каталог" href="/catalog" link="Технический каталог" /><LocaleElement as="div" className="corp-equipment-grid">{categories.map((item, index) => <Link className="corp-equipment-card" href={`/catalog?category=${item.id}`} key={item.id}><LocaleElement as="span" className="corp-card-index">0{index + 1}</LocaleElement>{getCorporatePhoto(`category-${item.id}`) ? <CorporatePhoto photo={getCorporatePhoto(`category-${item.id}`)} caption={false} className="corp-equipment-photo" sizes="(max-width: 480px) 100px, 230px" /> : <LocaleElement as="div" className="corp-equipment-symbol"><EquipmentIcon type={item.icon} size={88} /></LocaleElement>}<LocaleElement as="h3">{item.title}</LocaleElement><LocaleElement as="p">{item.text}</LocaleElement><LocaleElement as="span" className="corp-card-arrow"><CorporateArrow /></LocaleElement></Link>)}</LocaleElement><LocaleElement as="p" className="corp-small-note">Производитель уточнит характеристики, комплектацию и срок поставки по вашему техническому заданию.</LocaleElement></LocaleElement></LocaleElement>
     <LocaleElement as="section" id="capabilities" aria-label="Направления деятельности">
-      <div className="corp-cycle"><LocaleElement as="div" className="site-container"><SectionHeading title="Направления деятельности" href={corporateProfileHref} link="Имиджевый каталог" newTab /><LocaleElement as="p" className="corp-lead">Работаем на всех этапах: проектируем энергообъекты, выпускаем оборудование, монтируем и обслуживаем его.</LocaleElement><ProjectStages /></LocaleElement></div>
+      <div className="corp-cycle"><LocaleElement as="div" className="site-container"><SectionHeading title="Направления деятельности" href={corporateProfileHref} link="Имиджевый каталог" newTab /><LocaleElement as="p" className="corp-lead">Работаем на всех этапах: проектируем энергообъекты, выпускаем оборудование, монтируем и обслуживаем его.</LocaleElement><ProjectStages locale={locale} /></LocaleElement></div>
     </LocaleElement>
     <CompanyMetrics operationsPhoto={getManufacturerPhoto('ktz')} />
     <section id="home-enterprises" className="corp-home-enterprises">
       <div className="site-container corp-section">
         <SectionHeading label="Предприятия" title="Ключевые предприятия" href="/manufacturers#company-map" link="Все предприятия и офисы" />
         <ul className="corp-home-enterprise-list">
-          {keyEnterprises.map(({ id, legal }) => <li key={id}>
-            <Link href={`/manufacturers/${id}`}>{id === 'batys-electric' ? 'ТОО «Batys Electric»' : legal} <CorporateArrow /></Link>
+          {keyLocations.map(({ id, legal }) => <li key={id}>
+            <Link href={`/manufacturers/${id}`}>{locations === null && id === 'batys-electric' ? 'ТОО «Batys Electric»' : legal} <CorporateArrow /></Link>
           </li>)}
         </ul>
       </div>

@@ -1,0 +1,111 @@
+{
+  "kind": "collectionType",
+  "collectionName": "alageum_site_locations",
+  "info": {
+    "singularName": "site-location",
+    "pluralName": "site-locations",
+    "displayName": "Предприятия и офисы"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "maxLength": 160
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 240,
+      "required": true
+    },
+    "position": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 10000
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "Проектирование",
+        "Производственные площадки",
+        "Офисы продаж",
+        "Электромонтаж",
+        "Логистика",
+        "Единый отдел продаж"
+      ],
+      "required": true
+    },
+    "short_name": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "city": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "address": {
+      "type": "text",
+      "maxLength": 400
+    },
+    "phone": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "email": {
+      "type": "email"
+    },
+    "map_url": {
+      "type": "text",
+      "maxLength": 1500
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 2000
+    },
+    "link": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "translations": {
+      "type": "component",
+      "component": "editorial.site-translation",
+      "repeatable": true,
+      "max": 4
+    },
+    "region": {
+      "type": "enumeration",
+      "enum": [
+        "Абайская область",
+        "Акмолинская область",
+        "Актюбинская область",
+        "Алматинская область",
+        "Атырауская область",
+        "Западно-Казахстанская область",
+        "Жамбылская область",
+        "Область Жетісу",
+        "Карагандинская область",
+        "Костанайская область",
+        "Кызылординская область",
+        "Мангистауская область",
+        "Павлодарская область",
+        "Северо-Казахстанская область",
+        "Туркестанская область",
+        "Область Ұлытау",
+        "Восточно-Казахстанская область"
+      ]
+    },
+    "latitude": {
+      "type": "decimal",
+      "min": 40,
+      "max": 57
+    },
+    "longitude": {
+      "type": "decimal",
+      "min": 45,
+      "max": 89
+    }
+  }
+}

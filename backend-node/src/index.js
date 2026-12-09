@@ -24,9 +24,14 @@ const { createCmsCatalogAuthorizer } = require("./domain/cms-catalog");
 const { readCatalog } = require("./domain/catalog-source");
 const pageEditorial = require("./domain/page-editorial");
 const newsEditorial = require("./domain/news-editorial");
+const siteEditor = require("./domain/site-editor");
+const { configureEditorialForms } = require("./domain/editorial-forms");
+const { ensureEditorialFiles } = require("./domain/editorial-files");
 const systemModule = require("./domain/system");
 module.exports = {
   async register({ strapi }) {
+    strapi.customFields.register({ name: "editorial-file", type: "string", inputSize: { default: 12, isResizable: true } });
+    strapi.customFields.register({ name: "catalog-section", type: "string", inputSize: { default: 12, isResizable: true } });
     if (strapi.config.get("alageum.env") === "production") await require("./domain/production-readiness").assertProductionDatabaseVersion(strapi.db.connection);
     try {
       await quoteSchema.preflightSchema(strapi.db.connection);
@@ -38,6 +43,7 @@ module.exports = {
       strapi.alageumMetrics = systemModule.createMetrics();
       strapi.documents.use(pageEditorial.editorialMiddleware(strapi));
       strapi.documents.use(newsEditorial.editorialMiddleware(strapi));
+      siteEditor.prepareEditor(strapi);
     } catch (error) {
       quoteSchema.invalidateAdmission(strapi.db.connection);
       throw error;
@@ -56,6 +62,7 @@ module.exports = {
       throw error;
     }
     await auditModule.ensureSchema(db);
+    await ensureEditorialFiles(db);
     await supportModule.ensureSchema(db);
     await ordersModule.ensureSchema(db);
     await invoicesModule.ensureSchema(db);
@@ -63,6 +70,7 @@ module.exports = {
     await signingSchema.ensureSchema(db);
     await catalogFiltersModule.ensureSchema(db);
     await pageEditorial.completePageSchema(strapi);
+    await configureEditorialForms(strapi);
     await federatedSchema.ensureSchema(db);
     await registrationSchema.ensureSchema(db);
     const cmsAdmission = createCmsAdmission({ db, config });

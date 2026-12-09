@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "alageum_site_catalog_groups",
+  "info": {
+    "singularName": "site-catalog-group",
+    "pluralName": "site-catalog-groups",
+    "displayName": "Группы меню каталога"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "maxLength": 160
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 240,
+      "required": true
+    },
+    "position": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 10000
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 2000
+    },
+    "subsections": {
+      "type": "component",
+      "component": "editorial.catalog-menu-link",
+      "repeatable": true,
+      "max": 40
+    },
+    "translations": {
+      "type": "component",
+      "component": "editorial.site-translation",
+      "repeatable": true,
+      "max": 4
+    }
+  }
+}

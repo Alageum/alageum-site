@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_editorial_site_translation",
+  "info": {
+    "displayName": "Перевод"
+  },
+  "attributes": {
+    "language": {
+      "type": "enumeration",
+      "enum": [
+        "RU",
+        "KZ",
+        "EN",
+        "CN",
+        "UZ"
+      ],
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 240,
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 2000
+    },
+    "address": {
+      "type": "text",
+      "maxLength": 400
+    }
+  }
+}

@@ -3,7 +3,8 @@
 import { useId, useState } from 'react';
 import E from '@/components/locale/LocaleElement';
 import Link from '@/components/locale/LocaleLink';
-import { catalogDirectionById, catalogDirectionHref, catalogEquipmentGroups } from '@/lib/public/catalog-directions';
+import { catalogDirectionById, catalogDirectionHref } from '@/lib/public/catalog-directions';
+import { useEditorialCatalogGroups } from './EditorialCatalogGroups';
 import styles from './CatalogEquipmentNavigation.module.css';
 
 export function CatalogEquipmentLayout({ activeId, children }) {
@@ -14,6 +15,7 @@ export function CatalogEquipmentLayout({ activeId, children }) {
 }
 
 export default function CatalogEquipmentNavigation({ activeId }) {
+  const catalogEquipmentGroups = useEditorialCatalogGroups();
   const id = useId();
   const [expanded, setExpanded] = useState(false);
 

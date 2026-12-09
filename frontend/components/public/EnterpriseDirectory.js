@@ -1,23 +1,27 @@
 'use client';
 
-import { useEffect, useMemo, useReducer, useState } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
 import E from '@/components/locale/LocaleElement';
 import EnterpriseMapDetails from './EnterpriseMapPreview';
 import { useSearchParams } from 'next/navigation';
-import { directoryCities as allMapCities, enterpriseDirectoryGroups, directoryItemsForCategory, mappedDirectoryItems } from '@/lib/public/enterprise-directory';
+import { directoryCities as allMapCities, enterpriseDirectoryGroups as defaultGroups } from '@/lib/public/enterprise-directory';
 import { enterpriseMapReducer, readEnterpriseMapState, writeEnterpriseMapState, cityMovesWithRegion, resolveEnterpriseArea } from '@/lib/public/enterprise-map-state';
 import { cityPoint } from '@/lib/public/company';
 import { mapRegions as allMapRegions, regionViewport } from '@/lib/public/enterprise-map-regions';
 
-export default function EnterpriseDirectory() {
+export default function EnterpriseDirectory({ groups: enterpriseDirectoryGroups = defaultGroups, cities = allMapCities }) {
   const [hoveredRegion, setHoveredRegion] = useState(null);
   const [motionPaused, setMotionPaused] = useState(false);
   const params = useSearchParams();
-  const [selection, dispatch] = useReducer(enterpriseMapReducer, params, readEnterpriseMapState);
+  const itemsForCategory = useCallback(category => enterpriseDirectoryGroups
+    .filter(group => category === 'all' || group.id === category)
+    .flatMap(group => group.items), [enterpriseDirectoryGroups]);
+  const reduce = (state, action) => enterpriseMapReducer(state, action, itemsForCategory);
+  const [selection, dispatch] = useReducer(reduce, params, value => readEnterpriseMapState(value, itemsForCategory, cities));
   const { category } = selection;
-  const mapLocations = useMemo(() => mappedDirectoryItems(category), [category]);
-  const listedItems = useMemo(() => directoryItemsForCategory(category), [category]);
-  const mapCities = useMemo(() => allMapCities.filter(city => mapLocations.some(item => item.contact.city === city.title)), [mapLocations]);
+  const listedItems = useMemo(() => itemsForCategory(category), [category, itemsForCategory]);
+  const mapLocations = useMemo(() => listedItems.filter(item => item.contact?.city && cities.some(city => city.title === item.contact.city)), [cities, listedItems]);
+  const mapCities = useMemo(() => cities.filter(city => mapLocations.some(item => item.contact.city === city.title)), [cities, mapLocations]);
   const mapRegions = useMemo(() => allMapRegions.map(region => ({ ...region, cities: mapCities.filter(city => cityMovesWithRegion(city, region)).map(city => city.id) })), [mapCities]);
   const categoryTitle = enterpriseDirectoryGroups.find(group => group.id === category)?.title || 'Все организации';
   const { region, items: detailsItems, activeId } = resolveEnterpriseArea(mapLocations, mapCities, mapRegions, selection);
@@ -32,30 +36,30 @@ export default function EnterpriseDirectory() {
     const restore = () => {
       setHoveredRegion(null);
       setDetailChoice(null);
-      dispatch({ type: 'restore', state: readEnterpriseMapState(new URLSearchParams(window.location.search)) });
+      dispatch({ type: 'restore', state: readEnterpriseMapState(new URLSearchParams(window.location.search), itemsForCategory, cities) });
     };
     const escape = event => {
       if (event.key !== 'Escape' || event.defaultPrevented || document.querySelector('dialog[open]')) return;
-      const current = readEnterpriseMapState(new URLSearchParams(window.location.search));
+      const current = readEnterpriseMapState(new URLSearchParams(window.location.search), itemsForCategory, cities);
       if (!current.organizationId && !current.cityId && !current.regionId) return;
       const next = enterpriseMapReducer(current, { type: 'reset' });
       setHoveredRegion(null); setDetailChoice(null);
       dispatch({ type: 'restore', state: next });
-      const query = writeEnterpriseMapState(window.location.search, next).toString();
+      const query = writeEnterpriseMapState(window.location.search, next, cities).toString();
       window.history.pushState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
     };
     window.addEventListener('popstate', restore);
     window.addEventListener('keydown', escape);
     return () => { window.removeEventListener('popstate', restore); window.removeEventListener('keydown', escape); };
-  }, []);
+  }, [cities, itemsForCategory]);
 
   function choose(action) {
-    const next = enterpriseMapReducer(selection, action);
+    const next = reduce(selection, action);
     if (['category', 'organizationId', 'cityId', 'regionId'].every(key => next[key] === selection[key])) return;
     setHoveredRegion(null);
     setDetailChoice(null);
     dispatch(action);
-    const query = writeEnterpriseMapState(window.location.search, next).toString();
+    const query = writeEnterpriseMapState(window.location.search, next, cities).toString();
     // Native history is integrated with Next's router. No server navigation or
     // page scroll occurs when changing this entirely local map selection.
     window.history.pushState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
@@ -70,7 +74,7 @@ export default function EnterpriseDirectory() {
         <E as="p" className="site-eyebrow">КАЗАХСТАН</E>
         <E as="h2">Предприятия и офисы продаж</E>
         <div className="enterprise-category-filter-shell"><E as="div" className="corp-city-filter enterprise-category-filter" aria-label="Категории организаций">
-          <E as="button" type="button" aria-pressed={category === 'all'} onClick={() => selectCategory('all')}>Все организации <E as="span">{directoryItemsForCategory().length}</E></E>
+          <E as="button" type="button" aria-pressed={category === 'all'} onClick={() => selectCategory('all')}>Все организации <E as="span">{enterpriseDirectoryGroups.reduce((total, group) => total + group.items.length, 0)}</E></E>
           {enterpriseDirectoryGroups.map(group => <div key={group.id}>
             <E as="button" type="button" aria-expanded={category === group.id} aria-controls={`directory-${group.id}`} onClick={() => selectCategory(group.id)}>{group.title}<E as="span">{group.items.length}</E></E>
             {category === group.id && <E as="ul" id={`directory-${group.id}`} className="enterprise-category-items">{listedItems.map(item => <E as="li" key={item.id}>{item.contact?.city ? <E as="button" type="button" aria-pressed={currentId === item.id} onClick={() => choose({ type: 'organization', id: item.id })}>{item.title}<E as="small">{item.contact.city}</E></E> : <><E as="span">{item.title}</E><E as="small">Местоположение уточняется</E></>}</E>)}</E>}

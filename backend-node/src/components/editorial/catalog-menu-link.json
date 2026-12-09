@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_editorial_catalog_menu_link",
+  "info": {
+    "displayName": "Подраздел"
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "maxLength": 240,
+      "required": true
+    },
+    "target": {
+      "type": "customField",
+      "customField": "global::catalog-section",
+      "required": true
+    }
+  }
+}

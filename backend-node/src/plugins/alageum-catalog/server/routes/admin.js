@@ -15,6 +15,7 @@ const route = (method, path, handler) => ({
 module.exports = {
   type: "admin",
   routes: [
+    { method: "POST", path: "/editorial-files", handler: "editorialFile.upload", config: { policies: ["admin::isAuthenticatedAdmin"] } },
     route("GET", "/products", "list"),
     route("POST", "/products", "create"),
     route("GET", "/products/:id", "get"),

@@ -6,13 +6,13 @@ import Link from '@/components/locale/LocaleLink';
 import useHydrated from '@/components/ui/useHydrated';
 import CorporateArrow from './CorporateArrow';
 import SectionEyebrow from './SectionEyebrow';
-
-const salesEmail = 'sales@alageum.com';
+import { useSalesContact } from './EditorialSalesContact';
 
 const projectStages = ['ТЭО', 'Проектная документация', 'Рабочая документация', 'Другая стадия'];
 const documentTypes = ['Габаритные чертежи (PDF)', 'Чертежи AutoCAD (DWG)', 'Опросный лист', 'Сертификаты и протоколы испытаний'];
 
 export default function HomeContactForm({ equipment = [], number, selectedEquipment, onEquipmentChange }) {
+  const sales = useSalesContact();
   const documentation = equipment.length > 0;
   const sectionId = documentation ? 'documentation-request' : 'home-contact';
   const ready = useHydrated();
@@ -87,8 +87,8 @@ export default function HomeContactForm({ equipment = [], number, selectedEquipm
         <E as="p" id={`${sectionId}-instructions`}>{documentation ? 'Укажите серию или модель, параметры и нужный документ: паспорт, чертёж, сертификат или протокол испытаний.' : 'Укажите, какое оборудование или работы вам нужны.'}</E>
         {documentation && <E as="p">Опросный лист, схему или техническое задание можно отправить на почту отдела продаж. Укажите название проекта, как в заявке.</E>}
         <div className="corp-home-contact-links">
-          <a href="tel:+77710052222">+7 771 005 22 22</a>
-          <a href={`mailto:${salesEmail}`}>{salesEmail}</a>
+          <a href={`tel:${sales.tel}`}>{sales.phone}</a>
+          <a href={`mailto:${sales.email}`}>{sales.email}</a>
         </div>
       </div>
       <form action="/api/contact" method="post" onSubmit={submit} onChange={() => { if (status !== 'idle') setStatus('idle'); }} aria-describedby={`${sectionId}-instructions`} aria-busy={status === 'sending'}>

@@ -1,8 +1,19 @@
 import 'server-only';
 import { connection } from 'next/server';
 import { PAGE_LOCALES, isPageRoute } from '../public/pages.js';
-import { validateNewsArticle, validateNewsList } from '../public/news.js';
+import { archivedNewsSlug, validateNewsArticle, validateNewsList } from '../public/news.js';
 import { news as staticNews } from '../ecosystem/news.js';
+import materialIndex from '../public/materials-index.json' with { type: 'json' };
+import materialThumbnails from '../public/material-thumbnails.json' with { type: 'json' };
+
+const archivedCovers = new Map(materialIndex.items
+  .map(item => [archivedNewsSlug(item), materialThumbnails[item.id]?.src])
+  .filter(([slug, photo]) => slug && photo));
+
+function withArchivedCover(item) {
+  const photo = !item.cover ? archivedCovers.get(item.id) : null;
+  return photo ? { ...item, photo } : item;
+}
 export class NewsDeliveryError extends Error { constructor(message) { super(message); this.name = 'NewsDeliveryError'; } }
 export function newsSource(env = process.env) {
   const source = env.NEWS_SOURCE || (env.ALAGEUM_PUBLIC_ONLY === '1' || env.PAGES_STATIC_PREVIEW === '1' ? 'static' : 'api');
@@ -28,11 +39,17 @@ async function request(path, { env, fetchImpl, timeoutMs }) {
 const options = input => ({ env: process.env, fetchImpl: fetch, timeoutMs: 5000, connectionImpl: connection, ...input });
 export async function loadNews(locale = 'ru', page = 1, pageSize = 12, input) {
   const opts = options(input);
+  const search = opts.search || '';
   if (!PAGE_LOCALES.includes(locale) || !Number.isInteger(page) || page < 1 || page > 10000 || !Number.isInteger(pageSize) || pageSize < 1 || pageSize > 50) throw new NewsDeliveryError('Invalid news request');
   if (newsSource(opts.env) === 'static') return { data: staticNews.slice((page - 1) * pageSize, page * pageSize), pagination: { page, page_size: pageSize, total: staticNews.length, page_count: Math.ceil(staticNews.length / pageSize) } };
   await opts.connectionImpl();
-  const response = await request(`?locale=${locale}&page=${page}&page_size=${pageSize}`, opts);
-  try { return validateNewsList(response, { locale, page, pageSize }); } catch { throw new NewsDeliveryError('News is temporarily unavailable'); }
+  const query = new URLSearchParams({ locale, page, page_size: pageSize });
+  if (search) query.set('q', search);
+  const response = await request(`?${query}`, opts);
+  try {
+    const result = validateNewsList(response, { locale, page, pageSize });
+    return { ...result, data: result.data.map(withArchivedCover) };
+  } catch { throw new NewsDeliveryError('News is temporarily unavailable'); }
 }
 export async function loadNewsArticle(locale, slug, input) {
   const opts = options(input);
@@ -41,5 +58,5 @@ export async function loadNewsArticle(locale, slug, input) {
   await opts.connectionImpl();
   const response = await request(`/${encodeURIComponent(slug)}?locale=${locale}`, opts);
   if (response === null) return null;
-  try { return validateNewsArticle(response, { locale, slug }); } catch { throw new NewsDeliveryError('News is temporarily unavailable'); }
+  try { return withArchivedCover(validateNewsArticle(response, { locale, slug })); } catch { throw new NewsDeliveryError('News is temporarily unavailable'); }
 }

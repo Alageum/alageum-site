@@ -1,19 +1,19 @@
 import { directoryCities, enterpriseDirectoryGroups, directoryItemsForCategory } from './enterprise-directory.js';
 
 const categoryIds = new Set(enterpriseDirectoryGroups.map(group => group.id));
-export function readEnterpriseMapState(params) {
+export function readEnterpriseMapState(params, itemsForCategory = directoryItemsForCategory, cities = directoryCities) {
   const category = categoryIds.has(params.get('category')) ? params.get('category') : 'all';
-  const items = directoryItemsForCategory(category);
+  const items = itemsForCategory(category);
   const organizationId = items.find(item => item.id === params.get('organization') && item.contact?.city)?.id || null;
-  const cityId = directoryCities.find(city => city.title === params.get('city') && items.some(item => item.contact?.city === city.title))?.id || null;
+  const cityId = cities.find(city => city.title === params.get('city') && items.some(item => item.contact?.city === city.title))?.id || null;
   return { category, organizationId, cityId: organizationId ? null : cityId, regionId: organizationId || cityId ? null : params.get('region') || null };
 }
-export function enterpriseMapReducer(state, action) {
+export function enterpriseMapReducer(state, action, itemsForCategory = directoryItemsForCategory) {
   switch (action.type) {
     case 'restore': return action.state;
     case 'category': return { category: categoryIds.has(action.id) ? action.id : 'all', organizationId: null, cityId: null, regionId: null };
     case 'organization': {
-      const item = directoryItemsForCategory(state.category).find(item => item.id === action.id && item.contact?.city);
+      const item = itemsForCategory(state.category).find(item => item.id === action.id && item.contact?.city);
       return item ? { ...state, organizationId: item.id, cityId: null, regionId: null } : state;
     }
     case 'city': return { ...state, organizationId: null, cityId: action.id, regionId: null };
@@ -22,12 +22,15 @@ export function enterpriseMapReducer(state, action) {
     default: return state;
   }
 }
-export function writeEnterpriseMapState(params, state) {
+export function writeEnterpriseMapState(params, state, cities = directoryCities) {
   const next = new URLSearchParams(params);
   for (const key of ['category', 'organization', 'city', 'region']) next.delete(key);
   if (state.category !== 'all') next.set('category', state.category);
   if (state.organizationId) next.set('organization', state.organizationId);
-  else if (state.cityId) next.set('city', directoryCities.find(city => city.id === state.cityId).title);
+  else if (state.cityId) {
+    const selected = cities.find(city => city.id === state.cityId);
+    if (selected) next.set('city', selected.title);
+  }
   else if (state.regionId) next.set('region', state.regionId);
   return next;
 }

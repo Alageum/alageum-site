@@ -5,6 +5,7 @@ import EditorialPage from '@/components/public/EditorialPage';
 import { loadEditorialPage } from '@/lib/api/pagesServer';
 import {companyPageMetadata} from '@/lib/public/company-metadata';
 import { companyDelivery, companyMetadata } from '@/lib/api/companyServer';
+import { loadSiteSection } from '@/lib/api/siteEditorServer';
 import '../pages/editorial-pages.css';
 
 // Source selection must happen at request time, including default static builds.
@@ -25,7 +26,11 @@ export async function generateMetadata({params} = {}) {
   return resolved.source==='cms'?resolved.metadata:companyPageMetadata(resolved.metadata,'/company',(await params)?.locale||'ru');
 }
 
-export default async function CompanyPage() {
-  const resolved = await getCompany();
-  return resolved.source === 'static' ? <StaticCompanyPage /> : <StaticCompanyPage overview={<EditorialPage page={resolved.page} />} />;
+export default async function CompanyPage({ params } = {}) {
+  const locale = (await params)?.locale;
+  const [resolved, history, awards, locations] = await Promise.all([
+    getCompany(), loadSiteSection('history', locale), loadSiteSection('awards', locale), loadSiteSection('locations', locale),
+  ]);
+  return <StaticCompanyPage history={history} awards={awards} locations={locations}
+    overview={resolved.source === 'cms' ? <EditorialPage page={resolved.page} /> : undefined} />;
 }

@@ -11,5 +11,8 @@ export function browserApiRewrites(env = process.env) {
       url.search || url.hash || !/^\/api\/v1\/?$/.test(url.pathname)) {
     throw new Error('API_INTERNAL_BASE_URL must be an explicit HTTP(S) /api/v1 base without credentials');
   }
-  return [{ source: '/api/v1/:path*', destination: `${url.origin}/api/v1/:path*` }];
+  return [
+    { source: '/api/v1/:path*', destination: `${url.origin}/api/v1/:path*` },
+    { source: '/uploads/:image', destination: `${url.origin}/uploads/:image` },
+  ];
 }

@@ -5,17 +5,18 @@ import E from '@/components/locale/LocaleElement';
 import Link from '@/components/locale/LocaleLink';
 import CorporateArrow from '@/components/public/CorporateArrow';
 import HomeContactForm from '@/components/public/HomeContactForm';
-import { catalogDirectionById, catalogDirectionHref, catalogEquipmentGroups } from '@/lib/public/catalog-directions';
+import { catalogDirectionById, catalogDirectionHref } from '@/lib/public/catalog-directions';
+import { useEditorialCatalogGroups } from '@/components/catalog/EditorialCatalogGroups';
 import styles from './designers.module.css';
 
-const groups = catalogEquipmentGroups.map(({ id, label, items }) => ({ id, title: label, items }));
-const priorityGroup = groups.find(group => group.id === 'high-voltage');
-const equipmentOptions = [...groups, { id: 'other', title: 'Другое оборудование' }].map(({ id, title }) => ({ id, title }));
-
 export default function DesignerWorkspace({ children }) {
+  const groups = useEditorialCatalogGroups().map(({ id, label, items }) => ({ id, title: label, items }));
+  const priorityGroup = groups.find(group => group.id === 'high-voltage');
+  const orderedGroups = priorityGroup ? [priorityGroup, ...groups.filter(group => group !== priorityGroup)] : groups;
+  const equipmentOptions = [...groups, { id: 'other', title: 'Другое оборудование' }].map(({ id, title }) => ({ id, title }));
   const [activeId, setActiveId] = useState('high-voltage');
   const [selectedEquipment, setSelectedEquipment] = useState('');
-  const active = groups.find(group => group.id === activeId);
+  const active = groups.find(group => group.id === activeId) || orderedGroups[0];
 
   return <>
     <section id="technical-catalogs" className={styles.section} aria-labelledby="designer-equipment">
@@ -23,10 +24,10 @@ export default function DesignerWorkspace({ children }) {
         <E as="h2" id="designer-equipment">Оборудование и документация</E>
         <Link className="site-text-link" href="/catalog">Весь каталог <CorporateArrow /></Link>
       </div>
-      <div className={styles.equipment}>
+      {active && <div className={styles.equipment}>
         <E as="div" className={styles.equipmentNav} role="group" aria-label="Направления оборудования">
-          {[priorityGroup, ...groups.filter(group => group !== priorityGroup)].map(({ id, title }) => (
-            <E as="button" type="button" key={id} aria-pressed={id === activeId} aria-controls="designer-equipment-panel" onClick={() => setActiveId(id)}>
+          {orderedGroups.map(({ id, title }) => (
+            <E as="button" type="button" key={id} aria-pressed={id === active.id} aria-controls="designer-equipment-panel" onClick={() => setActiveId(id)}>
               <E>{title}</E><CorporateArrow />
             </E>
           ))}
@@ -40,12 +41,12 @@ export default function DesignerWorkspace({ children }) {
             ))}
           </ul>
           <div className={styles.actions}>
-            <Link className="site-button site-button-primary" href="#documentation-request" onClick={() => setSelectedEquipment(activeId)}>
+            <Link className="site-button site-button-primary" href="#documentation-request" onClick={() => setSelectedEquipment(active.id)}>
               Запросить документацию <CorporateArrow />
             </Link>
           </div>
         </div>
-      </div>
+      </div>}
     </section>
     {children}
     <div className={styles.request}>
