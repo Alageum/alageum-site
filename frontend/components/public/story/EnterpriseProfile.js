@@ -17,6 +17,7 @@ const phoneHref = number => `tel:${number.replace(/[^+\d]/g, '')}`;
 export default function EnterpriseProfile({ id, profile, existingContact, catalogQuery }) {
   const [headline, headlineLabel] = profile.headline;
   const { contact } = profile;
+  const photos = factoryPhotoEssays[id];
   const existingPhone = existingContact?.tel && phoneHref(existingContact.tel);
   const showExistingPhone = existingPhone && !contact.phones.some(([, number]) => phoneHref(number) === existingPhone);
 
@@ -50,12 +51,17 @@ export default function EnterpriseProfile({ id, profile, existingContact, catalo
             </article>
           ))}
         </div>
-        <PhotoEssay photos={factoryPhotoEssays[id]} />
+        {photos && <PhotoEssay photos={photos} />}
       </Section>
 
       <Section id="factory-products" title="Продукция" tone="paper">
         <ul className="enterprise-profile-products">
-          {profile.products.map(([title, detail]) => <li key={title}><h3>{title}</h3><p>{detail}</p></li>)}
+          {profile.products.map(([title, ...paragraphs]) => (
+            <li key={title}>
+              <h3>{title}</h3>
+              {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            </li>
+          ))}
         </ul>
         {catalogQuery && <Jump href={`/catalog?q=${encodeURIComponent(catalogQuery)}`}>Оборудование предприятия в каталоге</Jump>}
       </Section>
