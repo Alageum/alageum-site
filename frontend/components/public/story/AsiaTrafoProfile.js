@@ -2,7 +2,7 @@ import { ChapterNav, Hero, Jump, Section, Story } from '@/components/public/stor
 import { PhotoEssay } from '@/components/public/story/Visuals';
 import { factoryPhotoEssays } from '@/lib/public/engineering-photography';
 import { getManufacturerPhoto } from '@/lib/public/photography';
-import './asia-trafo-profile.css';
+import './enterprise-profile.css';
 
 export const asiaTrafoLead = "Крупнейший в Центральной Азии завод по производству высоковольтного трансформаторного оборудования, входящий в состав группы компаний Alageum Electric.";
 const overview = [
@@ -50,7 +50,7 @@ export default function AsiaTrafoProfile({ contact }) {
   const [power, powerLabel] = facts[2];
 
   return (
-    <Story name="factory factory-asia-trafo">
+    <Story name="factory factory-asia-trafo factory-enterprise-profile">
       <Hero label="Asia Trafo" title="Asia Trafo" kicker={null} lead={asiaTrafoLead}
         photo={getManufacturerPhoto('asia-trafo')} parent={{ href: '/manufacturers', label: 'Предприятия' }}>
         <p className="factory-location">Казахстан, г. Шымкент</p>
@@ -61,7 +61,7 @@ export default function AsiaTrafoProfile({ contact }) {
       <ChapterNav items={chapters} />
 
       <Section id="factory-profile" title="Производство высоковольтного электротехнического оборудования">
-        <div className="story-copy asia-trafo-intro">
+        <div className="story-copy enterprise-profile-intro">
           {overview.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         </div>
       </Section>
@@ -88,12 +88,12 @@ export default function AsiaTrafoProfile({ contact }) {
       </Section>
 
       <Section id="factory-products" title="Продукция" tone="paper">
-        <ul className="asia-trafo-products">
+        <ul className="enterprise-profile-products">
           {products.map(([title, detail, spec]) => (
             <li key={title}>
               <h3>{title}</h3>
               <p>{detail}</p>
-              {spec && <p className="asia-trafo-product-spec">{spec}</p>}
+              {spec && <p className="enterprise-profile-product-spec">{spec}</p>}
             </li>
           ))}
         </ul>

@@ -1,13 +1,13 @@
-.story-factory.factory-asia-trafo .factory-headline-fact {
+.story-factory.factory-enterprise-profile .factory-headline-fact {
   padding-inline-start: 0;
   border-inline-start: 0;
 }
 
-.asia-trafo-intro {
+.enterprise-profile-intro {
   margin-inline: auto;
 }
 
-.asia-trafo-products {
+.enterprise-profile-products {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
   gap: 16px;
@@ -16,7 +16,7 @@
   list-style: none;
 }
 
-.asia-trafo-products li {
+.enterprise-profile-products li {
   display: grid;
   align-content: start;
   grid-template-columns: minmax(0, 1fr);
@@ -27,7 +27,7 @@
   overflow-wrap: anywhere;
 }
 
-.asia-trafo-products li h3 { font-size: clamp(20px, 2vw, 26px); }
-.asia-trafo-products p { margin: 0; }
-.asia-trafo-product-spec { font-weight: 700; }
-.story-factory.factory-asia-trafo .story-process .story-jump { margin-top: 12px; }
+.enterprise-profile-products li h3 { font-size: clamp(20px, 2vw, 26px); }
+.enterprise-profile-products p { margin: 0; }
+.enterprise-profile-product-spec { font-weight: 700; }
+.story-factory.factory-enterprise-profile .story-process .story-jump { margin-top: 12px; }

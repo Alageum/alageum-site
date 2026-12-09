@@ -11,6 +11,8 @@ import FactoryFocus from '@/components/public/story/FactoryFocus';
 import { getManufacturerPhoto } from '@/lib/public/photography';
 import EnterpriseResearch from '@/components/public/EnterpriseResearch';
 import AsiaTrafoProfile, { asiaTrafoLead } from '@/components/public/story/AsiaTrafoProfile';
+import EnterpriseProfile from '@/components/public/story/EnterpriseProfile';
+import enterpriseProfiles from '@/lib/public/enterprise-profiles.json';
 import { loadSiteSection } from '@/lib/api/siteEditorServer';
 import { displayedLocation } from '@/lib/public/site-editor-content';
 import './factory-profile.css';
@@ -33,6 +35,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug, locale = 'ru' } = await params;
   if (slug === 'asia-trafo' && locale === 'ru') return { title: 'Asia Trafo', description: asiaTrafoLead };
+  const profile = locale === 'ru' && Object.hasOwn(enterpriseProfiles, slug) ? enterpriseProfiles[slug] : null;
+  if (profile) return { title: profile.title, description: profile.lead };
   const records = await loadSiteSection('locations', locale);
   const item = records?.find(record => record.slug === slug) || manufacturerById(slug);
   return { title: item?.title || 'Предприятие', description: item?.description };
@@ -50,6 +54,9 @@ export default async function ManufacturerPage({ params }) {
   const dossier = factoryDossiers[slug];
   const contact = entry?.contact || enterpriseContacts[slug];
   if (slug === 'asia-trafo' && locale === 'ru') return <AsiaTrafoProfile contact={contact} />;
+  if (locale === 'ru' && Object.hasOwn(enterpriseProfiles, slug)) {
+    return <EnterpriseProfile id={slug} profile={enterpriseProfiles[slug]} existingContact={contact} catalogQuery={item.catalogQuery} />;
+  }
   const profile = profiles[slug];
   if (!dossier || !profile) return <Story name="factory">
     <Hero label={entry.title} title={entry.title} lead={entry.description} parent={{ href: '/manufacturers', label: 'Предприятия' }} />
