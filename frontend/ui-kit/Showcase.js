@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
-import { AlageumUI, BrandLogo, Button, Chip, DocumentLink, Field, MediaCard, Metric, Notice, Photo, Timeline } from './components';
+import { useRef, useState } from 'react';
+import { AlageumUI, BrandLogo, BrandPattern, Button, Checkbox, Chip, Disclosure, DocumentLink, Field, MediaCard, Metric, Notice, Photo, TextLink, Timeline } from './components';
 import { Carousel, Dialog, NewsNotice } from './interactive';
+import HeaderPreview from './HeaderPreview';
 import styles from './showcase.module.css';
 
 const sections = [
@@ -15,9 +16,9 @@ const palette = [
   ['#FEFEFE', 'Белый'], ['#EDF0F3', 'Светлая подложка'],
 ];
 const equipment = [
-  { title: 'Силовые трансформаторы', meta: 'Трансформаторы', description: 'Решения для электрических сетей и промышленных объектов.', image: '/photography/equipment/category-transformers.webp' },
-  { title: 'Комплектные подстанции', meta: 'Подстанции', description: 'Оборудование для приёма и распределения электроэнергии.', image: '/photography/equipment/category-substations.webp' },
-  { title: 'Распределительные устройства', meta: 'Распределение', description: 'Комплектные устройства среднего напряжения.', image: '/photography/equipment/category-switchgear.webp' },
+  { title: 'Силовые трансформаторы', category: 'Трансформаторы', description: 'Масляные и сухие трансформаторы', image: '/photography/equipment/category-transformers.webp' },
+  { title: 'Комплектные подстанции', category: 'Подстанции', description: 'Блочные и киосковые КТП', image: '/photography/equipment/category-substations.webp' },
+  { title: 'Распределительные устройства', category: 'Распределение', description: 'КРУ, КСО и низковольтные устройства', image: '/photography/equipment/category-switchgear.webp' },
 ];
 const industries = [
   { title: 'Энергетика', description: 'Оборудование для генерации, передачи и распределения электроэнергии.', image: '/photography/equipment/category-transformers.webp' },
@@ -26,67 +27,39 @@ const industries = [
 ];
 const photos = [
   { src: '/photography/manufacturers/asia-trafo.webp', alt: 'Производственная линия Asia Trafo', caption: 'Asia Trafo · производственная линия' },
-  { src: '/photography/stories/asia-workshop.webp', alt: 'Цех Asia Trafo', caption: 'Asia Trafo · производственный цех' },
+  { src: '/photography/stories/asia-workshop.webp', alt: 'Конструктор Asia Trafo работает над моделью трансформатора', caption: 'Asia Trafo · конструкторское бюро' },
   { src: '/photography/stories/asia-winding.webp', alt: 'Участок намотки Asia Trafo', caption: 'Asia Trafo · участок намотки' },
-];
-const branches = [
-  { id: 'astana', title: 'Астана', description: 'Офис продаж', region: 'Akmola Region' },
-  { id: 'almaty', title: 'Алматы', description: 'Офис продаж', region: 'Almaty Region' },
-  { id: 'kentau', title: 'Туркестанская область', description: 'Кентауский трансформаторный завод', region: 'Turkistan Region' },
 ];
 
 function Section({ id, title, children }) {
   return <section className={styles.section} id={id}><h2>{title}</h2>{children}</section>;
 }
 
-function HeaderExamples() {
-  const [compact, setCompact] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [group, setGroup] = useState(0);
-  const groups = [['Трансформаторы', 'Силовые масляные', 'Сухие', 'Измерительные'], ['Подстанции', 'Блочные КТП', 'Киосковые КТП'], ['Распределение', 'КРУ', 'КСО', 'НКУ']];
-  return (
-    <div className={styles.stack}>
-      <div className={styles.cluster}>
-        <Chip selected={!compact} onClick={() => setCompact(false)}>Полная шапка</Chip>
-        <Chip selected={compact} onClick={() => setCompact(true)}>Компактная шапка</Chip>
-      </div>
-      <div className={styles.headerSample} data-compact={compact}>
-        <div className={styles.headerIdentity}><BrandLogo compact={compact} /></div>
-        <nav className={styles.headerMenu} aria-label="Пример меню сайта">
-          <a href="#home">О компании</a><a href="#home">Направления</a><a href="#enterprises">Предприятия</a>
-          <button type="button" aria-expanded={open} aria-controls="kit-catalog-menu" onClick={() => setOpen(!open)}>Каталог</button>
-          <a href="#home">Отрасли</a><a href="#controls">Контакты</a>
-        </nav>
-        <div className={styles.headerUtilities}><a href="#controls" aria-label="Обратная связь">☎</a><span>RU</span></div>
-      </div>
-      {open && <div className={styles.menuPanel} id="kit-catalog-menu">
-        <div className={styles.menuGroups} aria-label="Группы каталога">
-          {groups.map(([label], index) => <button key={label} type="button" aria-pressed={index === group} onPointerEnter={() => setGroup(index)} onFocus={() => setGroup(index)} onClick={() => setGroup(index)}>{label}</button>)}
-        </div>
-        <div className={styles.menuLinks}>
-          {groups[group].slice(1).map(label => <a href="#catalog" key={label} onClick={() => setOpen(false)}>{label}</a>)}
-          <a href="/documents/substations-local-edition.pdf" target="_blank" rel="noreferrer">Каталог подстанций <strong>PDF</strong></a>
-        </div>
-      </div>}
-    </div>
-  );
-}
-
-function MapExample({ regions, markers }) {
+function MapExample({ regions, markers, branches }) {
   const [selected, setSelected] = useState(branches[0]);
   return (
     <div className={styles.mapPanel}>
       <div className={styles.mapSidebar}>
         <h3>Предприятия и офисы</h3>
-        {branches.map(branch => <Chip key={branch.id} selected={branch.id === selected.id} onClick={() => setSelected(branch)}>{branch.title}</Chip>)}
+        <ul>
+          {branches.map(branch => <li key={branch.id}>
+            <button data-press="" type="button" aria-pressed={branch.id === selected.id} aria-controls="kit-map-contact" onClick={() => setSelected(branch)}>
+              <strong>{branch.city}</strong><span>{branch.kind}</span>
+            </button>
+          </li>)}
+        </ul>
       </div>
       <div className={styles.mapCanvas}>
-        <svg viewBox="0 0 820 460" role="img" aria-label={`Карта Казахстана. Выбрано: ${selected.title}`}>
+        <svg viewBox="0 0 820 460" role="img" aria-label={`Карта Казахстана. Выбрано: ${selected.city}`}>
           {regions.map(region => <path key={region.name} d={region.path} data-selected={region.name === selected.region} />)}
-          {markers.map(({ id, x, y }) => <circle key={id} cx={x} cy={y} r={selected.id === id ? 8 : 5} data-selected={selected.id === id} />)}
+          {markers.map(({ id, x, y }) => <circle key={id} cx={x} cy={y} r={6} data-selected={selected.id === id} />)}
         </svg>
-        <div className={styles.mapDetails} aria-live="polite"><strong>{selected.title}</strong><p>{selected.description}</p></div>
-        <small>Пример выделения области. Границы карты © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></small>
+        <small>Точки обозначают города · © <TextLink href="https://www.openstreetmap.org/copyright">OpenStreetMap</TextLink></small>
+      </div>
+      <div className={styles.mapDetails} id="kit-map-contact" aria-live="polite">
+        <h4>{selected.href ? <a href={selected.href}>{selected.name}</a> : selected.name}</h4>
+        <address>{selected.address}</address>
+        <a href={`tel:${selected.phone.replace(/[^+\d]/g, '')}`}>{selected.phone}</a>
       </div>
     </div>
   );
@@ -100,12 +73,24 @@ function FeedbackExample() {
       <Field label="Электронная почта" name="email" type="email" placeholder="name@example.kz" required />
       <Field label="Сообщение" kind="textarea" name="message" placeholder="Что вам нужно подобрать?" />
       <div className={styles.cluster}><Button type="submit">Отправить запрос</Button></div>
-      {sent && <div role="status"><Notice tone="success">Пример состояния после отправки.</Notice></div>}
+      <div className={styles.formStatus} role="status">{sent && <Notice tone="success">Пример состояния после отправки.</Notice>}</div>
     </form>
   );
 }
 
-export default function Showcase({ regions, markers }) {
+function SelectionExamples() {
+  const [selected, setSelected] = useState(false);
+  const [included, setIncluded] = useState(true);
+  return (
+    <div className={styles.selectionExamples} role="group" aria-label="Элементы выбора">
+      <Checkbox checked={selected} onChange={event => setSelected(event.target.checked)}>Сравнить оборудование</Checkbox>
+      <Checkbox checked={included} onChange={event => setIncluded(event.target.checked)}>Только с фотографиями</Checkbox>
+      <Checkbox checked={false} disabled>Недоступно для выбора</Checkbox>
+    </div>
+  );
+}
+
+export default function Showcase({ regions, markers, branches, enterprise, navigation }) {
   const [industry, setIndustry] = useState(0);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [filter, setFilter] = useState('Всё оборудование');
@@ -115,8 +100,13 @@ export default function Showcase({ regions, markers }) {
   const [viewport, setViewport] = useState('auto');
   const [language, setLanguage] = useState('RU');
   const [drafts, setDrafts] = useState({});
-  const filters = ['Всё оборудование', ...equipment.map(item => item.meta)];
+  const catalogResults = useRef(null);
+  const filters = ['Всё оборудование', ...equipment.map(item => item.category)];
   const activeIndustry = industries[industry];
+  function selectCategory(category) {
+    catalogResults.current.scrollLeft = 0;
+    setFilter(category);
+  }
 
   return (
     <AlageumUI className={styles.workbench}>
@@ -128,18 +118,24 @@ export default function Showcase({ regions, markers }) {
         </div>
       </header>
       <div className={styles.layout}>
-        <aside className={styles.sidebar}><nav aria-label="Разделы UI Kit">
-          {sections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
-        </nav></aside>
+        <aside className={styles.sidebar}>
+          <nav className={styles.desktopNav} aria-label="Разделы UI Kit">
+            {sections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+          </nav>
+          <Disclosure className={styles.mobileNav} label="Разделы UI Kit">
+            <nav aria-label="Разделы UI Kit">{sections.map(([id, label]) => (
+              <a key={id} href={`#${id}`} onClick={event => { event.currentTarget.closest('details').open = false; }}>{label}</a>
+            ))}</nav>
+          </Disclosure>
+        </aside>
         <main id="main-content" className={styles.content} data-viewport={viewport}>
           <section className={styles.hero} id="top">
             <div className={styles.heroCopy}>
-              <p className={styles.eyebrow}>Alageum Electric</p>
-              <h1>UI Kit<br />Alageum</h1>
-              <p>Фирменные компоненты сайта. От кнопки и поля ввода до каталога и карты предприятий.</p>
+              <h1>UI Kit <span>Alageum</span></h1>
+              <p>Компоненты корпоративного сайта</p>
               <Button href="#foundations">Смотреть компоненты</Button>
             </div>
-            <div className={styles.heroImage}><Photo src="/photography/stories/asia-workshop.webp" alt="Производственный цех Asia Trafo" /></div>
+            <div className={styles.heroImage}><Photo src="/photography/manufacturers/asia-trafo.webp" alt="Производственная линия Asia Trafo" /></div>
           </section>
 
           <Section id="foundations" title="Фирменный стиль">
@@ -150,24 +146,35 @@ export default function Showcase({ regions, markers }) {
               <div><span className={styles.subtle}>Montserrat · заголовок</span><strong>Энергия производства</strong></div>
               <p>Основной текст интерфейса, подписи, числовые показатели и данные в карточках.</p>
             </div>
+            <figure className={styles.patternSample}>
+              <figcaption>Фирменный паттерн</figcaption>
+              <BrandPattern />
+            </figure>
           </Section>
 
           <Section id="controls" title="Элементы и формы">
+            <section className={styles.buttonGuide} aria-labelledby="kit-buttons">
+              <h3 id="kit-buttons">Кнопки</h3>
+              <ul className={styles.buttonSamples}>
+                <li><span>Основная</span><Button href="#catalog">В каталог</Button></li>
+                <li><span>Второстепенная</span><Button tone="secondary" href="#enterprises">Предприятия</Button></li>
+                <li><span>Текстовая</span><Button tone="text" href="#company">Смотреть документы</Button></li>
+                <li><span>Недоступная</span><Button disabled>Отправить</Button></li>
+              </ul>
+            </section>
             <div className={styles.twoCol}>
               <div className={styles.panel}>
-                <h3>Кнопки и состояния</h3>
-                <div className={styles.cluster}>
-                  <Button href="#catalog">В каталог</Button><Button tone="secondary" href="#enterprises">Предприятия</Button><Button disabled>Недоступно</Button>
-                </div>
+                <h3>Поля и выбор</h3>
                 <div className={styles.stack}><Notice>Справочные параметры уточняются при заказе.</Notice><Notice tone="error">Проверьте адрес электронной почты.</Notice></div>
                 <Field label="Поле с ошибкой" type="email" defaultValue="sales@" error="Введите полный адрес" />
+                <SelectionExamples />
               </div>
               <div className={styles.panel}><h3>Обратная связь</h3><FeedbackExample /></div>
             </div>
           </Section>
 
           <Section id="header" title="Шапка и навигация">
-            <HeaderExamples />
+            <HeaderPreview sections={navigation} />
           </Section>
 
           <Section id="home" title="Главная и отрасли">
@@ -181,7 +188,7 @@ export default function Showcase({ regions, markers }) {
             </div>
             <Dialog title={activeIndustry.title} open={dialogOpen} onClose={() => setDialogOpen(false)}>
               <div className={styles.modalImage}><Photo src={activeIndustry.image} alt="" /></div>
-              <p>{activeIndustry.description}</p>
+              <p className={styles.modalDescription} aria-live="polite">{activeIndustry.description}</p>
               <div className={styles.cluster}>
                 <Button tone="secondary" onClick={() => setIndustry((industry + industries.length - 1) % industries.length)}>← Предыдущая</Button>
                 <Button tone="secondary" onClick={() => setIndustry((industry + 1) % industries.length)}>Следующая →</Button>
@@ -192,24 +199,30 @@ export default function Showcase({ regions, markers }) {
           <Section id="catalog" title="Каталог">
             <div className={styles.stack}>
               <div className={styles.cluster} aria-label="Категории оборудования">
-                {filters.map(item => <Chip key={item} selected={filter === item} onClick={() => setFilter(item)}>{item}</Chip>)}
+                {filters.map(item => <Chip key={item} selected={filter === item} onClick={() => selectCategory(item)}>{item}</Chip>)}
               </div>
-              <div className={styles.threeCol}>
-                {equipment.filter(item => filter === filters[0] || item.meta === filter).map(item => <MediaCard key={item.title} {...item} />)}
+              <div ref={catalogResults} className={styles.catalogResults} role="region" aria-label="Результаты каталога" tabIndex={0}>
+                {equipment.filter(item => filter === filters[0] || item.category === filter).map(({ title, description, image }) => (
+                  <MediaCard key={title} title={title} description={description} image={image} />
+                ))}
               </div>
               <div className={styles.specs}>
                 <h3>Характеристики оборудования</h3>
-                <dl><div><dt>Класс напряжения</dt><dd>6–10 кВ</dd></div><div><dt>Тип исполнения</dt><dd>Внутреннее</dd></div><div><dt>Документация</dt><dd><a href="/documents/substations-local-edition.pdf">Каталог подстанций, PDF</a></dd></div></dl>
+                <dl><div><dt>Класс напряжения</dt><dd>6–10 кВ</dd></div><div><dt>Тип исполнения</dt><dd>Внутреннее</dd></div><div><dt>Документация</dt><dd><TextLink href="/documents/substations-local-edition.pdf">Каталог подстанций, PDF</TextLink></dd></div></dl>
               </div>
             </div>
           </Section>
 
           <Section id="enterprises" title="Предприятия и карта">
             <div className={styles.stack}>
-              <MapExample regions={regions} markers={markers} />
+              <MapExample regions={regions} markers={markers} branches={branches} />
               <div className={styles.galleryLayout}>
+                <article className={styles.facility}>
+                  <p>{enterprise.city}</p>
+                  <h3><a href={`/manufacturers/${enterprise.id}`}>{enterprise.title}</a></h3>
+                  <ul>{enterprise.capabilities.map(value => <li key={value}>{value}</li>)}</ul>
+                </article>
                 <Carousel slides={photos} label="Фотогалерея предприятия" />
-                <MediaCard title="Asia Trafo" description="Силовые трансформаторы и реакторы" meta="Шымкент" href="/manufacturers/asia-trafo" />
               </div>
             </div>
           </Section>
@@ -242,10 +255,14 @@ export default function Showcase({ regions, markers }) {
                   <Chip selected={banner} onClick={() => setBanner(!banner)}>Новый год</Chip>
                   <Chip selected={monochrome} onClick={() => setMonochrome(!monochrome)}>Траур</Chip>
                 </div>
-                {banner && <div className={styles.holiday}>С Новым годом! <strong>Alageum Electric</strong></div>}
-                <div className={styles.sampleLogo}><BrandLogo /></div>
-                {news && <NewsNotice title="Новости Alageum Electric" text="Новые материалы в разделе новостей компании."
-                  onClose={() => setNews(false)} action={<Button tone="secondary" href="/news">К новостям</Button>} />}
+                <div className={styles.statePreview}>
+                  <div className={styles.sampleLogo}><BrandLogo /></div>
+                  <div className={styles.holiday} data-visible={banner} aria-hidden={!banner}>С Новым годом! <strong>Alageum Electric</strong></div>
+                  <div className={styles.newsSlot} data-visible={news} inert={!news}>
+                    <NewsNotice title="Новости Alageum Electric" text="Новые материалы в разделе новостей компании."
+                      onClose={() => setNews(false)} action={<Button tone="text" href="/news">К новостям</Button>} />
+                  </div>
+                </div>
               </div>
             </div>
           </Section>
@@ -266,16 +283,20 @@ export default function Showcase({ regions, markers }) {
               </div>
               <div className={styles.panel}>
                 <h3>Настройки сайта</h3>
-                <label className={styles.toggle}><input type="checkbox" checked={news} onChange={event => setNews(event.target.checked)} /> Боковое окно новостей</label>
-                <label className={styles.toggle}><input type="checkbox" checked={monochrome} onChange={event => setMonochrome(event.target.checked)} /> Режим «Траур»</label>
-                <label className={styles.toggle}><input type="checkbox" checked={banner} onChange={event => setBanner(event.target.checked)} /> Баннер «Новый год»</label>
+                <div className={styles.selectionExamples}>
+                  <Checkbox checked={news} onChange={event => setNews(event.target.checked)}>Боковое окно новостей</Checkbox>
+                  <Checkbox checked={monochrome} onChange={event => setMonochrome(event.target.checked)}>Режим «Траур»</Checkbox>
+                  <Checkbox checked={banner} onChange={event => setBanner(event.target.checked)}>Баннер «Новый год»</Checkbox>
+                </div>
                 <Field label="Начало показа баннера" type="datetime-local" />
                 <Field label="Окончание показа баннера" type="datetime-local" />
                 <Field label="Ссылка на 3D-тур предприятия" type="url" placeholder="https://" />
               </div>
             </div>
           </Section>
-          <footer className={styles.footer}><BrandLogo /><Button tone="ghost" href="#top">К началу</Button></footer>
+          <footer className={styles.footer}>
+            <BrandLogo /><Button tone="text" href="#top">К началу</Button>
+          </footer>
         </main>
       </div>
     </AlageumUI>
