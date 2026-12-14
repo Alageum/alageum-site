@@ -17,8 +17,8 @@
   --ae-line: #dce0e4;
   --ae-surface: #edf0f3;
   --ae-blush: #fceef0;
-  --ae-radius: 12px;
-  --ae-card-radius: 20px;
+  --ae-radius: 6px;
+  --ae-card-radius: 10px;
   --ae-shadow: 0 16px 48px rgb(30 39 53 / 10%);
   --ae-motion: 160ms cubic-bezier(.2, .6, .3, 1);
   color: var(--ae-ink);
@@ -62,7 +62,7 @@
   justify-content: center;
   align-items: center;
   border: 1px solid var(--ae-line);
-  border-radius: 100px;
+  border-radius: var(--ae-radius);
   padding: 7px 12px;
   color: var(--ae-ink);
   background: var(--ae-white);
