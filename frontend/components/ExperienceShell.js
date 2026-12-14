@@ -13,6 +13,7 @@ import readingStyles from '@/components/PageOrientation.module.css';
 // Route scope keeps technical catalog and printable documents visually stable.
 export default function ExperienceShell({ children }) {
   const pathname = usePathname() || '/';
+  const designPreview = pathname === '/ui-kit';
   const technical = (pathname.startsWith('/catalog') && pathname !== '/catalog/home' && !pathname.startsWith('/catalog/directions')) || pathname.startsWith('/admin/catalog') || pathname.endsWith('/print');
   const utility = ['/client', '/selection', '/inquiry', '/workspace', '/login', '/account', '/register', '/verify-email', '/forgot-password', '/reset-password', '/b2b', '/ai'].some((route) => pathname === route || pathname.startsWith(`${route}/`));
   const shellRef = useRef(null);
@@ -20,7 +21,7 @@ export default function ExperienceShell({ children }) {
   const backTopRef = useRef(null);
 
   useEffect(() => {
-    if (technical || !shellRef.current) return;
+    if (designPreview || technical || !shellRef.current) return;
     const shell = shellRef.current;
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const seen = new WeakSet();
@@ -94,7 +95,9 @@ export default function ExperienceShell({ children }) {
       for (const animation of animations) animation.cancel();
       delete shell.dataset.scrolled;
     };
-  }, [pathname, technical]);
+  }, [pathname, technical, designPreview]);
+
+  if (designPreview) return children;
 
   return <LocaleElement as="div" ref={shellRef} className={technical ? `technical-experience${pathname.startsWith('/catalog') ? ` ${readingStyles.pageScope}` : ''}` : `brand-experience${utility ? ' brand-utility' : ` ${readingStyles.pageScope}`}`}>
     {!technical && <LocaleElement as="div" ref={progressRef} className="brand-scroll-progress" aria-hidden="true" />}
