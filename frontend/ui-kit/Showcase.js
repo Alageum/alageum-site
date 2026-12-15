@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { AlageumUI, BrandLogo, BrandPattern, Button, Checkbox, Chip, Disclosure, DocumentLink, Field, MediaCard, Metric, Notice, Photo, TextLink, Timeline } from './components';
 import { Carousel, Dialog, NewsNotice } from './interactive';
 import HeaderPreview from './HeaderPreview';
@@ -11,6 +11,13 @@ const sections = [
   ['home', 'Главная и отрасли'], ['catalog', 'Каталог'], ['enterprises', 'Предприятия и карта'],
   ['company', 'Компания и документы'], ['news', 'Новости и баннеры'], ['admin', 'Админка'],
 ];
+
+function subscribeToSection(callback) {
+  window.addEventListener('hashchange', callback);
+  return () => window.removeEventListener('hashchange', callback);
+}
+const getCurrentSection = () => window.location.hash;
+const getInitialSection = () => '';
 const palette = [
   ['#CC2531', 'Фирменный красный'], ['#2B2A29', 'Текст'], ['#B3B3B3', 'Фирменный серый'],
   ['#FEFEFE', 'Белый'], ['#EDF0F3', 'Светлая подложка'],
@@ -68,7 +75,7 @@ function MapExample({ regions, markers, branches }) {
 function FeedbackExample() {
   const [sent, setSent] = useState(false);
   return (
-    <form className={styles.form} onSubmit={event => { event.preventDefault(); setSent(true); }}>
+    <form className={styles.form} onInput={() => setSent(false)} onSubmit={event => { event.preventDefault(); setSent(true); }}>
       <Field label="Имя" name="name" placeholder="Как к вам обращаться" required />
       <Field label="Электронная почта" name="email" type="email" placeholder="name@example.kz" required />
       <Field label="Сообщение" kind="textarea" name="message" placeholder="Что вам нужно подобрать?" />
@@ -91,6 +98,7 @@ function SelectionExamples() {
 }
 
 export default function Showcase({ regions, markers, branches, enterprise, navigation }) {
+  const currentSection = useSyncExternalStore(subscribeToSection, getCurrentSection, getInitialSection);
   const [industry, setIndustry] = useState(0);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [filter, setFilter] = useState('Всё оборудование');
@@ -100,6 +108,7 @@ export default function Showcase({ regions, markers, branches, enterprise, navig
   const [viewport, setViewport] = useState('auto');
   const [language, setLanguage] = useState('RU');
   const [drafts, setDrafts] = useState({});
+  const [emailError, setEmailError] = useState(true);
   const catalogResults = useRef(null);
   const filters = ['Всё оборудование', ...equipment.map(item => item.category)];
   const activeIndustry = industries[industry];
@@ -120,11 +129,12 @@ export default function Showcase({ regions, markers, branches, enterprise, navig
       <div className={styles.layout}>
         <aside className={styles.sidebar}>
           <nav className={styles.desktopNav} aria-label="Разделы UI Kit">
-            {sections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+            {sections.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={currentSection === `#${id}` ? 'location' : undefined}>{label}</a>)}
           </nav>
           <Disclosure className={styles.mobileNav} label="Разделы UI Kit">
             <nav aria-label="Разделы UI Kit">{sections.map(([id, label]) => (
-              <a key={id} href={`#${id}`} onClick={event => { event.currentTarget.closest('details').open = false; }}>{label}</a>
+              <a key={id} href={`#${id}`} aria-current={currentSection === `#${id}` ? 'location' : undefined}
+                onClick={event => { event.currentTarget.closest('details').open = false; }}>{label}</a>
             ))}</nav>
           </Disclosure>
         </aside>
@@ -162,11 +172,14 @@ export default function Showcase({ regions, markers, branches, enterprise, navig
                 <li><span>Недоступная</span><Button disabled>Отправить</Button></li>
               </ul>
             </section>
-            <div className={styles.twoCol}>
+            <div className={`${styles.twoCol} ${styles.formExamples}`}>
               <div className={styles.panel}>
                 <h3>Поля и выбор</h3>
-                <div className={styles.stack}><Notice>Справочные параметры уточняются при заказе.</Notice><Notice tone="error">Проверьте адрес электронной почты.</Notice></div>
-                <Field label="Поле с ошибкой" type="email" defaultValue="sales@" error="Введите полный адрес" />
+                <Field label="Тип оборудования" kind="select"
+                  options={filters.slice(1).map(label => ({ value: label, label }))} />
+                <Field label="Электронная почта" type="email" defaultValue="sales@" required
+                  hint="Например, name@example.kz" error={emailError ? 'Введите полный адрес' : undefined}
+                  onChange={event => setEmailError(!event.currentTarget.validity.valid)} />
                 <SelectionExamples />
               </div>
               <div className={styles.panel}><h3>Обратная связь</h3><FeedbackExample /></div>
