@@ -59,7 +59,7 @@
 .site-mega-link:hover, .site-mega-link:focus-visible { border-color: var(--site-red); }
 .site-mega-link > span { font-size: 13px; font-weight: 550; line-height: 1.4; }
 .site-mega-link small { color: var(--site-muted); font-size: 10px; }
-.site-nav-backdrop { position: fixed; z-index: 999; inset: var(--site-header-height) 0 0; background: rgb(30 39 53 / 6%); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 220ms ease, visibility 0s linear 220ms; }
+.site-nav-backdrop { position: fixed; z-index: 999; inset: var(--site-header-height) 0 0; background: rgb(30 39 53 / 6%); backdrop-filter: blur(6px) saturate(.96); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 220ms ease, visibility 0s linear 220ms; }
 .site-nav-backdrop.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .site-menu-toggle { display: none; width: var(--ae-control-size); height: var(--ae-control-size); flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0; border: 0; background: transparent; color: var(--ae-ink); border-radius: var(--ae-radius); cursor: pointer; }
 .site-menu-toggle span { width: 18px; height: 1.7px; border-radius: 1px; background: currentColor; transition: transform var(--site-motion), opacity var(--site-motion); }
