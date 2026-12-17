@@ -10,8 +10,8 @@
 .catalog-table tr.is-selected,.catalog-table tr.is-selected:hover,.catalog-table tr.is-selected:focus-within{background:#FFF1F3!important}
 .catalog-table tr.is-selected:hover .selection-dot:before{background:var(--selection-neutral)!important}.catalog-table tr.is-selected:not(:hover) .selection-dot:before{background:var(--brand-red)!important}
 @media(prefers-reduced-motion:reduce){.selection-dot,.selection-dot:before,.selection-dot:after{transition:none!important;animation:none!important}}
-/* Header actions follow the same public-site rules on product and document pages. */
-.site-header .brand-header-contact{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:42px;padding:0 16px;background:var(--graphite,#222528);color:#fff;font-size:12px;font-weight:600}.site-header .brand-header-contact:hover{background:var(--brand-red)}.site-header .site-language{display:none}.parametric-options label{align-items:center}.brand-experience{--site-ink:#1D1D1B;--site-red-hover:#B71322;--ink:#1D1D1B;--line:#C6C6C6}.site-header .ecosystem-language select{min-height:42px;border-radius:4px;font-family:var(--site-font);color:var(--ink)}@media(max-width:1000px){.site-header .brand-header-contact{display:none}}
+/* Shared page tokens; header actions are styled in the kit header block below. */
+.parametric-options label{align-items:center}.brand-experience{--site-ink:#1D1D1B;--site-red-hover:#B71322;--ink:#1D1D1B;--line:#C6C6C6}@media(max-width:1000px){.site-header .brand-header-contact{display:none}}
 /* Design/06 Forms: right chevron, attached menu, inset dividers and separate states. */
 .design-select{position:relative;display:inline-block;min-width:0;vertical-align:middle;font-family:var(--site-font);border-radius:4px}.design-select select{appearance:none;-webkit-appearance:none;border:1px solid #b9bec4!important;border-radius:4px!important;background:white!important;color:var(--ink)!important;min-height:42px;width:100%;padding:10px 34px 10px 12px!important;font:inherit;cursor:pointer;outline:none}.design-select>svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:12px;height:12px;pointer-events:none;transition:transform 220ms var(--ease-standard);color:var(--ink)}.design-select select:hover{border-color:#ce1727!important}.design-select.is-open select{border-color:#ce1727!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}.design-select.is-open>svg{transform:translateY(-50%) rotate(180deg)}.design-select select:focus-visible{box-shadow:0 0 0 3px #ce17271a;outline:2px solid #ce1727;outline-offset:2px}.design-select-menu{position:absolute;z-index:100;top:100%;left:0;right:0;min-width:100%;max-height:280px;overflow:auto;background:white;border:1px solid #ce1727;border-top:0;border-radius:0 0 4px 4px;box-shadow:0 12px 28px #22252812;transform-origin:top;animation:design-select-open 220ms var(--ease-out);padding:4px 8px}.design-select-menu>button{display:block;width:100%;padding:12px 8px;border:0;border-bottom:1px solid #e5e7e9;background:white;text-align:left;font:inherit;font-size:12px;line-height:1.5;color:var(--ink);white-space:normal;cursor:pointer;min-height:40px}.design-select-menu>button:last-child{border:0}.design-select-menu>button:hover,.design-select-menu>button.is-preview{background:#f2f3f4}.design-select-menu>button[aria-selected=true]{background:#fff1f3}.design-select-menu>button:disabled{opacity:.45;cursor:default}.design-select.is-disabled{opacity:.6}.design-select.is-disabled select{cursor:default}@keyframes design-select-open{from{opacity:0;transform:scaleY(.95)}to{opacity:1;transform:scaleY(1)}}.catalog-search>.design-select{flex:0 0 190px}.eco-form .design-select,.catalog-field .design-select{width:100%}.ecosystem-language .design-select{font-size:11px;min-width:60px}.design-select-menu>button:focus-visible{outline:2px solid #ce1727;outline-offset:-2px}@media(max-width:760px){.catalog-search>.design-select{flex:1 1 auto}.design-select select{font-size:16px!important}.ecosystem-language .design-select select{font-size:12px!important}}@media(prefers-reduced-motion:reduce){.design-select-menu,.design-select>svg{animation:none!important;transition:none!important}}
 .design-select.opens-up .design-select-menu{top:auto;bottom:100%;border-top:1px solid #ce1727;border-bottom:0;border-radius:4px 4px 0 0;transform-origin:bottom}.design-select.opens-up.is-open select{border-top-left-radius:0!important;border-top-right-radius:0!important;border-bottom-left-radius:4px!important;border-bottom-right-radius:4px!important}
@@ -36,16 +36,73 @@
 .site-main .public-note:not([role]) strong { font: inherit; color: inherit; }
 .site-main .public-note:not([role]) p { font-size: inherit; line-height: inherit; }
 
-/* Keep the language control compact without changing its keyboard or touch behavior. */
-.site-header .ecosystem-language .design-select>svg{display:none}
-.site-header .ecosystem-language .design-select select{padding-inline:12px!important;text-align:center;text-align-last:center}
+/* Kit header (ui-kit/HeaderPreview.js): white bar, logo row with utilities, nav row.
+   Every area uses the two-row rail; layout and compact switching live in ecosystem.css. */
+.site-header .site-header-rail-corporate { max-width: 1504px; margin-inline: auto; padding-inline: clamp(16px, 3vw, 48px); gap: 0 24px; }
+.site-header .site-brand-image { width: 164px; }
+.site-header .site-header-rail-corporate .site-header-actions { gap: 4px; }
+.site-header .site-header-rail-corporate .site-nav-rail { align-items: center; gap: 2px; }
+.site-header .site-header-rail-corporate .site-nav-link {
+  flex: 0 0 auto; width: auto; height: var(--ae-control-size); min-height: var(--ae-control-size);
+  padding: 8px clamp(8px, 1vw, 14px); border-radius: var(--ae-radius); background: none; color: var(--ae-ink);
+  font-size: var(--ae-control-font-size); line-height: var(--ae-control-line-height); font-weight: 650 !important; white-space: nowrap;
+  transition: background-color var(--ae-motion), color var(--ae-motion);
+}
+.site-header .site-header-rail-corporate .site-nav-link.is-current { color: var(--ae-red); }
+.site-header .site-header-rail-corporate .site-nav-link:is(:hover, [aria-expanded="true"]) { color: var(--ae-red); background: var(--ae-blush); }
+.site-header .site-header-rail-corporate .site-nav-link:is(.is-current, [aria-expanded])::after { content: none; }
+/* Compact single row: labels may wrap instead of being clipped. */
+.site-header[data-compact="true"] .site-header-rail-corporate .site-nav-link { flex: 0 1 auto; min-width: 0; height: auto; min-height: var(--ae-control-size); padding-inline: clamp(6px, .7vw, 12px); line-height: 1.15; white-space: normal; text-align: center; }
+.site-header .site-header-rail-corporate .site-nav-link > span { overflow-wrap: normal !important; }
+@media screen and (max-width: 1366px) {
+  .site-header[data-compact="true"] .site-header-rail-corporate .site-desktop-nav { display: none; }
+  .site-header[data-compact="true"] .site-header-rail-corporate .site-menu-toggle { display: flex; }
+}
+@media screen and (min-width: 1181px) {
+  html:has(.site-header-rail-corporate) { --site-header-height: 121px; }
+  .site-header .site-header-rail-corporate { grid-template-rows: 68px 52px; }
+  .site-header .site-header-rail-corporate .site-desktop-nav { border-top: 1px solid var(--ae-line); }
+}
+@media (max-width: 1180px) { :root { --site-header-height: 68px; } }
 
-/* One control size for the three header utilities. */
-.site-header .site-feedback-link,.site-header .site-account-link{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex:0 0 44px}
-.site-header .site-account-link>span{display:none}
-.site-header .ecosystem-language .design-select{width:44px;min-width:44px;height:44px}
-.site-header .ecosystem-language .design-select select{height:44px;min-height:44px;padding:0!important;line-height:normal}
-.site-header .ecosystem-language .design-select-menu{min-width:64px;left:auto;right:0}
+/* Utilities: 44px icon buttons, blush hover; the first one carries the red tint. */
+.site-header .site-header-actions :is(.site-feedback-link, .site-account-link, .site-menu-toggle, .site-header-phone, .site-selection-link, .brand-header-contact) {
+  height: var(--ae-control-size); min-height: var(--ae-control-size); border: 0; border-radius: var(--ae-radius); box-shadow: none;
+  background: transparent; color: var(--ae-ink); font-size: var(--ae-control-font-size); font-weight: 650;
+  transition: background-color var(--ae-motion), color var(--ae-motion);
+}
+.site-header .site-header-actions :is(.site-feedback-link, .site-account-link, .site-menu-toggle) { width: var(--ae-control-size); min-width: var(--ae-control-size); flex: 0 0 var(--ae-control-size); padding: 0; }
+.site-header .site-header-actions :is(.site-header-phone, .site-selection-link) { padding-inline: 12px; }
+.site-header .site-account-link > span { display: none; }
+.site-header .site-header-actions :is(.site-feedback-link, .site-account-link, .site-menu-toggle, .site-header-phone, .site-selection-link):is(:hover, [aria-expanded="true"]) { color: var(--ae-red); background: var(--ae-blush); }
+.site-header .site-header-actions > .site-feedback-link:not(:hover) { color: var(--ae-red); background: var(--ae-primary-rest); }
+.site-header .site-header-actions > .brand-header-contact.brand-header-contact { gap: 10px; min-height: var(--ae-control-size); padding-inline: 16px; color: var(--ae-red); background: var(--ae-primary-rest); font-size: var(--ae-control-font-size); font-weight: 700; }
+.site-header .site-header-actions > .brand-header-contact.brand-header-contact:hover { color: var(--ae-white); background: var(--ae-red); }
 
-/* Consistent square corners on header actions and the language dropdown. */
-.site-header :is(.site-header-phone,.brand-header-contact,.site-feedback-link,.site-account-link,.site-selection-link,.site-menu-toggle,.ecosystem-language .design-select,.ecosystem-language .design-select select,.ecosystem-language .design-select-menu){border-radius:0!important}
+/* Language switcher: kit text utility with a floating list. */
+.site-header .ecosystem-language .design-select { width: var(--ae-control-size); min-width: var(--ae-control-size); height: var(--ae-control-size); border-radius: var(--ae-radius); }
+.site-header .ecosystem-language .design-select > svg { display: none; }
+.site-header .ecosystem-language .design-select select {
+  height: var(--ae-control-size); min-height: var(--ae-control-size); padding: 0 !important; border: 0 !important; border-radius: var(--ae-radius) !important;
+  background: transparent !important; color: var(--ae-ink) !important; font-size: var(--ae-control-font-size) !important; font-weight: 650; line-height: normal;
+  text-align: center; text-align-last: center; transition: background-color var(--ae-motion), color var(--ae-motion);
+}
+.site-header .ecosystem-language .design-select:is(:hover, .is-open) select { color: var(--ae-red) !important; background: var(--ae-blush) !important; }
+.site-header .ecosystem-language .design-select-menu { left: auto; right: 0; min-width: 112px; padding: 5px; border: 0; border-radius: 0 0 var(--ae-card-radius) var(--ae-card-radius); background: var(--ae-white); box-shadow: var(--ae-shadow); }
+.site-header .site-header-language .design-select-menu { top: calc(100% + 12px); }
+.site-header .ecosystem-language .opens-up .design-select-menu { border-radius: var(--ae-card-radius) var(--ae-card-radius) 0 0; }
+.site-header .ecosystem-language .design-select-menu > button { min-height: var(--ae-control-size); padding: 4px 12px; border: 0; background: transparent; color: var(--ae-ink); font-size: .85rem; font-weight: 700; }
+.site-header .ecosystem-language .design-select-menu > button:is(:hover, .is-preview, [aria-selected="true"]) { color: var(--ae-red); background: var(--ae-blush); }
+.site-header .site-mobile-navigation > .ecosystem-language { margin-top: 16px; }
+
+/* Kit scrollbars for every scrolling layer of the header. */
+@media (forced-colors: none) {
+  @supports selector(::-webkit-scrollbar) {
+    .site-header ::-webkit-scrollbar { width: 8px; height: 8px; }
+    .site-header ::-webkit-scrollbar-track { background: var(--ae-surface); }
+    .site-header ::-webkit-scrollbar-thumb { background: var(--ae-red); border-radius: 1px; }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    .site-header * { scrollbar-width: thin; scrollbar-color: var(--ae-red) var(--ae-surface); }
+  }
+}

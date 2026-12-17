@@ -3,9 +3,8 @@
   min-height: 46vh;
   margin: clamp(28px, 5vw, 64px) auto clamp(40px, 7vw, 96px);
   padding: clamp(24px, 5vw, 64px);
-  border: 1px solid var(--site-line);
-  border-top: 3px solid var(--site-red);
-  background: #f6f6f5;
+  border-radius: var(--ae-card-radius);
+  background: var(--ae-panel);
 }
 
 .status h1 {
