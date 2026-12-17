@@ -54,9 +54,21 @@
 /* Compact single row: labels may wrap instead of being clipped. */
 .site-header[data-compact="true"] .site-header-rail-corporate .site-nav-link { flex: 0 1 auto; min-width: 0; height: auto; min-height: var(--ae-control-size); padding-inline: clamp(6px, .7vw, 12px); line-height: 1.15; white-space: normal; text-align: center; }
 .site-header .site-header-rail-corporate .site-nav-link > span { overflow-wrap: normal !important; }
-@media screen and (max-width: 1366px) {
-  .site-header[data-compact="true"] .site-header-rail-corporate .site-desktop-nav { display: none; }
-  .site-header[data-compact="true"] .site-header-rail-corporate .site-menu-toggle { display: flex; }
+/* Compact row keeps the menu on laptops (1241–1366px) with slightly tighter items. */
+@media screen and (min-width: 1241px) and (max-width: 1366px) {
+  .site-header[data-compact="true"] .site-header-rail-corporate .site-nav-link { padding-inline: 7px; font-size: 13px; }
+  .site-header[data-compact="true"] .site-header-rail-corporate .site-header-actions { gap: 2px; }
+}
+/* Short menus (careers, account and cabinets: 4 items) stay visible on small laptops, as before. */
+@media screen and (min-width: 961px) and (max-width: 1180px) {
+  html:has(.site-header-rail-short) { --site-header-height: 121px; }
+  .site-header .site-header-rail-short { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 68px 52px; }
+  .site-header .site-header-rail-short .site-header-actions { grid-area: 1 / 2; justify-self: end; }
+  .site-header .site-header-rail-short .site-desktop-nav { display: flex; grid-area: 2 / 1 / 3 / -1; border-top: 1px solid var(--ae-line); }
+  .site-header .site-header-rail-short .site-menu-toggle { display: none; }
+  .site-header[data-compact="true"] .site-header-rail-short { display: flex; }
+  .site-header[data-compact="true"] .site-header-rail-short .site-desktop-nav { display: flex; border-top: 0; }
+  .site-header[data-compact="true"] .site-header-rail-short .site-menu-toggle { display: none; }
 }
 @media screen and (min-width: 1181px) {
   html:has(.site-header-rail-corporate) { --site-header-height: 121px; }
@@ -105,4 +117,12 @@
   @supports not selector(::-webkit-scrollbar) {
     .site-header * { scrollbar-width: thin; scrollbar-color: var(--ae-red) var(--ae-surface); }
   }
+}
+
+/* Header call to action («Создать проект», «Оставить резюме») shows on every page above 1000px, as before the redesign. */
+@media screen and (min-width: 1001px) {
+  .site-header .site-header-actions > a.brand-header-contact.brand-header-contact { display: inline-flex; align-items: center; justify-content: center; }
+}
+@media screen and (max-width: 1000px) {
+  .site-header .site-header-actions > a.brand-header-contact.brand-header-contact { display: none; }
 }
