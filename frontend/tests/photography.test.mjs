@@ -24,6 +24,12 @@ test('photographs have local verified bytes and bounded provenance', () => {
   }
 });
 
+test('each source image is stored once and shared by records', () => {
+  const photos = Object.values(productPhotographyManifest.photos);
+  assert.equal(new Set(photos.map(photo => photo.sourceSha256)).size, photos.length);
+  assert.equal(new Set(photos.map(photo => photo.path)).size, photos.length);
+});
+
 test('all six real enterprise profiles and three verified project photos are mapped', () => {
   for (const id of ['ktz','asia-trafo','aemz','utz','petz','elmo']) assert.ok(getManufacturerPhoto(id));
   for (const id of ['petropavlovsk','nura','yassy']) assert.ok(getProjectPhoto(id));
@@ -36,7 +42,7 @@ test('all six real enterprise profiles and three verified project photos are map
 
 test('photo coverage is an explicit record allow-list, never a category guess', () => {
   assert.equal(matched.length, Object.keys(productPhotographyManifest.records).length);
-  assert.equal(matched.length, 175);
+  assert.equal(matched.length, 228);
   for (const product of demoProducts) assert.equal(getProductPhotograph(product), null);
   assert.equal(getProductPhotograph({...matched[0], id:'unreviewed-product'}), null);
   assert.equal(getProductPhotograph(Object.create(matched[0])), null);
@@ -83,7 +89,7 @@ test('TM conservator photo and KSO photo cannot leak to different series', () =>
   assert.equal(getProductPhotograph(officialProducts.find(p=>p.id==='kso-366')),null);
 });
 
-test('all 175 photos survive the actual Node catalog source and public DTO contract', () => {
+test('all 228 photos survive the actual Node catalog source and public DTO contract', () => {
   for (const id of Object.keys(productPhotographyManifest.records)) {
     const api = normalizeApiProduct(photoPublicDto(id));
     assert.ok(getProductPhotograph(api), id);
