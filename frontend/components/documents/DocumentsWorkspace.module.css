@@ -6,9 +6,9 @@
 .signing p, .signing h3 { margin: 0; }
 .signingHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .signingHeader h3 { overflow-wrap: anywhere; }
-.signingPreview { display: grid; gap: 10px; margin: 0; padding: 16px; background: #f3f6f9; border-radius: 10px; }
+.signingPreview { display: grid; gap: 10px; margin: 0; padding: 16px; background: var(--ae-white); border-radius: var(--ae-card-radius); }
 .signingPreview div { display: grid; grid-template-columns: minmax(100px, 140px) minmax(0, 1fr); gap: 12px; }
-.signingPreview dt { color: #526174; }
+.signingPreview dt { color: var(--ae-muted); }
 .signingPreview dd { margin: 0; overflow-wrap: anywhere; }
 .signingHash { font-family: monospace; font-size: 0.9rem; }
 .signingActions { display: flex; flex-wrap: wrap; gap: 10px; }

@@ -1,82 +1,97 @@
 @media screen {
+  /* Local client cabinet: UI kit admin layout (side nav with blush selection, panels, kit fields). */
+  .brand-utility .site-main:has(.client-workspace, .client-document-page) { background: var(--ae-white); }
+  .brand-utility .eco-page:has(.client-workspace) { background: var(--ae-white); }
+
   .client-shell.client-workspace {
-    grid-template-columns: minmax(190px, 232px) minmax(0, 1fr);
+    grid-template-columns: minmax(200px, 240px) minmax(0, 1fr);
     gap: clamp(24px, 4vw, 56px);
     align-items: start;
   }
 
   .client-workspace .client-sidebar {
-    padding: 20px 16px;
-    background: #222528;
-    color: #fff;
-    border-top: 3px solid var(--site-red);
+    gap: 2px;
+    padding: 0;
+    background: transparent;
+    color: var(--ae-ink);
+    border: 0;
   }
 
   .client-workspace .client-sidebar .site-eyebrow {
-    margin: 0 0 12px;
-    padding-inline: 10px;
-    color: #ffaab4;
+    margin: 0 0 10px;
+    padding-inline: 14px;
+    color: var(--ae-red);
   }
 
-  .client-workspace .client-sidebar nav { display: grid; gap: 4px; }
+  .client-workspace .client-sidebar nav { display: grid; gap: 2px; }
 
   .client-workspace .client-sidebar :is(nav a, .client-server-link) {
     display: flex;
     align-items: center;
-    min-height: 44px;
-    padding: 8px 10px;
-    border-inline-start: 2px solid transparent;
-    font-size: 14px;
-    line-height: 1.4;
+    min-height: var(--ae-control-size);
+    padding: var(--ae-control-padding);
+    border: 0;
+    border-radius: var(--ae-radius);
+    color: var(--ae-ink);
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1.35;
+    transition: background-color var(--ae-motion), color var(--ae-motion);
   }
 
-  .client-workspace .client-sidebar :is(nav a:hover, a[aria-current="page"], .client-server-link:hover) {
-    background: #ffffff12;
-    border-inline-start-color: #ffaab4;
-    color: #fff;
+  @media (hover: hover) {
+    .client-workspace .client-sidebar :is(nav a, .client-server-link):hover { background: var(--ae-panel); color: var(--ae-red); }
   }
+  .client-workspace .client-sidebar nav a[aria-current="page"] { background: var(--ae-blush); color: var(--ae-red); font-weight: 700; }
 
-  .client-workspace .client-sidebar a:focus-visible { outline-color: #ffaab4; }
-
-  .client-workspace .client-sidebar .client-server-link { margin-top: 8px; color: #ffbcc4; }
+  .client-workspace .client-sidebar .client-server-link { margin-top: 8px; border-top: 1px solid var(--ae-line); border-radius: 0 0 var(--ae-radius) var(--ae-radius); color: var(--ae-red); }
   .client-workspace .client-sidebar > p:last-child {
-    margin: 12px 10px 0;
-    padding-top: 12px;
-    border-top: 1px solid #ffffff30;
-    color: #d7d8d9;
+    margin: 8px 14px 0;
+    padding: 0;
+    border: 0;
+    color: var(--ae-muted);
     font-size: 12px;
     line-height: 1.5;
   }
 
   .client-workspace .client-content h1 {
     margin: 24px 0 20px;
-    font-weight: 650;
+    font-weight: 700;
     overflow-wrap: anywhere;
   }
+  .client-workspace .client-content :is(h2, h3) { font-weight: 700; letter-spacing: -.02em; }
 
-  .client-workspace .client-content > .eco-notice {
+  /* Messages follow kit Notice: quiet panel text, blush for errors. */
+  .client-workspace .client-content .eco-notice {
+    margin: 0 0 16px;
     padding: 14px 18px;
     border: 0;
-    border-inline-start: 3px solid var(--site-red);
-    background: #f2f2f1;
-    color: var(--site-muted);
+    border-radius: var(--ae-radius);
+    background: var(--ae-panel);
+    color: var(--ae-muted);
+    font-size: .86rem;
   }
+  .client-workspace .client-content .eco-result,
+  .client-workspace .client-content .error { margin: 0 0 16px; padding: 12px 16px; border: 0; border-radius: var(--ae-radius); font-size: .9rem; line-height: 1.6; }
+  .client-workspace .client-content .eco-result { background: #e8f3eb; color: #255b35; }
+  .client-workspace .client-content .error { background: var(--ae-blush); color: var(--ae-red); }
 
-  .client-workspace .client-content .eco-facts {
-    gap: 0;
-    margin-block: 12px 20px;
-    border: 1px solid var(--site-line);
-  }
-
+  /* Overview counters render as kit Metrics. */
+  .client-workspace .client-content .eco-facts { gap: 12px; margin-block: 12px 20px; border: 0; }
   .client-workspace .client-content .eco-facts > div {
-    border-top: 0;
-    padding: clamp(14px, 3vw, 28px);
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: clamp(16px, 3vw, 28px);
+    border: 0;
+    border-radius: var(--ae-card-radius);
+    background: var(--ae-surface);
   }
-
-  .client-workspace .client-content .eco-facts > div + div { border-inline-start: 1px solid var(--site-line); }
-  .client-workspace .client-content .eco-facts dd { color: var(--site-red-hover); font-size: clamp(28px, 4vw, 52px); line-height: 1; }
-  .client-workspace .client-content .eco-facts dt { font-size: 13px; }
+  .client-workspace .client-content .eco-facts dd { color: var(--ae-red); font-size: clamp(1.75rem, 4vw, 3rem); font-weight: 750; letter-spacing: -.055em; line-height: 1.05; }
+  .client-workspace .client-content .eco-facts dt { margin: 0; color: var(--ae-muted); font-size: .86rem; }
   .client-workspace .client-content .eco-facts dt a { text-decoration: underline; text-underline-offset: 4px; }
+  .client-workspace .client-content .eco-facts dt a:hover { color: var(--ae-red); }
 
   .client-workspace .client-overview-heading {
     display: flex;
@@ -88,37 +103,91 @@
   }
   .client-workspace .client-content .client-overview-heading h1 { margin: 0; }
   .client-workspace .client-resume {
-    padding: clamp(18px, 4vw, 36px);
-    margin-bottom: 18px;
-    border-top: 3px solid var(--site-red);
-    background: #fff;
+    padding: clamp(18px, 4vw, 32px);
+    margin-bottom: 12px;
+    border: 0;
+    border-radius: var(--ae-card-radius);
+    background: var(--ae-panel);
   }
   .client-workspace .client-resume h2 { margin: 0 0 12px; overflow-wrap: anywhere; }
   .client-workspace .client-resume .site-eyebrow { margin: 0 0 12px; }
-  .client-workspace .client-resume .site-text-link { text-decoration: underline; text-underline-offset: 4px; }
 
-  .client-workspace .client-content :is(form.eco-form, .eco-empty, .client-document-row) {
-    padding: clamp(16px, 3vw, 32px);
-    border: 1px solid var(--site-line);
-    background: #fff;
+  .client-workspace .client-content :is(form.eco-form, .eco-form, .eco-empty, .client-document-row) {
+    padding: clamp(16px, 3vw, 28px);
+    border: 0;
+    border-radius: var(--ae-card-radius);
+    background: var(--ae-panel);
   }
+  .client-workspace .client-content .client-document-row { margin-top: 12px; }
+  .client-workspace .client-content .eco-form { gap: 14px; margin-bottom: 20px; }
+  .client-workspace .client-content .eco-form label { gap: 6px; color: var(--ae-ink); font-size: .86rem; font-weight: 650; }
+  .client-workspace .client-content :is(.eco-form, .client-items) :is(input:not([type=checkbox], [type=radio], [type=file]), select, textarea) {
+    min-height: var(--ae-control-size);
+    padding: var(--ae-control-padding);
+    border: 1px solid transparent;
+    border-radius: var(--ae-radius);
+    background: var(--ae-white);
+    color: var(--ae-ink);
+  }
+  .client-workspace .client-content .client-items :is(input, select, textarea) { background: var(--ae-panel); }
+  .client-workspace .client-content :is(.eco-form, .client-items) :is(input, select, textarea):hover:not(:disabled, [aria-invalid=true]) { border-color: var(--ae-line); }
+  .client-workspace .client-content .eco-form [aria-invalid=true] { background: var(--ae-blush); border-color: var(--ae-red); }
+  .client-workspace .client-content .eco-form input[type=file] { padding: 10px 14px; border: 0; border-radius: var(--ae-radius); background: var(--ae-white); font-size: .86rem; }
+  .client-workspace .client-content .eco-form > button { justify-self: start; }
 
   .client-workspace .client-content .eco-empty { text-align: start; margin: 20px 0 0; }
   .client-workspace .client-content .eco-empty > :first-child { margin-top: 0; }
-  .client-workspace .client-content .eco-empty > a { text-decoration: underline; text-underline-offset: 4px; }
-  .client-workspace .client-content .eco-grid > .eco-card { padding: clamp(16px, 2vw, 24px); }
-  .client-workspace .client-content .client-document-row h2 { margin-top: 0; }
-  .client-workspace .client-project-list > .eco-card:hover { border-color: var(--site-red); }
+  .client-workspace .client-content .eco-empty > a { color: var(--ae-red); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+  .client-workspace .client-content :is(.eco-grid, .client-project-list) { gap: 12px; }
+  .client-workspace .client-content :is(.eco-grid, .client-project-list) > .eco-card,
+  .client-workspace .client-content > .eco-card {
+    padding: clamp(16px, 2vw, 24px);
+    border: 0;
+    border-radius: var(--ae-card-radius);
+    background: var(--ae-panel);
+    transform: none;
+  }
+  .client-workspace .client-content > .eco-card + .eco-card { margin-top: 12px; }
+  .client-workspace .client-content .eco-card .site-metadata { color: var(--ae-red); }
+  .client-workspace .client-content .eco-card :is(h2, h3) { margin: 10px 0; font-size: 1.3rem; }
+  .client-workspace .client-content .eco-card p { color: var(--ae-muted); }
+  .client-workspace .client-content .eco-card > a:not(.site-text-link) { color: var(--ae-red); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+  @media (hover: hover) { .client-workspace .client-project-list > .eco-card:hover { background: var(--ae-blush); } }
   .client-workspace .client-project-list .eco-card h2 { overflow-wrap: anywhere; }
   .client-workspace .client-content :is(.eco-card, .client-document-row, .client-file) { overflow-wrap: anywhere; }
   .client-workspace .client-content :is(form, .client-items) :is(input, select, textarea) { font-size: 16px; min-width: 0; }
-  .client-workspace .client-content :is(.eco-result, .error) { padding: 12px 16px; border-inline-start: 3px solid currentColor; }
 
+  /* Project detail rows and lists. */
+  .client-workspace .client-items > article { border-color: var(--ae-line); }
+  .client-workspace .client-items > article a { font-weight: 650; }
+  .client-workspace .client-items > article a:hover { color: var(--ae-red); }
+  .client-workspace .client-items p { color: var(--ae-muted); }
+  .client-workspace .client-items label { color: var(--ae-muted); font-weight: 650; }
+  .client-workspace .client-items button {
+    display: inline-grid;
+    place-items: center;
+    width: var(--ae-control-size);
+    height: var(--ae-control-size);
+    border-radius: var(--ae-radius);
+    color: var(--ae-muted);
+    transition: background-color var(--ae-motion), color var(--ae-motion);
+  }
+  .client-workspace .client-items button:hover { background: var(--ae-blush); color: var(--ae-red); }
+  .client-workspace .client-manager-toggle { min-height: var(--ae-control-size); color: var(--ae-muted); }
+  .client-workspace .client-manager-toggle input { width: 18px; height: 18px; accent-color: var(--ae-red); }
+  .client-workspace :is(.client-file, .client-history li) { border-color: var(--ae-line); }
+  .client-workspace :is(.client-file small, .client-history time) { color: var(--ae-muted); }
+  .client-workspace .client-content button.site-text-link { margin-top: 20px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+
+  /* Printable local documents: screen chrome only; print output is untouched. */
+  .brand-utility .eco-page:has(.client-document-page) { background: var(--ae-white); }
   .client-document-page .document-controls:first-child {
     justify-content: flex-end;
     margin-bottom: 18px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--site-line);
+    padding: 12px 16px;
+    border: 0;
+    border-radius: var(--ae-card-radius);
+    background: var(--ae-panel);
   }
 
   .client-document-page .document-controls:first-child > a {
@@ -126,18 +195,27 @@
     align-items: center;
     margin-inline-end: auto;
     min-height: 44px;
+    color: var(--ae-red);
     font-size: 14px;
+    font-weight: 650;
     text-decoration: underline;
     text-underline-offset: 4px;
   }
 
-  .client-document-page .document-controls:first-child button { border-color: var(--site-line); }
-  .client-document-page .document-controls:first-child button:disabled { opacity: .6; }
-  .client-document-page .client-print-document { border-top: 3px solid var(--site-red); padding: clamp(18px, 4vw, 44px); overflow-wrap: anywhere; }
-  .client-document-page .client-print-document h1 { font-size: clamp(27px, 4vw, 42px); }
-  .client-document-page .document-controls.eco-section { padding: clamp(18px, 3vw, 32px); border: 1px solid var(--site-line); }
+  .client-document-page .client-print-document { border: 1px solid var(--ae-line); border-radius: var(--ae-card-radius); padding: clamp(18px, 4vw, 44px); overflow-wrap: anywhere; }
+  .client-document-page .client-print-document h1 { font-size: clamp(27px, 4vw, 42px); font-weight: 700; }
+  .client-document-page .client-print-document :is(th, td) { border-color: var(--ae-line); }
+  .client-document-page .client-print-document th { background: var(--ae-panel); }
+  .client-document-page .document-draft { border-radius: var(--ae-radius); border-color: var(--ae-red); background: var(--ae-blush); color: var(--ae-red); }
+  .client-document-page .document-controls.eco-section { padding: clamp(18px, 3vw, 28px); border: 0; border-radius: var(--ae-card-radius); background: var(--ae-panel); }
+  .client-document-page .document-controls.eco-section h2 { margin-top: 0; font-weight: 700; }
+  .client-document-page .document-controls.eco-section :is(input, textarea, select) { min-height: var(--ae-control-size); border: 1px solid transparent; border-radius: var(--ae-radius); background: var(--ae-white); }
+  .client-document-page .document-price { border-color: var(--ae-line); }
+  .client-document-page .eco-notice { padding: 14px 18px; border: 0; border-radius: var(--ae-radius); background: var(--ae-white); color: var(--ae-muted); }
+  .client-document-page > .eco-notice { background: var(--ae-panel); }
+  .client-document-page > .error { padding: 12px 16px; border-radius: var(--ae-radius); background: var(--ae-blush); color: var(--ae-red); }
   .client-document-page .document-price input { font-size: 16px; }
-  .client-document-empty { padding: clamp(24px, 5vw, 54px); margin-block: 42px 64px; border: 1px solid var(--site-line); border-top: 3px solid var(--site-red); }
+  .client-document-empty { padding: clamp(24px, 5vw, 48px); margin-block: 42px 64px; border: 0; border-radius: var(--ae-card-radius); background: var(--ae-panel); }
 
   @media (max-width: 850px) {
     .client-shell.client-workspace { grid-template-columns: minmax(0, 1fr); padding-block: 24px 48px; }
@@ -149,7 +227,6 @@
   @media (max-width: 550px) {
     .client-workspace .client-sidebar nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .client-workspace .client-content .eco-facts { grid-template-columns: minmax(0, 1fr); }
-    .client-workspace .client-content .eco-facts > div + div { border-inline-start: 0; border-top: 1px solid var(--site-line); }
     .client-workspace .client-content :is(.eco-grid, .client-project-list),
     .client-document-page .client-invoice-fields { grid-template-columns: minmax(0, 1fr); }
   }
