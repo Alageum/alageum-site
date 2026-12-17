@@ -5,35 +5,38 @@
 }
 
 
+/* On the dark video hero the kit tints are too faint: primary uses the kit hover fill. */
+.brand-experience .corp-home .corp-hero-copy .site-button-primary { color: var(--ae-white); background: var(--ae-red); }
+.brand-experience .corp-home .corp-hero-copy .site-button-primary:hover { background: var(--ae-red-hover); }
+
 .brand-experience .corp-home .corp-home-company-link {
-  color: #fff;
-  border-color: #ffffffbd;
-  background: #17191aa6;
+  color: var(--ae-white);
+  background: rgb(255 255 255 / 16%);
+  backdrop-filter: blur(6px);
 }
 
 .brand-experience .corp-home .corp-home-company-link:hover {
-  color: var(--site-ink);
-  background: #fff;
-  border-color: #fff;
+  color: var(--ae-ink);
+  background: var(--ae-white);
 }
 
 .brand-experience .corp-home .corp-hero-copy .site-actions { gap: 12px; }
 .brand-experience .corp-home .corp-hero-copy .site-actions > a { flex: none; }
 
-.brand-experience .corp-home #equipment { background: #f4f3f0; }
+.brand-experience .corp-home #equipment { background: var(--ae-white); }
 
+.brand-experience .corp-home .corp-equipment-grid { gap: 12px; border: 0; }
 .brand-experience .corp-home .corp-equipment-card {
-  background: #fff;
-  border: 1px solid #deded9;
-  border-top: 2px solid #282a2c;
+  border: 0;
+  border-radius: var(--ae-card-radius);
+  background: var(--ae-panel);
 }
+.brand-experience .corp-home .corp-equipment-card :is(img, .corp-equipment-photo) { border-radius: var(--ae-radius); }
 
-.brand-experience .corp-home .corp-equipment-card:hover {
-  background: #fff;
-  border-top-color: var(--site-red);
-}
+.brand-experience .corp-home .corp-equipment-card:hover { background: var(--ae-blush); }
+.brand-experience .corp-home .corp-equipment-card:hover h3 { color: var(--ae-red); }
 
-.brand-experience .corp-home .corp-equipment-card .corp-card-index { color: #595d60; }
+.brand-experience .corp-home .corp-equipment-card .corp-card-index { color: var(--ae-red); font-weight: 700; }
 
 @media (max-width: 760px) {
   .brand-experience .corp-home .corp-hero-copy .site-actions {
@@ -48,16 +51,14 @@
   .brand-experience .corp-home .corp-hero-copy .site-actions svg { flex: none; }
 }
 
-.corp-home-industries { background: #f5f4f1; }
+.corp-home-industries { background: var(--ae-white); }
 .corp-home-industry-list {
-  --industry-rule: #deded9;
+  --industry-rule: var(--ae-line);
   display: grid;
   grid-auto-rows: 1fr;
   margin: 0;
   padding: 0;
-  background: #fff;
-  border: 1px solid var(--industry-rule);
-  border-top: 2px solid var(--site-ink);
+  border-block: 1px solid var(--industry-rule);
   list-style: none;
 }
 .corp-home-industry-list > li { min-width: 0; }
@@ -70,33 +71,28 @@
   min-height: 78px;
   height: 100%;
   padding: 15px clamp(16px, 2vw, 28px);
-  color: var(--site-ink);
+  border-radius: var(--ae-radius);
+  color: var(--ae-ink);
   text-decoration: none;
 }
-.corp-home-industry-card:is(:hover, :focus-visible) {
-  background: #faf6f5;
-  box-shadow: inset 3px 0 var(--site-red);
-}
+.corp-home-industry-card:is(:hover, :focus-visible) { background: var(--ae-panel); }
 .corp-home-industry-card:focus-visible {
-  outline: 2px solid var(--site-red);
+  outline: 2px solid var(--ae-red);
   outline-offset: -2px;
 }
-.corp-home-industry-card:is(:hover, :focus-visible) h3 {
-  text-decoration: underline;
-  text-underline-offset: .18em;
-  text-decoration-thickness: 1px;
-}
+.corp-home-industry-card:is(:hover, :focus-visible) h3 { color: var(--ae-red); }
 .corp-home-industry-icon {
   display: grid;
   place-items: center;
   width: 40px;
   height: 40px;
-  color: var(--site-red);
-  background: #f8eeee;
+  border-radius: var(--ae-radius);
+  color: var(--ae-red);
+  background: var(--ae-blush);
 }
 .corp-home-industry-card:is(:hover, :focus-visible) .corp-home-industry-icon {
-  color: #fff;
-  background: var(--site-red);
+  color: var(--ae-white);
+  background: var(--ae-red);
 }
 .corp-home-industry-card h3 {
   margin: 0;
@@ -106,12 +102,12 @@
 .corp-home-industry-card p {
   max-width: 68ch;
   margin: 0;
-  color: #515459;
+  color: var(--ae-muted);
   font-size: .9rem;
   line-height: 1.55;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .corp-home-industry-card { transition: background-color 160ms ease, box-shadow 160ms ease; }
+  .corp-home-industry-card { transition: background-color 160ms ease; }
   .corp-home-industry-icon { transition: background-color 160ms ease, color 160ms ease; }
 }
 @media (max-width: 760px) {
@@ -133,7 +129,7 @@
   }
 }
 
-.corp-home-contact { background: #f3f2ef; border-top: 1px solid #d8d8d3; }
+.corp-home-contact { background: var(--ae-white); border-top: 1px solid var(--ae-line); }
 .corp-home-contact-layout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -145,32 +141,35 @@
 .corp-home-contact-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .corp-home-contact-links a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: .22em; }
 .corp-home-contact fieldset { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; gap: 14px; }
-.corp-home-contact label { display: grid; gap: 5px; font-size: .95rem; }
+.corp-home-contact label { display: grid; gap: 6px; font-size: .86rem; font-weight: 650; }
 .corp-home-contact :is(input, textarea) {
   width: 100%;
-  min-height: 44px;
-  padding: 10px 12px;
-  color: inherit;
-  background: #fff;
-  border: 1px solid #a2a3a5;
-  border-radius: 0;
+  min-height: var(--ae-control-size);
+  padding: var(--ae-control-padding);
+  color: var(--ae-ink);
+  background: var(--ae-panel);
+  border: 1px solid transparent;
+  border-radius: var(--ae-radius);
   font: inherit;
+  font-weight: 500;
+  line-height: 1.45;
 }
-.corp-home-contact textarea { resize: vertical; }
+.corp-home-contact :is(input, textarea):hover { border-color: var(--ae-line); }
+/* Beats the site-wide field rule in alageum-theme.css. */
+.site-main .corp-home-contact.corp-home-contact :is(input, textarea):user-invalid { background: var(--ae-blush); border-color: var(--ae-red); }
+.corp-home-contact textarea { min-height: 92px; resize: vertical; }
 .corp-home-contact button { justify-self: start; }
 @media (max-width: 760px) {
   .corp-home-contact-layout { grid-template-columns: 1fr; }
 }
 .corp-home-contact-success:not(:empty) {
   margin-top: 14px;
-  padding: 12px 14px;
-  border-inline-start: 3px solid #237548;
-  background: #e7f2eb;
-  color: #1c5838;
+  color: #255b35;
+  font-size: .88rem;
 }
-.corp-home-contact [role="alert"] { color: #a8192d; }
+.corp-home-contact [role="alert"] { color: var(--ae-red); font-size: .88rem; }
 
-.corp-home-enterprises { background: #f3f2ef; }
+.corp-home-enterprises { background: var(--ae-panel); }
 .corp-home-enterprise-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -179,7 +178,7 @@
   padding: 0;
   list-style: none;
 }
-.corp-home-enterprise-list li { border-top: 1px solid #d8d8d3; }
+.corp-home-enterprise-list li { border-top: 1px solid var(--ae-line); }
 .corp-home-enterprise-list a {
   display: flex;
   align-items: center;
@@ -191,8 +190,11 @@
   font-weight: 500;
   line-height: 1.35;
 }
-.corp-home-enterprise-list a:hover { color: var(--site-red); }
-.corp-home-enterprise-list svg { flex: none; color: var(--site-red); }
+.corp-home-enterprise-list a:hover { color: var(--ae-red); }
+.corp-home-enterprise-list svg { flex: none; color: var(--ae-red); }
 @media (max-width: 760px) {
   .corp-home-enterprise-list { grid-template-columns: 1fr; }
 }
+.corp-home-contact-links a { color: var(--ae-red); font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
+.corp-home-contact-links a:hover { color: var(--ae-red-hover); }
+.corp-home .eco-notice { border: 0; border-radius: var(--ae-card-radius); background: var(--ae-panel); color: var(--ae-muted); }
