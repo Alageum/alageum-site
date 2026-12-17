@@ -23,7 +23,8 @@ export default async function Project({ params }) {
   if (!item) notFound();
   const photo = getProjectPhoto(item.id);
   const supply = item.kind === 'supply';
-  const variant = supply ? photo ? 'split' : 'wide' : 'dark';
+  // Dark hero only over a photo; without one use the calm panel hero.
+  const variant = photo ? (supply ? 'split' : 'dark') : 'wide';
   const facts = item.facts?.filter(fact => fact.value !== item.metric);
   const title = supply ? 'Оборудование для объекта' : 'Задача проекта';
 

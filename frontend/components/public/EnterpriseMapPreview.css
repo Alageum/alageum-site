@@ -482,3 +482,100 @@
 }
 
 .story-geography .corp-map-pin:is(:focus-visible, .is-preview) { z-index: 3; }
+
+/* UI kit map states: calm light panel, grey regions, red selection. */
+.public-story.story-geography .corp-geography { --corp-navy: var(--ae-panel); background: transparent; color: var(--ae-ink); gap: 0 clamp(22px, 3.2vw, 46px); }
+.story-geography .corp-geo-sidebar { padding-inline: 0; }
+.story-geography .corp-geo-sidebar > .site-eyebrow { color: var(--ae-red); }
+.story-geography .enterprise-category-filter-shell::after,
+.story-geography .enterprise-category-filter > button::before,
+.story-geography .enterprise-category-filter > div > button::before { display: none; }
+.story-geography .enterprise-category-filter { margin-inline: 0; width: 100%; scrollbar-color: var(--ae-line) transparent; }
+.story-geography .enterprise-category-filter > button[aria-pressed],
+.story-geography .enterprise-category-filter > div > button[aria-expanded] {
+  min-height: var(--ae-control-size);
+  padding-inline: 14px;
+  border: 0;
+  border-top: 1px solid var(--ae-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ae-ink);
+  font-size: var(--ae-control-font-size);
+  font-weight: 650;
+}
+.story-geography .corp-city-filter button span { color: var(--ae-muted); }
+.story-geography .enterprise-category-filter > button[aria-pressed=true],
+.story-geography .enterprise-category-filter > div > button[aria-expanded=true] { color: var(--ae-red); }
+.story-geography .corp-city-filter button:is(:hover, :active) { background: var(--ae-panel); color: var(--ae-red); }
+.story-geography .enterprise-category-items { padding: 4px 0 12px; background: transparent; }
+.story-geography .enterprise-category-items li { border-bottom: 0; border-top: 1px solid var(--ae-line); padding: 0; }
+.story-geography .enterprise-category-items li::after { display: none; }
+.story-geography .enterprise-category-items li > :is(span, small) { margin-inline: 14px; }
+.story-geography .enterprise-category-items li > span { display: block; padding-top: 10px; }
+.story-geography .enterprise-category-items li > small { padding-bottom: 10px; }
+.story-geography .corp-city-filter .enterprise-category-items button { width: 100%; min-height: var(--ae-control-size); padding: 8px 14px 8px 24px; background: transparent; color: var(--ae-ink); }
+.story-geography .enterprise-category-items small { color: var(--ae-muted); }
+.story-geography .corp-city-filter .enterprise-category-items button[aria-pressed=true] { background: transparent; color: var(--ae-red); box-shadow: none; text-decoration: underline; text-underline-offset: .2em; }
+.story-geography .enterprise-category-items button[aria-pressed=true] small { color: var(--ae-muted); }
+
+.story-geography .corp-map-panel { padding: 16px; background: var(--ae-panel); border-radius: var(--ae-card-radius); }
+.story-geography .corp-map-label { color: var(--ae-muted); }
+.story-geography .corp-map-scene > svg { color: var(--ae-muted); }
+.story-geography .corp-country-fill { fill: #e1e1e1; stroke: var(--ae-white); stroke-width: 1; transition: fill var(--ae-motion); }
+.story-geography .corp-region-surface.is-hovered { fill: #d0cccc; }
+.story-geography .corp-region-boundary { stroke: var(--ae-white); stroke-opacity: 1; }
+.story-geography .corp-map .corp-region-raised { fill: #d0cccc; stroke: var(--ae-white); filter: drop-shadow(0 calc(6px / var(--map-scale)) calc(6px / var(--map-scale)) rgb(30 39 53 / 18%)); }
+.story-geography .corp-map .corp-region-raised.is-selected { fill: #d0cccc; stroke: var(--ae-red); }
+.story-geography .corp-region-surface:focus-visible { stroke: var(--ae-red) !important; }
+.story-geography #enterprise-map-wave stop { stop-color: var(--ae-white); }
+.story-geography .corp-map-grid { opacity: .5; }
+.story-geography .corp-country-name { color: #b3b3b3; }
+.story-geography .corp-map-pin i { background: #6e6a69; box-shadow: 0 0 0 1.5px var(--ae-white); }
+.story-geography .corp-map-pin:hover i,
+.story-geography .corp-map-pin[aria-pressed=true] i,
+.story-geography .corp-map-pin.is-preview i { background: var(--ae-red); box-shadow: 0 0 0 1.5px var(--ae-white), 0 0 0 7px rgb(204 37 49 / 16%); }
+.story-geography .corp-map-pin span { background: transparent; color: var(--ae-ink); font-weight: 650; }
+.story-geography .corp-map-pin.is-preview > span,
+.story-geography .corp-map-pin[aria-pressed=true] > span { color: var(--ae-red); background: var(--ae-blush); box-shadow: none; border-radius: 4px; }
+.story-geography .enterprise-pin-count { background: var(--ae-ink); color: var(--ae-white); }
+.story-geography .corp-map-legend { color: var(--ae-muted); }
+.story-geography .corp-map-legend span::before { border-color: var(--ae-line); }
+.story-geography .corp-map-note { color: var(--ae-muted); }
+.story-geography .corp-map-note a { color: var(--ae-red); }
+@keyframes enterprise-marker-pulse { from { box-shadow: 0 0 0 0 rgb(204 37 49 / 40%); } 55%, to { box-shadow: 0 0 0 9px rgb(204 37 49 / 0%); } }
+
+/* Toolbar buttons and city select = kit secondary button / field. */
+.story-geography .enterprise-map-toolbar :is(.corp-map-reset, .enterprise-map-motion) {
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: var(--ae-radius);
+  background: var(--ae-secondary-rest, rgb(43 42 41 / 5%));
+  color: var(--ae-ink);
+  font-weight: 650;
+  cursor: pointer;
+}
+.story-geography .enterprise-map-toolbar :is(button:hover, button[aria-pressed="true"]) { background: var(--ae-surface-hover); }
+.story-geography .enterprise-map-city-select select { border: 1px solid transparent; border-radius: var(--ae-radius); background: var(--ae-white); color: var(--ae-ink); }
+
+/* Detail cards are floating layers: white, soft kit shadow, no frame. */
+.enterprise-map-picker-window,
+.enterprise-map-detail-pane,
+.enterprise-map-preview { border: 0; border-radius: var(--ae-card-radius); box-shadow: var(--ae-shadow); color: var(--ae-ink); }
+.is-multi .enterprise-map-preview { box-shadow: none; }
+.enterprise-map-choice { border: 0; border-radius: var(--ae-radius); background: transparent; }
+.enterprise-map-choice:hover { background: var(--ae-panel); color: var(--ae-red); }
+.enterprise-map-choice[aria-pressed="true"] { background: var(--ae-blush); color: var(--ae-red); box-shadow: none; }
+.enterprise-map-choice-image { border-radius: var(--ae-radius); background: var(--ae-surface); color: var(--ae-muted); }
+.enterprise-map-choice-name small,
+.enterprise-map-preview-city,
+.enterprise-region-count,
+.enterprise-map-kind,
+.enterprise-map-preview-contact p { color: var(--ae-muted); }
+.enterprise-map-preview-contact { border-color: var(--ae-line); }
+.enterprise-map-preview-contact a { color: var(--ae-ink); }
+.enterprise-map-preview-contact a:hover,
+.enterprise-profile-title:hover { color: var(--ae-red); }
+.enterprise-map-preview .enterprise-map-preview-label { color: var(--ae-red); }
+@media (max-width: 760px) { .story-geography .corp-geo-sidebar { border-bottom: 0; padding-bottom: 16px; } .story-geography .enterprise-category-filter { block-size: auto; max-block-size: min(320px, 45svh); } }
+@media (max-width: 760px) { .story-geography .corp-country-name { font-size: clamp(14px, 5vw, 32.4px); } }
