@@ -9,9 +9,7 @@
 .link > span { font-size: 14px; font-weight: 550; line-height: 1.45; }
 .link small { color: var(--ae-muted); font-size: 11px; line-height: 1.5; }
 .trigger { width: 100%; flex-direction: row; align-items: center; justify-content: space-between; border: 0; border-bottom: 1px solid var(--ae-line); background: transparent; text-align: start; cursor: pointer; }
-.trigger svg { flex-shrink: 0; }
 .trigger[aria-expanded="true"] { color: var(--ae-red); border-color: var(--ae-red); }
-.trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
 .dialog {
   position: fixed;
   inset: var(--submenu-top, 0) auto auto var(--submenu-left, 0);
@@ -182,15 +180,6 @@
   }
 }
 :is(.equipmentGroup, .equipmentItem):focus-visible { outline-offset: -2px; }
-.treeChevron {
-  width: 7px;
-  height: 7px;
-  flex: 0 0 auto;
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-  transform: rotate(45deg);
-}
-.equipmentGroup[aria-expanded="true"] .treeChevron { transform: rotate(225deg); }
 .equipmentContent { min-width: 0; padding: 8px 4px 10px 0; }
 .equipmentContent h3 { margin: 0 0 8px; font-size: 15px; line-height: 1.4; }
 .equipmentProducts { margin: 0; padding: 0; list-style: none; }

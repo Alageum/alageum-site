@@ -63,7 +63,6 @@
 .page.page:global(.corp-investor) :global(.corp-contact-faq p) { line-height: 1.75; }
 .page :global(.public-faq summary) { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; padding: 18px 0; list-style: none; }
 .page :global(.public-faq summary::-webkit-details-marker) { display: none; }
-.page :global(.public-faq summary::after) { content: ''; width: 16px; height: 16px; flex: 0 0 16px; background: linear-gradient(var(--site-red), var(--site-red)) center / 16px 2px no-repeat, linear-gradient(var(--site-red), var(--site-red)) center / 2px 16px no-repeat; }
 .page :global(.public-faq details[open] > summary::after) { background-size: 16px 2px, 0 0; }
 .page.page:global(.corp-investor) :global([id]) { scroll-margin-top: 110px; }
 .page.page:global(.corp-investor) :global(a:focus-visible), .page.page:global(.corp-investor) :global(summary:focus-visible) { outline: 2px solid var(--site-red); outline-offset: 5px; }

@@ -115,3 +115,20 @@ body :is(.button, .buttonSecondary) {
 .muted { color: var(--ae-muted); }
 .sidebar a { border-radius: var(--ae-radius); font-weight: 650; }
 .sidebar a:hover, .sidebar a[aria-current=page] { background: var(--ae-blush); color: var(--ae-red); }
+
+/* Shared expand/collapse mark (kit Disclosure): "+" closed, "−" open. Open state follows the nearest control. */
+.ae-toggle-mark { position: relative; display: inline-block; flex: 0 0 14px; inline-size: 14px; block-size: 14px; color: var(--ae-red); pointer-events: none; }
+.ae-toggle-mark::before, .ae-toggle-mark::after { content: ''; position: absolute; inset: calc(50% - .7px) 1px auto; block-size: 1.4px; background: currentColor; }
+.ae-toggle-mark::after { transform: rotate(90deg); transition: transform var(--ae-motion); }
+:is([aria-expanded="true"], .is-open, details[open] > summary) > .ae-toggle-mark::after,
+details[open] > summary .ae-toggle-mark::after { transform: rotate(0deg); }
+/* Plain summaries without their own mark get the same drawing. */
+:is(.catalog-data-warning, .catalog-configuration, .product-original-illustration, .catalog-source-facts, .parametric-spec-details, .eco-details, .public-faq details) > summary { list-style: none; }
+:is(.catalog-data-warning, .catalog-configuration, .product-original-illustration, .catalog-source-facts, .parametric-spec-details, .eco-details, .public-faq details) > summary::-webkit-details-marker { display: none; }
+:is(.catalog-data-warning, .catalog-configuration, .product-original-illustration, .catalog-source-facts, .parametric-spec-details, .eco-details, .public-faq details) > summary::after {
+  content: ''; display: inline-block; inline-size: 14px; block-size: 14px; margin-inline-start: 10px; vertical-align: -2px; color: var(--ae-red);
+  background: linear-gradient(currentColor, currentColor) center / calc(100% - 2px) 1.4px no-repeat, linear-gradient(currentColor, currentColor) center / 1.4px calc(100% - 2px) no-repeat;
+  transition: background-size var(--ae-motion);
+}
+:is(.catalog-data-warning, .catalog-configuration, .product-original-illustration, .catalog-source-facts, .parametric-spec-details, .eco-details, .public-faq details)[open] > summary::after { background-size: calc(100% - 2px) 1.4px, 1.4px 0; }
+@media (prefers-reduced-motion: reduce) { .ae-toggle-mark::after, :is(.catalog-data-warning, .catalog-configuration, .product-original-illustration, .catalog-source-facts, .parametric-spec-details, .eco-details, .public-faq details) > summary::after { transition: none; } }

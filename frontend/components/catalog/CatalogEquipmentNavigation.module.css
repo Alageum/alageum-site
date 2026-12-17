@@ -33,21 +33,16 @@
   cursor: pointer;
 }
 .navigation summary::-webkit-details-marker { display: none; }
-.navigation summary::before,
-.chevron {
-  width: 6px;
-  height: 6px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(-45deg);
-}
 .navigation summary::before {
   content: '';
   position: absolute;
-  inset: 14px auto auto 10px;
+  inset: 11px auto auto 8px;
+  inline-size: 14px;
+  block-size: 14px;
+  color: var(--ae-red);
+  background: linear-gradient(currentColor, currentColor) center / calc(100% - 2px) 1.4px no-repeat, linear-gradient(currentColor, currentColor) center / 1.4px calc(100% - 2px) no-repeat;
 }
-.navigation details[open] > summary::before,
-.toggle[aria-expanded='true'] .chevron { transform: rotate(45deg); }
+.navigation details[open] > summary::before { background-size: calc(100% - 2px) 1.4px, 1.4px 0; }
 .children {
   margin: 0 0 5px 13px;
   border-inline-start: 1px solid var(--site-line);
@@ -108,5 +103,5 @@
   }
   .expanded { border-top: 1px solid var(--site-line); }
   .navigation :is(a, summary) { min-height: 44px; padding-block: 12px; }
-  .navigation summary::before { top: 17px; }
+  .navigation summary::before { top: 15px; }
 }

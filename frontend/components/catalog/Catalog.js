@@ -130,7 +130,7 @@ export default function Catalog() {
     <LocaleElement as="div" className={`catalog-workspace ${equipmentNavigationStyles.workspace}`}>
       <div className={equipmentNavigationStyles.sidebar}>
       <CatalogEquipmentNavigation activeId={direction ? direction.id : 'all'} />
-      <LocaleElement as="button" type="button" className="catalog-button filter-toggle" aria-expanded={filtersOpen} aria-controls="catalog-filters catalog-technical-filters" onClick={() => setFiltersOpen(!filtersOpen)}>Фильтры {activeFilters.length ? `(${activeFilters.length})` : ''}<LocaleElement as="span" aria-hidden="true">{filtersOpen ? '−' : '+'}</LocaleElement></LocaleElement>
+      <LocaleElement as="button" type="button" className="catalog-button filter-toggle" aria-expanded={filtersOpen} aria-controls="catalog-filters catalog-technical-filters" onClick={() => setFiltersOpen(!filtersOpen)}>Фильтры {activeFilters.length ? `(${activeFilters.length})` : ''}<span className="ae-toggle-mark" aria-hidden="true" /></LocaleElement>
       <LocaleElement as="aside" id="catalog-filters" className={`catalog-filters${filtersOpen ? ' is-open' : ''}`} aria-label="Фильтры каталога">
         <><LocaleElement as="div" className="filter-title parameter-title"><LocaleElement as="h2">Условия поиска</LocaleElement><LocaleElement as="button" type="button" className="text-button" onClick={resetFilters} disabled={!activeFilters.length}>Сбросить</LocaleElement></LocaleElement>
           {!demoMode && <LocaleElement as="label" className="catalog-field"><LocaleElement as="span" id="filter-record-kind-label">Тип записи</LocaleElement><LocaleElement as="select" aria-labelledby="filter-record-kind-label" value={params.recordKind || ''} onChange={(event) => update({ recordKind: event.target.value })}><LocaleElement as="option" value="">Серии и модели</LocaleElement><LocaleElement as="option" value="family">Только серии / семейства</LocaleElement><LocaleElement as="option" value="variant">Модели из таблиц</LocaleElement></LocaleElement></LocaleElement>}<LocaleElement as="p" className="filter-help">«—» означает: параметр не подтверждён.<br />Варианты напряжения уточняются по исполнению.</LocaleElement></>
@@ -180,7 +180,7 @@ export default function Catalog() {
                 <td><div className="row-actions">
                   <LocaleElement as="button" type="button" className="catalog-button compact" onClick={() => add(product)} aria-label={`${tx('В подборку')} ${tx(designation || product.name)}`}>В подборку <span aria-hidden="true">+</span></LocaleElement>
                   <LocaleElement as="button" type="button" className="quick-spec-toggle" aria-expanded={detailsOpen} aria-controls={`quick-specs-${product.id}`} onClick={() => toggleDetails(product.id)}>
-                    Характеристики <span aria-hidden="true">{detailsOpen ? '−' : '+'}</span>
+                    Характеристики <span className="ae-toggle-mark" aria-hidden="true" />
                   </LocaleElement>
                 </div></td>
               </tr>

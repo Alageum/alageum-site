@@ -97,8 +97,6 @@
 .questionnaireGroup[open] summary { color: var(--ae-red); }
 .questionnaireGroup .files { padding-inline: 12px; }
 .count { font-size: 12px; color: var(--site-muted); }
-.chevron { color: var(--ae-red); width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
-.questionnaireGroup[open] .chevron { transform: rotate(225deg); }
 .files li { display: flex; align-items: center; justify-content: space-between; gap: 12px 18px; padding: 8px 0; border-top: 1px solid var(--site-line); }
 .files li:last-child { border-bottom: 1px solid var(--site-line); }
 .questionnaireGroup li:last-child { border-bottom: 0; }

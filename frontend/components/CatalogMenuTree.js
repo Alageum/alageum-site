@@ -60,7 +60,7 @@ export default function CatalogMenuTree({ mobile = false, onNavigate }) {
           return <li key={group.label}>
             <E as="button" type="button" className={styles.equipmentGroup} aria-expanded={open}
               aria-controls={groupId} data-site-menu-link onClick={() => toggleGroup(group)}>
-              <E>{group.label}</E><span className={styles.treeChevron} aria-hidden="true" />
+              <E>{group.label}</E><span className="ae-toggle-mark" aria-hidden="true" />
             </E>
             <ul id={groupId} className={styles.equipmentBranches} hidden={!open}>
               {open && group.items.map(item => {

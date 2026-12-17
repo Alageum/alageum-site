@@ -137,7 +137,7 @@ export default function PageOrientation({menuOpen = false}) {
     </nav>
     {links.length > 1 && <details className={styles.outline} open={open}>
       <summary aria-controls={listId} aria-expanded={open} onClick={event => {event.preventDefault(); setExpandedPath(open ? null : contextKey);}}>
-        {text.sections}<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+        {text.sections}<span className="ae-toggle-mark" aria-hidden="true" />
       </summary>
       <nav id={listId} className={styles.list} aria-label={text.label}>
         {links.map(item => <a href={`#${item.anchor}`} key={item.id} aria-current={snapshot.current === item.id ? 'location' : undefined} onClick={() => setExpandedPath(null)}>{item.label}</a>)}
