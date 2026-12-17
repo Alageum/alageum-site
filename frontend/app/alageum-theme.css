@@ -101,7 +101,7 @@ body { color: var(--ae-ink); font-weight: 500; }
   color: var(--ae-ink);
 }
 .site-main :is(input, textarea):hover:not(:disabled, [aria-invalid=true]) { border-color: var(--ae-line); }
-.site-main [aria-invalid=true] { background: var(--ae-blush); border-color: var(--ae-red); }
+.site-main :is(input, textarea, select)[aria-invalid=true]:not([class*=selection]) { background: var(--ae-blush); border-color: var(--ae-red); }
 .form label { color: var(--ae-ink); font-size: .86rem; font-weight: 650; }
 .design-select select { border-color: transparent !important; border-radius: var(--ae-radius) !important; background: var(--ae-panel) !important; }
 .design-select select:hover, .design-select.is-open select { border-color: var(--ae-line) !important; }
