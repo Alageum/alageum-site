@@ -23,12 +23,12 @@ const guides = {
 
 const presentation = {
   'power-grid': { order: ['equipment', 'projects', 'inputs'] },
-  'oil-gas': { variant: 'dark', order: ['projects', 'inputs', 'equipment'] },
+  'oil-gas': { order: ['projects', 'inputs', 'equipment'] },
   'industry-mining': { order: ['projects', 'equipment', 'inputs'] },
-  'civil-construction': { variant: 'wide', order: ['inputs', 'equipment', 'projects'] },
-  'infrastructure-transport': { variant: 'dark', order: ['projects', 'equipment', 'inputs'] },
-  epc: { variant: 'dark', order: ['inputs', 'partners', 'projects', 'equipment'] },
-  renewables: { variant: 'wide', order: ['projects', 'inputs', 'equipment'] },
+  'civil-construction': { order: ['inputs', 'equipment', 'projects'] },
+  'infrastructure-transport': { order: ['projects', 'equipment', 'inputs'] },
+  epc: { order: ['inputs', 'partners', 'projects', 'equipment'] },
+  renewables: { order: ['projects', 'inputs', 'equipment'] },
 };
 
 const chapterLinks = {
@@ -202,7 +202,7 @@ export default async function IndustryPage({ params }) {
     partners: item.partners && <Section id="industry-partners" title="Инжиниринг и проектирование"><ReadingLinks items={item.partners} /></Section>,
   };
   return <Story name={`industry-${item.id} industry-story`}>
-    <Hero label={item.title} kicker={null} parent={{ href: '/industries', label: 'Отрасли' }} title={item.title} lead={item.description} photo={photo} variant={layout.variant}>
+    <Hero label={item.title} kicker={null} parent={{ href: '/industries', label: 'Отрасли' }} title={item.title} lead={item.description} photo={photo} variant="dark">
       {highlight && <SupplyHighlight project={highlight} copy={copy} />}
     </Hero>
     <ChapterNav items={layout.order.map(section => chapterLinks[section])} />
