@@ -1,11 +1,11 @@
 .story-corporate.story-engineering-organization .story-hero-wide {
-  background: #25282b;
-  color: #fff;
+  background: var(--ae-white);
+  color: var(--ae-ink);
 }
 
 .story-corporate.story-engineering-energia .story-hero-wide {
-  background: #e8ecef;
-  color: #25282b;
+  background: var(--ae-white);
+  color: var(--ae-ink);
 }
 
 .story-engineering-organization #engineering-work .story-checklist {
@@ -18,14 +18,11 @@
 
 .story-engineering-organization #engineering-work .story-checklist li {
   padding: 18px;
-  border-top: 2px solid #ce1727;
-  background: #f4f5f6;
+  border-radius: var(--ae-card-radius);
+  background: var(--ae-panel);
 }
 
 .story-engineering-organization #engineering-work .story-checklist li::before {
   content: none;
 }
 
-.story-corporate.story-engineering-promenergo .story-hero-wide :is(.story-breadcrumb, .story-lead) {
-  color: #e0e4e7;
-}

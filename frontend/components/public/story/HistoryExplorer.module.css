@@ -1,3 +1,4 @@
+/* Company history on the kit Timeline/Disclosure pattern. */
 .timeline {
   display: grid;
   grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
@@ -9,23 +10,24 @@
   position: sticky;
   top: 100px;
   min-width: 0;
-  padding: clamp(18px, 3vw, 38px);
-  background: #222527;
-  color: #fff;
+  padding: clamp(18px, 3vw, 32px);
+  border-radius: var(--ae-card-radius);
+  background: var(--ae-panel);
+  color: var(--ae-ink);
 }
 
 .timeline .archiveYear {
-  color: #fff;
-  font-size: clamp(52px, 6.6vw, 110px);
-  font-weight: 650;
+  color: var(--ae-red);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 750;
   line-height: 1;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.055em;
 }
 
 .timeline .archiveLead {
   max-width: 30ch;
   margin-top: 14px;
-  color: #fff;
+  color: var(--ae-muted);
 }
 
 .timeline .archivePhoto {
@@ -37,10 +39,12 @@
   aspect-ratio: 16 / 10;
   height: auto;
   object-fit: cover;
+  border-radius: var(--ae-card-radius);
 }
 
 .archivePhoto figcaption {
-  color: #d5d8da;
+  margin-top: 8px;
+  color: var(--ae-muted);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -48,40 +52,29 @@
 .events {
   --year-width: 7.75rem;
   --event-gap: 16px;
-  --event-inset: 36px;
-  position: relative;
   min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.events::before {
-  position: absolute;
-  inset: 0 auto 0 9px;
-  width: 1px;
-  background: #d2d7d9;
-  content: "";
-  pointer-events: none;
-}
-
 .events li {
-  margin: 0 0 0 22px;
-  border-top: 1px solid #d2d7d9;
+  border-top: 1px solid var(--ae-line);
 }
 
 .events li:last-child {
-  border-bottom: 1px solid #d2d7d9;
+  border-bottom: 1px solid var(--ae-line);
 }
 
 .milestone summary {
-  position: relative;
   display: grid;
   grid-template-columns: var(--year-width) minmax(0, 1fr) 24px;
   align-items: center;
   gap: var(--event-gap);
-  min-height: 62px;
-  padding: 12px 12px 12px calc(var(--event-inset) - 22px);
+  min-height: 56px;
+  margin-block: 4px;
+  padding: 8px 14px;
+  border-radius: var(--ae-radius);
   list-style: none;
   cursor: pointer;
 }
@@ -90,96 +83,80 @@
   display: none;
 }
 
-.milestone summary::before {
-  position: absolute;
-  top: 50%;
-  left: -17px;
-  width: 9px;
-  height: 9px;
-  border: 1px solid #78848a;
-  border-radius: 50%;
-  background: #fff;
-  transform: translateY(-50%);
-  content: "";
-}
-
-.milestone[open] summary::before,
-.milestone summary:hover::before {
-  border-color: #aa1424;
-  background: #aa1424;
-  box-shadow: 0 0 0 3px #f9e8eb;
+.milestone summary:hover {
+  background: var(--ae-panel);
 }
 
 .milestone summary:focus-visible {
-  outline: 2px solid #bf1829;
+  outline: 2px solid var(--ae-red);
   outline-offset: -2px;
 }
 
-.milestone[open],
-.milestone summary:hover {
-  background: #f0f2f4;
-}
-
 .year {
-  color: #aa1424;
-  font-size: clamp(16px, 1.7vw, 25px);
-  font-weight: 650;
+  color: var(--ae-red);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 750;
   font-variant-numeric: tabular-nums;
 }
 
 .label {
   display: grid;
   gap: 4px;
-  color: #222527;
-  font-weight: 600;
+  color: var(--ae-ink);
+  font-weight: 650;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
-.label small {
-  justify-self: start;
-  padding: 3px 8px;
-  border: 1px solid #d2d7d9;
-  background: #fff;
-  color: #435057;
-  font-size: 0.75rem;
+.milestone[open] .label {
+  color: var(--ae-red);
 }
 
+.label small {
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: var(--ae-radius);
+  background: var(--ae-blush);
+  color: var(--ae-red);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Plus mark as in kit Disclosure; turns into a minus when open. */
 .indicator {
   display: grid;
   place-items: center;
   width: 24px;
   height: 24px;
-  border: 1px solid #9da5aa;
-  border-radius: 50%;
-  color: #343b40;
+  color: var(--ae-red);
 }
 
 .indicator::before,
 .indicator::after {
   content: "";
   grid-area: 1 / 1;
-  width: 10px;
-  height: 1px;
+  width: 12px;
+  height: 1.4px;
   background: currentColor;
+  transition: transform var(--ae-motion);
 }
 
 .indicator::after {
   transform: rotate(90deg);
 }
 
-.milestone[open] .indicator {
-  border-color: #aa1424;
-  background: #aa1424;
-  color: #fff;
-}
-
 .milestone[open] .indicator::after {
-  display: none;
+  transform: rotate(0deg);
 }
 
 .description {
-  padding: 0 16px 20px calc(var(--event-inset) - 22px + var(--year-width) + var(--event-gap));
+  padding: 4px 14px 20px calc(14px + var(--year-width) + var(--event-gap));
+  color: var(--ae-muted);
+  font-size: 0.94rem;
+}
+
+.description :global(.corp-photo) img {
+  border-radius: var(--ae-card-radius);
 }
 
 .description p + p {
@@ -198,10 +175,15 @@
   .events {
     --year-width: 5.25rem;
     --event-gap: 10px;
-    --event-inset: 28px;
   }
 
   .description {
-    padding-left: calc(var(--event-inset) - 22px + var(--event-gap));
+    padding-left: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator::after {
+    transition: none;
   }
 }
