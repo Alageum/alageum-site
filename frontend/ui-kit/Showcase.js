@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useRef, useState, useSyncExternalStore } from 'react';
-import { AlageumUI, BrandLogo, BrandPattern, Button, Checkbox, Chip, Disclosure, DocumentLink, Field, MediaCard, Notice, Photo, TextLink, Timeline } from './components';
+import { AlageumUI, BrandLogo, Button, Checkbox, Chip, Disclosure, DocumentLink, Field, MediaCard, Notice, Photo, TextLink, Timeline } from './components';
 import { Carousel, NewsNotice } from './interactive';
 import HeaderPreview from './HeaderPreview';
 import HomeConcept from './HomeConcept';
@@ -21,7 +21,7 @@ const getCurrentSection = () => window.location.hash;
 const getInitialSection = () => '';
 const palette = [
   ['#CC2531', 'Фирменный красный'], ['#2B2A29', 'Текст'], ['#B3B3B3', 'Фирменный серый'],
-  ['#FEFEFE', 'Белый'], ['#EDF0F3', 'Светлая подложка'],
+  ['#FFFFFF', 'Белый'], ['#F1F2F4', 'Светлая подложка'],
 ];
 const equipment = [
   { title: 'Силовые трансформаторы', category: 'Трансформаторы', description: 'Масляные и сухие трансформаторы', image: '/photography/equipment/category-transformers.webp', href: '/catalog?category=transformers' },
@@ -55,7 +55,9 @@ function MapExample({ regions, markers, branches }) {
       </div>
       <div className={styles.mapCanvas}>
         <svg viewBox="0 0 820 460" role="img" aria-label={`Карта Казахстана. Выбрано: ${selected.city}`}>
-          {regions.map(region => <path key={region.name} d={region.path} data-selected={region.name === selected.region} />)}
+          <g>
+            {regions.map(region => <path key={region.name} d={region.path} data-selected={region.name === selected.region} />)}
+          </g>
           {markers.map(({ id, x, y }) => <circle key={id} cx={x} cy={y} r={6} data-selected={selected.id === id}
             onClick={() => setSelected(branches.find(branch => branch.id === id) ?? selected)} />)}
         </svg>
@@ -114,35 +116,29 @@ export default function Showcase({ regions, markers, branches, enterprise, navig
 
   return (
     <AlageumUI className={styles.workbench}>
-      <header className={styles.topbar}>
-        <a href="#top" aria-label="К началу UI Kit"><BrandLogo /></a>
-        <div className={styles.topbarTools} aria-label="Ширина предпросмотра">
-          <Chip selected={viewport === 'auto'} onClick={() => setViewport('auto')}>Авто</Chip>
-          <Chip selected={viewport === 'mobile'} onClick={() => setViewport('mobile')}>Телефон</Chip>
-        </div>
-      </header>
+      <div id="top" />
       <div className={styles.layout}>
-        <aside className={styles.sidebar}>
-          <nav className={styles.desktopNav} aria-label="Разделы UI Kit">
-            {sections.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={currentSection === `#${id}` ? 'location' : undefined}>{label}</a>)}
-          </nav>
-          <Disclosure className={styles.mobileNav} label="Разделы UI Kit">
-            <nav aria-label="Разделы UI Kit">{sections.map(([id, label]) => (
-              <a key={id} href={`#${id}`} aria-current={currentSection === `#${id}` ? 'location' : undefined}
-                onClick={event => { event.currentTarget.closest('details').open = false; }}>{label}</a>
-            ))}</nav>
-          </Disclosure>
-        </aside>
         <main id="main-content" className={styles.content} data-viewport={viewport}>
-          <section className={styles.hero} id="top">
-            <div className={styles.heroCopy}>
-              <h1>UI Kit <span>Alageum</span></h1>
-              <p>Компоненты корпоративного сайта</p>
-              <Button href="#home">Посмотреть главную по ТЗ</Button>
-            </div>
-            <div className={styles.heroImage}><Photo src="/photography/manufacturers/asia-trafo.webp" alt="Производственная линия Asia Trafo" /></div>
+          <section id="home" className={styles.homePreview} aria-label="Главная по ТЗ">
+            <HomeConcept industries={industrySamples} equipment={equipment}
+              map={<MapExample regions={regions} markers={markers} branches={branches} />} />
           </section>
 
+          <header className={styles.topbar}>
+            <a href="#top" aria-label="К началу UI Kit"><BrandLogo /></a>
+            <aside className={styles.sidebar}>
+              <Disclosure className={styles.mobileNav} label="Разделы UI Kit">
+                <nav aria-label="Разделы UI Kit">{sections.map(([id, label]) => (
+                  <a key={id} href={`#${id}`} aria-current={currentSection === `#${id}` ? 'location' : undefined}
+                    onClick={event => { event.currentTarget.closest('details').open = false; }}>{label}</a>
+                ))}</nav>
+              </Disclosure>
+            </aside>
+            <div className={styles.topbarTools} aria-label="Ширина предпросмотра">
+              <Chip selected={viewport === 'auto'} onClick={() => setViewport('auto')}>Авто</Chip>
+              <Chip selected={viewport === 'mobile'} onClick={() => setViewport('mobile')}>Телефон</Chip>
+            </div>
+          </header>
           <Section id="foundations" title="Фирменный стиль">
             <div className={styles.swatches}>
               {palette.map(([value, label]) => <figure key={value}><div style={{ backgroundColor: value }} /><figcaption><strong>{label}</strong><code>{value}</code></figcaption></figure>)}
@@ -151,10 +147,6 @@ export default function Showcase({ regions, markers, branches, enterprise, navig
               <div><span className={styles.subtle}>Montserrat · заголовок</span><strong>Энергия производства</strong></div>
               <p>Основной текст интерфейса, подписи, числовые показатели и данные в карточках.</p>
             </div>
-            <figure className={styles.patternSample}>
-              <figcaption>Фирменный паттерн</figcaption>
-              <BrandPattern />
-            </figure>
           </Section>
 
           <Section id="controls" title="Элементы и формы">
@@ -183,11 +175,6 @@ export default function Showcase({ regions, markers, branches, enterprise, navig
 
           <Section id="header" title="Шапка и навигация">
             <HeaderPreview sections={navigation} />
-          </Section>
-
-          <Section id="home" title="Главная по ТЗ">
-            <HomeConcept industries={industrySamples} equipment={equipment}
-              map={<MapExample regions={regions} markers={markers} branches={branches} />} />
           </Section>
 
           <Section id="catalog" title="Каталог">
@@ -222,6 +209,14 @@ export default function Showcase({ regions, markers, branches, enterprise, navig
           </Section>
 
           <Section id="company" title="Компания и документы">
+            <div className={styles.companyFeature}>
+              <div className={styles.companyPhoto}><Photo src="/photography/manufacturers/asia-trafo.webp" alt="Производственная линия Asia Trafo" /></div>
+              <div className={styles.companyCopy}>
+                <h3>Alageum — развитие через технологии</h3>
+                <p>Проектируем энергообъекты, производим оборудование и развиваем промышленную инфраструктуру Казахстана.</p>
+                <Button href="/company">Подробнее о компании</Button>
+              </div>
+            </div>
             <div className={styles.twoCol}>
               <div className={styles.panel}>
                 <h3>История группы</h3>

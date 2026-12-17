@@ -13,10 +13,6 @@ export function BrandLogo({ compact = false }) {
     alt="Alageum Electric" width={compact ? 42 : 168} height={42} unoptimized />;
 }
 
-export function BrandPattern({ className = '' }) {
-  return <div aria-hidden="true" className={`${styles.brandPattern} ${className}`} />;
-}
-
 export function Button({ children, tone = 'primary', href, className = '', ...props }) {
   const classes = `${styles.button} ${styles[tone]} ${className}`;
   return href
