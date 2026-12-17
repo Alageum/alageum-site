@@ -7,6 +7,8 @@ import { mapCities } from '@/lib/public/enterprise-map-locations';
 import { groupSectionMenuLinks, siteNavigation } from '@/lib/public/site-navigation';
 import { catalogEquipmentGroups, catalogDirectionById, catalogDirectionHref } from '@/lib/public/catalog-directions';
 import { catalogMenuContents } from '@/lib/public/catalog-menu-contents';
+import { industries } from '@/lib/public/industries';
+import { getCorporatePhoto, getManufacturerPhoto, getProjectPhoto } from '@/lib/public/photography';
 
 export const metadata = { title: 'UI Kit Alageum', robots: { index: false, follow: false } };
 
@@ -20,6 +22,10 @@ export default function UIKitPage() {
     { ...offices.find(office => office.id === 'sales-1'), id: 'almaty', kind: 'Офис продаж', name: 'Alageum Sales', region: 'Almaty Region' },
     { ...enterpriseContacts.ktz, id: 'kentau', kind: 'Производственная площадка', name: manufacturerById('ktz').title, region: 'Turkistan Region', href: '/manufacturers/ktz' },
   ];
+  const getPhoto = { corporate: getCorporatePhoto, manufacturers: getManufacturerPhoto, projects: getProjectPhoto };
+  const industrySamples = industries.map(({ title, description, equipment, href, photoGroup, photoId }) => ({
+    title, description, href, equipment, image: getPhoto[photoGroup](photoId)?.path,
+  }));
   const navigation = siteNavigation.map(section => section.href === '/catalog/directions' ? {
     ...section,
     groups: catalogEquipmentGroups.map(({ id, label, items }) => ({
@@ -42,5 +48,6 @@ export default function UIKitPage() {
       items: links.map(([label, href, detail]) => ({ label, href, detail })),
     })),
   });
-  return <Showcase regions={regions} markers={markers} branches={branches} enterprise={manufacturerById('asia-trafo')} navigation={navigation} />;
+  return <Showcase regions={regions} markers={markers} branches={branches} enterprise={manufacturerById('asia-trafo')}
+    navigation={navigation} industrySamples={industrySamples} />;
 }

@@ -181,7 +181,7 @@
 .mapCanvas svg { display: block; width: 100%; background: var(--ae-panel); }
 .mapCanvas path { fill: #e1e1e1; stroke: var(--ae-white); stroke-width: 1; transition: fill var(--ae-motion); }
 .mapCanvas path[data-selected=true] { fill: #d0cccc; stroke: var(--ae-red); }
-.mapCanvas circle { fill: var(--ae-red); stroke: var(--ae-white); stroke-width: 1.5; }
+.mapCanvas circle { fill: var(--ae-red); stroke: var(--ae-white); stroke-width: 1.5; cursor: pointer; }
 .mapCanvas circle[data-selected=false] { fill: #6e6a69; }
 .mapCanvas small { display: block; margin-block-start: 6px; font-size: .73rem; color: var(--ae-muted); }
 .mapDetails { grid-area: contact; align-self: start; min-block-size: 7rem; padding-block-start: 10px; border-block-start: 1px solid var(--ae-line); font-size: .86rem; }

@@ -1,14 +1,15 @@
 'use client';
 
-import { useRef, useState, useSyncExternalStore } from 'react';
-import { AlageumUI, BrandLogo, BrandPattern, Button, Checkbox, Chip, Disclosure, DocumentLink, Field, MediaCard, Metric, Notice, Photo, TextLink, Timeline } from './components';
-import { Carousel, Dialog, NewsNotice } from './interactive';
+import { useId, useRef, useState, useSyncExternalStore } from 'react';
+import { AlageumUI, BrandLogo, BrandPattern, Button, Checkbox, Chip, Disclosure, DocumentLink, Field, MediaCard, Notice, Photo, TextLink, Timeline } from './components';
+import { Carousel, NewsNotice } from './interactive';
 import HeaderPreview from './HeaderPreview';
+import HomeConcept from './HomeConcept';
 import styles from './showcase.module.css';
 
 const sections = [
   ['foundations', 'Фирменный стиль'], ['controls', 'Элементы и формы'], ['header', 'Шапка и меню'],
-  ['home', 'Главная и отрасли'], ['catalog', 'Каталог'], ['enterprises', 'Предприятия и карта'],
+  ['home', 'Главная по ТЗ'], ['catalog', 'Каталог'], ['enterprises', 'Предприятия и карта'],
   ['company', 'Компания и документы'], ['news', 'Новости и баннеры'], ['admin', 'Админка'],
 ];
 
@@ -23,14 +24,9 @@ const palette = [
   ['#FEFEFE', 'Белый'], ['#EDF0F3', 'Светлая подложка'],
 ];
 const equipment = [
-  { title: 'Силовые трансформаторы', category: 'Трансформаторы', description: 'Масляные и сухие трансформаторы', image: '/photography/equipment/category-transformers.webp' },
-  { title: 'Комплектные подстанции', category: 'Подстанции', description: 'Блочные и киосковые КТП', image: '/photography/equipment/category-substations.webp' },
-  { title: 'Распределительные устройства', category: 'Распределение', description: 'КРУ, КСО и низковольтные устройства', image: '/photography/equipment/category-switchgear.webp' },
-];
-const industries = [
-  { title: 'Энергетика', description: 'Оборудование для генерации, передачи и распределения электроэнергии.', image: '/photography/equipment/category-transformers.webp' },
-  { title: 'Промышленность', description: 'Решения для распределительных сетей и электроснабжения промышленных объектов.', image: '/photography/manufacturers/ktz.webp' },
-  { title: 'Транспорт', description: 'Трансформаторное и распределительное оборудование для объектов транспортной инфраструктуры.', image: '/photography/equipment/category-switchgear.webp' },
+  { title: 'Силовые трансформаторы', category: 'Трансформаторы', description: 'Масляные и сухие трансформаторы', image: '/photography/equipment/category-transformers.webp', href: '/catalog?category=transformers' },
+  { title: 'Комплектные подстанции', category: 'Подстанции', description: 'Блочные и киосковые КТП', image: '/photography/equipment/category-substations.webp', href: '/catalog/directions/substations' },
+  { title: 'Распределительные устройства', category: 'Распределение', description: 'КРУ, КСО и низковольтные устройства', image: '/photography/equipment/category-switchgear.webp', href: '/catalog?category=switchgear' },
 ];
 const photos = [
   { src: '/photography/manufacturers/asia-trafo.webp', alt: 'Производственная линия Asia Trafo', caption: 'Asia Trafo · производственная линия' },
@@ -44,13 +40,14 @@ function Section({ id, title, children }) {
 
 function MapExample({ regions, markers, branches }) {
   const [selected, setSelected] = useState(branches[0]);
+  const contactId = useId();
   return (
     <div className={styles.mapPanel}>
       <div className={styles.mapSidebar}>
         <h3>Предприятия и офисы</h3>
         <ul>
           {branches.map(branch => <li key={branch.id}>
-            <button data-press="" type="button" aria-pressed={branch.id === selected.id} aria-controls="kit-map-contact" onClick={() => setSelected(branch)}>
+            <button data-press="" type="button" aria-pressed={branch.id === selected.id} aria-controls={contactId} onClick={() => setSelected(branch)}>
               <strong>{branch.city}</strong><span>{branch.kind}</span>
             </button>
           </li>)}
@@ -59,11 +56,12 @@ function MapExample({ regions, markers, branches }) {
       <div className={styles.mapCanvas}>
         <svg viewBox="0 0 820 460" role="img" aria-label={`Карта Казахстана. Выбрано: ${selected.city}`}>
           {regions.map(region => <path key={region.name} d={region.path} data-selected={region.name === selected.region} />)}
-          {markers.map(({ id, x, y }) => <circle key={id} cx={x} cy={y} r={6} data-selected={selected.id === id} />)}
+          {markers.map(({ id, x, y }) => <circle key={id} cx={x} cy={y} r={6} data-selected={selected.id === id}
+            onClick={() => setSelected(branches.find(branch => branch.id === id) ?? selected)} />)}
         </svg>
         <small>Точки обозначают города · © <TextLink href="https://www.openstreetmap.org/copyright">OpenStreetMap</TextLink></small>
       </div>
-      <div className={styles.mapDetails} id="kit-map-contact" aria-live="polite">
+      <div className={styles.mapDetails} id={contactId} aria-live="polite">
         <h4>{selected.href ? <a href={selected.href}>{selected.name}</a> : selected.name}</h4>
         <address>{selected.address}</address>
         <a href={`tel:${selected.phone.replace(/[^+\d]/g, '')}`}>{selected.phone}</a>
@@ -97,10 +95,8 @@ function SelectionExamples() {
   );
 }
 
-export default function Showcase({ regions, markers, branches, enterprise, navigation }) {
+export default function Showcase({ regions, markers, branches, enterprise, navigation, industrySamples }) {
   const currentSection = useSyncExternalStore(subscribeToSection, getCurrentSection, getInitialSection);
-  const [industry, setIndustry] = useState(0);
-  const [dialogOpen, setDialogOpen] = useState(false);
   const [filter, setFilter] = useState('Всё оборудование');
   const [news, setNews] = useState(false);
   const [banner, setBanner] = useState(false);
@@ -111,7 +107,6 @@ export default function Showcase({ regions, markers, branches, enterprise, navig
   const [emailError, setEmailError] = useState(true);
   const catalogResults = useRef(null);
   const filters = ['Всё оборудование', ...equipment.map(item => item.category)];
-  const activeIndustry = industries[industry];
   function selectCategory(category) {
     catalogResults.current.scrollLeft = 0;
     setFilter(category);
@@ -143,7 +138,7 @@ export default function Showcase({ regions, markers, branches, enterprise, navig
             <div className={styles.heroCopy}>
               <h1>UI Kit <span>Alageum</span></h1>
               <p>Компоненты корпоративного сайта</p>
-              <Button href="#foundations">Смотреть компоненты</Button>
+              <Button href="#home">Посмотреть главную по ТЗ</Button>
             </div>
             <div className={styles.heroImage}><Photo src="/photography/manufacturers/asia-trafo.webp" alt="Производственная линия Asia Trafo" /></div>
           </section>
@@ -190,23 +185,9 @@ export default function Showcase({ regions, markers, branches, enterprise, navig
             <HeaderPreview sections={navigation} />
           </Section>
 
-          <Section id="home" title="Главная и отрасли">
-            <div className={styles.stack}>
-              <div className={styles.panel}><h3>Компания в цифрах</h3><dl className={styles.threeCol}>
-                <Metric value="1997" label="Начало истории группы" /><Metric value="400+" label="Наименований продукции КТЗ" /><Metric value="500 МВА" label="Мощность трансформаторов Asia Trafo" />
-              </dl></div>
-              <div className={styles.threeCol}>
-                {industries.map((item, index) => <MediaCard key={item.title} {...item} action="Смотреть решения" onAction={() => { setIndustry(index); setDialogOpen(true); }} />)}
-              </div>
-            </div>
-            <Dialog title={activeIndustry.title} open={dialogOpen} onClose={() => setDialogOpen(false)}>
-              <div className={styles.modalImage}><Photo src={activeIndustry.image} alt="" /></div>
-              <p className={styles.modalDescription} aria-live="polite">{activeIndustry.description}</p>
-              <div className={styles.cluster}>
-                <Button tone="secondary" onClick={() => setIndustry((industry + industries.length - 1) % industries.length)}>← Предыдущая</Button>
-                <Button tone="secondary" onClick={() => setIndustry((industry + 1) % industries.length)}>Следующая →</Button>
-              </div>
-            </Dialog>
+          <Section id="home" title="Главная по ТЗ">
+            <HomeConcept industries={industrySamples} equipment={equipment}
+              map={<MapExample regions={regions} markers={markers} branches={branches} />} />
           </Section>
 
           <Section id="catalog" title="Каталог">
