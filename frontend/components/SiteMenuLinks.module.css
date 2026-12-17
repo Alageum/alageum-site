@@ -77,7 +77,7 @@
 .categories button + button { border-top: 1px solid var(--ae-line); }
 .categories button:hover { color: var(--ae-red); background: var(--ae-panel); }
 .categories button[aria-selected="true"] { color: var(--ae-red); background: var(--ae-blush); box-shadow: inset 2px 0 var(--ae-red); }
-.categories button > span:last-child { flex-shrink: 0; }
+.categories button > span:last-child:not(:only-child) { flex-shrink: 0; }
 .categoryContent { min-width: 0; }
 .categoryContent .tree { display: block; }
 .categoryContent .link { gap: 2px; min-height: 44px; padding: 8px 10px; border-bottom: 0; border-top: 1px solid var(--ae-line); }
@@ -118,7 +118,7 @@
 :global(.site-mobile-group-links) .catalogueEditions a { width: 100%; min-height: 44px; }
 .equipmentLayout {
   display: grid;
-  grid-template-columns: minmax(190px, 0.95fr) minmax(0, 1.45fr);
+  grid-template-columns: minmax(240px, 1.1fr) minmax(0, 1.3fr);
   gap: 20px;
   min-height: 0;
   padding-top: 12px;
@@ -139,7 +139,10 @@
   padding-right: 10px;
 }
 .equipmentGroup,
-.equipmentItem {
+.equipmentItem,
+/* beat the UI kit's `font: inherit` on buttons */
+.equipmentTree .equipmentGroup,
+.equipmentTree .equipmentItem {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -157,7 +160,7 @@
   cursor: pointer;
   transition: background 160ms ease, color 160ms ease;
 }
-.equipmentGroup { border-bottom: 1px solid var(--ae-line); }
+.equipmentTree .equipmentGroup { border-bottom: 1px solid var(--ae-line); }
 .equipmentGroup[aria-expanded="true"] { font-weight: 650; }
 .equipmentBranches {
   border-inline-start: 1px solid var(--ae-line);
@@ -188,10 +191,10 @@
 .equipmentProductLabel { display: block; padding: 10px 0; }
 .equipmentProductLink { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; padding: 8px 4px 8px 0; }
 .equipmentProductLink:hover { color: var(--ae-red); }
-.equipmentProductLink > span:last-child { flex-shrink: 0; }
+.equipmentProductLink > span:last-child:not(:only-child) { flex-shrink: 0; }
 .equipmentSectionLink { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
 .equipmentSectionLink:hover, .equipmentSectionLink:focus-visible { color: var(--ae-red); }
-.equipmentSectionLink > span:last-child { flex-shrink: 0; }
+.equipmentSectionLink > span:last-child:not(:only-child) { flex-shrink: 0; }
 .mobileCatalogTree :is(.equipmentGroup, .equipmentItem) { min-height: 44px; }
 .mobileCatalogTree .equipmentContent { padding: 10px; border-radius: var(--ae-radius); background: var(--ae-panel); }
 .categories button:focus-visible { outline: 2px solid var(--ae-red); outline-offset: -2px; }
