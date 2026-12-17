@@ -15,7 +15,7 @@
 .status { margin: .75rem 0 1.25rem; padding: .75rem 1rem; border-left: 3px solid #8a5b09; border-radius: var(--ae-radius); background: #fff5dc; font-weight: 600; }
 .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .figures > :only-child { grid-column: 1 / -1; max-width: 60rem; }
-.figure { margin: 0; min-width: 0; border: 0; border-radius: var(--ae-card-radius); overflow: hidden; background: #fff; }
+.figure { margin: 0; min-width: 0; border: 0; border-radius: var(--ae-card-radius); background: #fff; }
 .imageLink { display: block; padding: .75rem; border-radius: var(--ae-card-radius) var(--ae-card-radius) 0 0; background: #fff; }
 /* Reserve the site's 96px scroll padding, 1.5rem link padding and 1.5rem
    clearance. At 720px/16px this caps the image at 576px, so its 600px link
