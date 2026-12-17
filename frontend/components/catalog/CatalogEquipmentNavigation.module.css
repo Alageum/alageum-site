@@ -1,7 +1,8 @@
 .navigation {
   color: var(--site-ink);
-  background: #fff;
-  border: 1px solid var(--site-line);
+  background: var(--ae-panel);
+  border: 0;
+  border-radius: var(--ae-card-radius);
 }
 .heading,
 .toggle {
@@ -20,6 +21,7 @@
 .navigation :is(a, summary) {
   display: block;
   padding: 9px 9px 9px 26px;
+  border-radius: var(--ae-radius);
   font-size: 13px;
   line-height: 1.35;
   text-decoration: none;
@@ -53,11 +55,10 @@
 .navigation .children a { padding-inline-start: 12px; }
 .navigation [aria-current='page'] {
   color: var(--site-red);
-  background: #faf0f1;
-  box-shadow: inset 2px 0 var(--site-red);
+  background: var(--ae-blush);
 }
 .navigation :is([aria-current='page'], .activeBranch) { font-weight: 650; }
-.navigation :is(a, summary):hover { background: #f5f4f2; }
+.navigation :is(a, summary):hover { color: var(--ae-red); background: var(--ae-blush); }
 .navigation :is(a, summary, button):focus-visible {
   outline: 2px solid var(--site-red);
   outline-offset: -2px;

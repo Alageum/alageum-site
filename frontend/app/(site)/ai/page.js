@@ -5,6 +5,7 @@ import LocaleElement from '@/components/locale/LocaleElement';
 import Link from '@/components/locale/LocaleLink';
 import { categories, officialProducts } from '@/lib/catalog/data';
 import { filterProducts } from '@/lib/catalog/query';
+import './ai.css';
 
 export default function SelectionAssistant() {
   const [category, setCategory] = useState('transformers');
