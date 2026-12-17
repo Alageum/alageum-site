@@ -50,7 +50,7 @@ function OwnQuotePrint({ id }) {
   }, [id, userId, organizationId, authScope, isAuthScopeCurrent]);
   const pending = state.status === 'loading' || state.status === 'printing';
   return <>
-    <LocaleElement as="div" className="quote-print-controls"><Link className="quote-back" href={`/b2b/quotes/${id}`} onClick={() => session.current?.clear()}>← Закрыть просмотр</Link><LocaleElement as="button" type="button" className="button" disabled={pending} onClick={() => session.current?.print()}>Печать</LocaleElement></LocaleElement>
+    <LocaleElement as="div" className="quote-print-controls"><Link className="quote-back" href={`/b2b/quotes/${id}`} onClick={() => session.current?.clear()}>Закрыть просмотр</Link><LocaleElement as="button" type="button" className="button" disabled={pending} onClick={() => session.current?.print()}>Печать</LocaleElement></LocaleElement>
     <LocaleElement as="p" className="quote-print-help">Печать средствами браузера. Перед каждым открытием окна печати доступ и данные проверяются заново. Для печати используйте кнопку «Печать» на этой странице.</LocaleElement>
     {!state.data && !state.error && <LocaleElement as="h1">{QUOTE_PRINT_TITLE}</LocaleElement>}
     {state.status === 'loading' && <LocaleElement as="p" role="status">Проверка доступа и загрузка сохранённого запроса…</LocaleElement>}

@@ -140,7 +140,7 @@ export default function PageOrientation({menuOpen = false}) {
         {text.sections}<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
       </summary>
       <nav id={listId} className={styles.list} aria-label={text.label}>
-        {links.map(item => <a href={`#${item.anchor}`} key={item.id} aria-current={snapshot.current === item.id ? 'location' : undefined} onClick={() => setExpandedPath(null)}>{item.label}<span aria-hidden="true">↗</span></a>)}
+        {links.map(item => <a href={`#${item.anchor}`} key={item.id} aria-current={snapshot.current === item.id ? 'location' : undefined} onClick={() => setExpandedPath(null)}>{item.label}</a>)}
       </nav>
     </details>}
   </div>;

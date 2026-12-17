@@ -23,14 +23,14 @@ function EquipmentContent({ item, id, onNavigate }) {
   return <div id={id} className={styles.equipmentContent}>
     <h3>
       <Link className={styles.equipmentSectionLink} href={catalogDirectionHref(item.id)} onNavigate={onNavigate}>
-        <E>{title}</E><span aria-hidden="true">↗</span>
+        <E>{title}</E>
       </Link>
     </h3>
     {entries.length > 0
       ? <ul className={styles.equipmentProducts}>{entries.map(([label, productId]) => <li key={label}>
         {productId
           ? <Link className={styles.equipmentProductLink} href={`/catalog/${encodeURIComponent(productId)}`} prefetch={false} onNavigate={onNavigate}>
-            <E>{label}</E><span aria-hidden="true">↗</span>
+            <E>{label}</E>
           </Link>
           : <E as="span" className={styles.equipmentProductLabel}>{label}</E>}
       </li>)}</ul>

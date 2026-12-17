@@ -116,9 +116,6 @@ function MenuGroup({label, note, children, onNavigate, mobile}) {
             <li key={childHref}>
               <Link href={childHref} onNavigate={onNavigate}>
                 <E as="span">{childLabel}</E>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                  <path d="M3 8h9m-4-4 4 4-4 4" />
-                </svg>
               </Link>
             </li>
           ))}

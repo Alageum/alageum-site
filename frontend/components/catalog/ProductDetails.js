@@ -66,8 +66,8 @@ function StaticProductDetails({ id }) {
     <CatalogNotice compact source={product.source}/>
     <ProductOverview product={product} records={officialProducts} visual={visual} price={official ? 'Цена уточняется' : 'Демо · без цены'} hasWarnings={warnings.length > 0}
       classification={official && <p className="model-type-label"><ProductIcon product={product} size={28}/><Link href={productCatalogHref(`category=${product.category}&equipmentType=${equipmentTypeFor(product)}`, source)}>{equipmentModelName(equipmentTypeFor(product))}</Link></p>}
-      actions={<><E as="button" className="catalog-button primary" onClick={() => { selection.add(product.id); setNotice(`${tx(designation)} — ${tx('Оборудование добавлено в подборку')}`); }} aria-label={`${tx('В подборку')} ${tx(designation)}`}>Добавить в подборку <span aria-hidden="true">+</span></E><Link className="catalog-button" href={productCatalogHref(from, source, product.id)}>К сравнению <span aria-hidden="true">↗</span></Link></>}
-      notice={notice && <>{notice} <Link href="/selection">Открыть подборку →</Link></>}
+      actions={<><E as="button" className="catalog-button primary" onClick={() => { selection.add(product.id); setNotice(`${tx(designation)} — ${tx('Оборудование добавлено в подборку')}`); }} aria-label={`${tx('В подборку')} ${tx(designation)}`}>Добавить в подборку <span aria-hidden="true">+</span></E><Link className="catalog-button" href={productCatalogHref(from, source, product.id)}>К сравнению </Link></>}
+      notice={notice && <>{notice} <Link href="/selection">Открыть подборку</Link></>}
     />
     {family && <CatalogSourceEvidence product={product} records={officialProducts}/>}
     <E as="div" className="product-tabs" role="tablist" aria-label="Информация о позиции">
@@ -98,14 +98,14 @@ function StaticProductDetails({ id }) {
       </div>}
       {tab === 'documents' && (supplied ? <ImportedDocuments product={product}/> : product.sourceUrl ? <div className="editorial-panel">
         <E as="h2">Официальный источник характеристик</E><E as="p">Технические таблицы серии размещены на сайте производителя. Это HTML-страница, а не паспорт конкретного изделия.</E>
-        <LocalResourceAnchor className="catalog-button" href={product.sourceUrl} target="_blank" rel="noopener noreferrer">Характеристики на официальном сайте ↗</LocalResourceAnchor>
+        <LocalResourceAnchor className="catalog-button" href={product.sourceUrl} target="_blank" rel="noopener noreferrer">Характеристики на официальном сайте</LocalResourceAnchor>
         <E as="p" className="catalog-meta">Проверено 30.09.2026. Актуальные паспорта, чертежи и сертификаты запрашиваются для согласованного исполнения.</E>
-        <Link className="site-text-link" href="/documents">Общие каталоги и референсы →</Link>
+        <Link className="site-text-link" href="/documents">Общие каталоги и референсы</Link>
       </div> : <div className="document-empty"><span className="empty-icon" aria-hidden="true">↧</span><E as="h2">Документы ещё не добавлены</E><E as="p">Паспорта, чертежи и сертификаты появятся после получения утверждённых файлов и правил доступа.</E></div>)}
     </section>
     {!family && <CatalogSourceEvidence product={product} records={officialProducts}/>}
     {official && <RelatedProducts product={product}/>}
-    <div className="catalog-bottom-nav"><Link href={catalogHref}>← Вернуться к каталогу</Link><Link href="/selection">Моя подборка →</Link></div>
+    <div className="catalog-bottom-nav"><Link href={catalogHref}>Вернуться к каталогу</Link><Link href="/selection">Моя подборка</Link></div>
   </div>;
 }
 

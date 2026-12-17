@@ -28,5 +28,5 @@ function OwnQuote({ id }) {
   </>;
 }
 export default function QuoteDetail({ id }) {
-  return <LocaleElement as="div" className="quotes-page"><Link className="quote-back" href="/b2b/quotes">← Мои запросы КП</Link>{UUID.test(id) ? <QuoteAccess next={`/b2b/quotes/${id}`}><OwnQuote id={id} /></QuoteAccess> : <LocaleElement as="div" className="card"><LocaleElement as="h1">Запрос недоступен</LocaleElement><LocaleElement as="p">Проверьте адрес или выберите запрос в своём списке.</LocaleElement></LocaleElement>}</LocaleElement>;
+  return <LocaleElement as="div" className="quotes-page"><Link className="quote-back" href="/b2b/quotes">Мои запросы КП</Link>{UUID.test(id) ? <QuoteAccess next={`/b2b/quotes/${id}`}><OwnQuote id={id} /></QuoteAccess> : <LocaleElement as="div" className="card"><LocaleElement as="h1">Запрос недоступен</LocaleElement><LocaleElement as="p">Проверьте адрес или выберите запрос в своём списке.</LocaleElement></LocaleElement>}</LocaleElement>;
 }

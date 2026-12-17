@@ -26,7 +26,7 @@ function SectionMenuPanel({ section, onNavigate }) {
             if (next === null) return;
             event.preventDefault();
             event.currentTarget.parentElement.children[next].focus();
-          }}><E as="span">{group.label}</E><span aria-hidden="true">›</span></button>)}
+          }}><E as="span">{group.label}</E></button>)}
       </div>
       <div key={current} className={styles.categoryContent} role="tabpanel" id={`${id}-content`} aria-labelledby={`${id}-tab-${current}`}>
         <SiteMenuLinks links={groups[current].links} onNavigate={onNavigate} />

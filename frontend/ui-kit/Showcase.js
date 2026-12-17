@@ -199,8 +199,8 @@ export default function Showcase({ regions, markers, branches, enterprise, navig
               <div className={styles.modalImage}><Photo src={activeIndustry.image} alt="" /></div>
               <p className={styles.modalDescription} aria-live="polite">{activeIndustry.description}</p>
               <div className={styles.cluster}>
-                <Button tone="secondary" onClick={() => setIndustry((industry + industries.length - 1) % industries.length)}>← Предыдущая</Button>
-                <Button tone="secondary" onClick={() => setIndustry((industry + 1) % industries.length)}>Следующая →</Button>
+                <Button tone="secondary" onClick={() => setIndustry((industry + industries.length - 1) % industries.length)}>Предыдущая</Button>
+                <Button tone="secondary" onClick={() => setIndustry((industry + 1) % industries.length)}>Следующая</Button>
               </div>
             </Dialog>
           </Section>

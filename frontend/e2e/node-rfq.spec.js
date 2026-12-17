@@ -17,7 +17,7 @@ test('real Node RFQ survives anonymous handoff, save, retry, reload and own list
   await page.getByRole('button', { name: 'В подборку +', exact: true }).click();
   await page.goto('/selection?source=api');
   await page.getByLabel(`Количество ${product.sku}`, { exact: true }).fill('3');
-  await page.getByRole('link', { name: 'Запросить КП →', exact: true }).click();
+  await page.getByRole('link', { name: 'Запросить КП', exact: true }).click();
   await page.getByRole('link', { name: 'Войти и продолжить', exact: true }).click();
   await page.getByLabel('Email', { exact: true }).fill('buyer@demo.example');
   await page.getByLabel('Пароль', { exact: true }).fill('ChangeMe123!');
@@ -60,8 +60,8 @@ test('real Node RFQ survives anonymous handoff, save, retry, reload and own list
   expect(replay.status()).toBe(200);
   expect((await replay.json()).id).toBe(quote.id);
 
-  await page.getByRole('link', { name: '← Мои запросы КП', exact: true }).click();
-  const ownLink = page.getByRole('link', { name: `Запрос ${quote.id.slice(0, 8)} →`, exact: true });
+  await page.getByRole('link', { name: 'Мои запросы КП', exact: true }).click();
+  const ownLink = page.getByRole('link', { name: `Запрос ${quote.id.slice(0, 8)}`, exact: true });
   await expect(ownLink).toHaveCount(1);
   await expect(page.getByText(comment, { exact: true })).toBeVisible();
   await ownLink.click();

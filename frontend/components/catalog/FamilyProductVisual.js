@@ -17,7 +17,7 @@ export default function FamilyProductVisual({ product, records }) {
   const members = catalogFamilyMembers(product, records);
   const selected = members.find(member => member.id === selectedId);
   const document = getFamilyTechnicalDocument(product);
-  const overview = document ? <div className="family-source-document" data-family-document-page={document.page}><Link href={document.href}><Image src={document.image} alt={document.caption} width={520} height={440}/></Link><E as="p">{document.caption}</E><Link href={document.href}>Открыть техническую страницу {document.page} →</Link><div className="family-member-source">{product.sourcePages.map(page => <Link key={page} href={sourcePageUrl(product, page)}>{page === 166 ? 'Обзор завода · стр. 166' : `стр. ${page}`}</Link>)}</div></div> : <ProductVisual product={product}/>;
+  const overview = document ? <div className="family-source-document" data-family-document-page={document.page}><Link href={document.href}><Image src={document.image} alt={document.caption} width={520} height={440}/></Link><E as="p">{document.caption}</E><Link href={document.href}>Открыть техническую страницу {document.page}</Link><div className="family-member-source">{product.sourcePages.map(page => <Link key={page} href={sourcePageUrl(product, page)}>{page === 166 ? 'Обзор завода · стр. 166' : `стр. ${page}`}</Link>)}</div></div> : <ProductVisual product={product}/>;
   if (!isCatalogFamily(product) || !members.length) return overview;
   return <section className="family-evidence-preview" aria-label="Обзор семейства и выбранная запись">
     <div className="family-evidence-controls">
@@ -34,7 +34,7 @@ export default function FamilyProductVisual({ product, records }) {
       {!!selected.notes?.length && <details className="catalog-data-warning"><summary>Ограничения выбранной записи ({selected.notes.length})</summary><ul>{selected.notes.map((note, index) => <li key={index}>{note}</li>)}</ul></details>}
       <ProductVisual key={selected.id} product={selected}/>
       <div className="family-member-source">{selected.sourcePages?.map(page => <Link key={page} href={sourcePageUrl(selected, page)}>стр. {page}</Link>)}</div>
-      <Link className="catalog-button" href={`/catalog/${selected.id}${selected.source === 'api' ? '?source=api' : ''}`}>Открыть отдельную карточку →</Link>
+      <Link className="catalog-button" href={`/catalog/${selected.id}${selected.source === 'api' ? '?source=api' : ''}`}>Открыть отдельную карточку</Link>
     </div> : <><E as="p" className="visual-mapping-note">Показан источник семейства. Исполнение не выбрано.</E>{overview}</>}
   </section>;
 }

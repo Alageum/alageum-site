@@ -61,13 +61,13 @@ export default function AwardGallery({ records = null }) {
       <button type="button" className={styles.featureImage} onClick={event => openAward(event, featured)}
         aria-haspopup="dialog" aria-label={`Рассмотреть награду «${featuredTitle}»`}>
         <AwardPicture crop={featuredCrop} photo={featuredPhoto} title={featuredTitle} />
-        <span aria-hidden="true">↗</span>
+        
       </button>
       <div className={styles.featureCopy}>
         {featuredYear && <time>{featuredYear}</time>}
         <E as="h3">{`«${featuredTitle}»`}</E>
         <E as="p">{featuredDetails}</E>
-        <E as="button" type="button" onClick={event => openAward(event, featured)} aria-haspopup="dialog">Рассмотреть награду <span aria-hidden="true">↗</span></E>
+        <E as="button" type="button" onClick={event => openAward(event, featured)} aria-haspopup="dialog">Рассмотреть награду </E>
       </div>
     </article>
 
@@ -82,7 +82,7 @@ export default function AwardGallery({ records = null }) {
           <li key={item[0]}>
             <button type="button" className={styles.card} aria-haspopup="dialog" onClick={event => openAward(event, item)}>
               <span className={styles.picture}><AwardPicture crop={item[1]} photo={item[3]} title={item[0]} /></span>
-              <span className={styles.caption}><E>{item[0]}</E><span aria-hidden="true">↗</span></span>
+              <span className={styles.caption}><E>{item[0]}</E></span>
             </button>
           </li>
         ))}
@@ -109,9 +109,9 @@ export default function AwardGallery({ records = null }) {
           </div>
         </div>
         <div className={styles.viewerControls}>
-          <E as="button" type="button" aria-label="Предыдущая награда" onClick={() => move(-1)}>←</E>
+          <E as="button" type="button" aria-label="Предыдущая награда" onClick={() => move(-1)}>Назад</E>
           <span>{awardIndex + 1} / {archiveItems.length}</span>
-          <E as="button" type="button" aria-label="Следующая награда" onClick={() => move(1)}>→</E>
+          <E as="button" type="button" aria-label="Следующая награда" onClick={() => move(1)}>Далее</E>
         </div>
       </div>
     </dialog>

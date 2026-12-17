@@ -7,7 +7,6 @@ import SiteHeader from '@/components/SiteHeader';
 import { ecosystemArea } from '@/components/locale/EcosystemNavigation';
 import ContextSupport from '@/components/public/ContextSupport';
 import SiteFooter from '@/components/SiteFooter';
-import CorporateArrow from '@/components/public/CorporateArrow';
 import readingStyles from '@/components/PageOrientation.module.css';
 import { AlageumUI } from '@/ui-kit/components';
 
@@ -106,6 +105,6 @@ export default function ExperienceShell({ children }) {
     <LocaleElement as="main" id="main-content" className="site-main"><LegacyLocalization />{children}</LocaleElement>
     <SiteFooter />
     {ecosystemArea(pathname) === 'catalog' && <ContextSupport />}
-    {!technical && <LocaleElement as="button" ref={backTopRef} hidden type="button" className="brand-back-top" aria-label="Вернуться к началу страницы" onClick={() => {window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });}}><LocaleElement as="span" style={{ display: 'flex', transform: 'rotate(180deg)' }}><CorporateArrow direction="down" /></LocaleElement></LocaleElement>}
+    {!technical && <LocaleElement as="button" ref={backTopRef} hidden type="button" className="brand-back-top" aria-label="Вернуться к началу страницы" onClick={() => {window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });}}>Наверх</LocaleElement>}
   </LocaleElement></AlageumUI>;
 }

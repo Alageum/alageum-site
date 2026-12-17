@@ -12,7 +12,7 @@ function LocationSources({ item }) {
     {item.aliases?.length > 0 && <E as="p">В 2ГИС: {item.aliases.join(' / ')}</E>}
     {item.colocated && <E as="p">{item.colocated}</E>}
     {item.alternateAddress && <E as="p">{item.alternateAddress}</E>}
-    {item.kind === 'enterprise' && item.listingSource && <a href={item.listingSource} target="_blank" rel="noopener noreferrer"><E>Адрес в 2ГИС ↗</E></a>}
+    {item.kind === 'enterprise' && item.listingSource && <a href={item.listingSource} target="_blank" rel="noopener noreferrer"><E>Адрес в 2ГИС</E></a>}
   </div>;
 }
 
@@ -32,7 +32,7 @@ function LocationDetails({ item, photo }) {
     <LocationSources item={item} />
     {item.addressSource && <E as="p" className="enterprise-map-kind">Адрес по открытому источнику; точка обозначает город.</E>}
     {item.href && item.kind === 'office' && (
-      <Link href={item.href} className="site-text-link" target="_blank" rel="noopener noreferrer">Открыть в 2ГИС ↗</Link>
+      <Link href={item.href} className="site-text-link" target="_blank" rel="noopener noreferrer">Открыть в 2ГИС</Link>
     )}
   </div>;
 }

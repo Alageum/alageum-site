@@ -139,7 +139,7 @@ test('anonymous catalogue selection resumes through login, submits once and relo
   await page.getByRole('button', { name: 'В подборку +' }).click();
   await page.goto('/selection?source=api');
   await page.getByLabel('Количество RFQ-1').fill('3');
-  await page.getByRole('link', { name: 'Запросить КП →' }).click();
+  await page.getByRole('link', { name: 'Запросить КП' }).click();
   await page.getByRole('link', { name: 'Войти и продолжить' }).click();
   await fillLogin(page);
   await page.getByRole('button', { name: 'Войти', exact: true }).click();
@@ -156,8 +156,8 @@ test('anonymous catalogue selection resumes through login, submits once and relo
   await expect(page.getByRole('heading', { name: 'Тестовое оборудование' })).toBeVisible();
   await expect(page.getByText('1200.00 KZT', { exact: true })).toBeVisible();
   await testInfo.attach('rfq-saved-detail', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
-  await page.getByRole('link', { name: '← Мои запросы КП' }).click();
-  await expect(page.getByRole('link', { name: `Запрос ${quoteId.slice(0, 8)} →` })).toBeVisible();
+  await page.getByRole('link', { name: 'Мои запросы КП' }).click();
+  await expect(page.getByRole('link', { name: `Запрос ${quoteId.slice(0, 8)}` })).toBeVisible();
   await page.goto('/inquiry?source=api');
   await expect(page.getByRole('heading', { name: 'Запрос сохранён', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Сохранить запрос КП', exact: true })).toHaveCount(0);
@@ -243,7 +243,7 @@ test('multiple selected original IDs and quantities survive Back and Forward exa
   await page.goto('/inquiry?source=api');
   await page.getByLabel('Количество RFQ-2').fill('7');
   await page.getByLabel('Сообщение (необязательно)').fill('Две позиции');
-  await page.getByRole('link', { name: 'Изменить подборку →', exact: true }).click();
+  await page.getByRole('link', { name: 'Изменить подборку', exact: true }).click();
   await expect(page).toHaveURL(/\/selection\?source=api$/);
   await page.goBack();
   await expect(page.getByLabel('Сообщение (необязательно)')).toHaveValue('Две позиции');
@@ -299,7 +299,7 @@ test('delayed success after leaving the form preserves newer navigation and reco
   await page.getByLabel('Сообщение (необязательно)').fill('Отложенный запрос');
   await page.getByRole('button', { name: 'Сохранить запрос КП', exact: true }).click();
   await expect.poll(() => requests.length).toBe(1);
-  await page.getByRole('link', { name: 'Мои запросы →', exact: true }).click();
+  await page.getByRole('link', { name: 'Мои запросы', exact: true }).click();
   await expect(page).toHaveURL(/\/b2b\/quotes$/);
   release();
   await expect.poll(() => page.evaluate(({ orgId, userId }) => JSON.parse(sessionStorage.getItem(`alageum.quote.draft.v1:${orgId}:${userId}`)).attempt.quoteId, { orgId, userId })).toBe(quoteId);
@@ -320,7 +320,7 @@ test('pending response cannot navigate a different account or overwrite its priv
   await expect.poll(() => requests.length).toBe(1);
   // Keep the document and in-flight fetch alive while using the application's
   // normal client navigation and login flow to switch the active account.
-  await page.getByRole('link', { name: 'Мои запросы →', exact: true }).click();
+  await page.getByRole('link', { name: 'Мои запросы', exact: true }).click();
   await expect(page).toHaveURL(/\/b2b\/quotes$/);
   await page.getByRole('link', { name: 'Войти', exact: true }).click();
   await fillLogin(page, 'second@demo.example');
@@ -346,7 +346,7 @@ test('late unauthorized POST neither retries as the new account nor expires its 
   await page.getByLabel('Сообщение (необязательно)').fill('Приватные данные первого пользователя');
   await page.getByRole('button', { name: 'Сохранить запрос КП', exact: true }).click();
   await expect.poll(() => requests.length).toBe(1);
-  await page.getByRole('link', { name: 'Мои запросы →', exact: true }).click();
+  await page.getByRole('link', { name: 'Мои запросы', exact: true }).click();
   // The list's expired session response prompts a normal login without unloading
   // the document, so the original POST remains genuinely in flight.
   await page.getByRole('link', { name: 'Войти', exact: true }).click();

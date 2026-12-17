@@ -22,7 +22,7 @@ function MenuItems({ items, onNavigate }) {
       <div className={styles.catalogItem}>
         <Link data-press="" href={href} prefetch={false} onClick={onNavigate}>
           <span>{label}{detail && <small className={styles.headerItemDetail}>{detail}</small>}</span>
-          <span aria-hidden="true">↗</span>
+          
         </Link>
         {products?.length > 0 && <Disclosure label={`Оборудование: ${label}`} className={styles.catalogProducts}>
           <ul className={styles.menuChildren}>
@@ -67,7 +67,7 @@ function MenuContent({ section, onNavigate }) {
               event.preventDefault();
               event.currentTarget.parentElement.children[next].focus();
             }}>
-            <span>{group.label}</span><span aria-hidden="true">›</span>
+            <span>{group.label}</span>
           </button>)}
       </div>
       <div key={current.id} ref={itemsPane} className={styles.headerMenuItems} id={`${id}-items`} role="tabpanel" aria-labelledby={`${id}-tab-${selected}`}>

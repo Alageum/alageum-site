@@ -52,8 +52,8 @@ export function Carousel({ slides, label }) {
       </div>
       <div className={styles.carouselControls}>
         <span aria-live="polite">{index + 1} / {slides.length}</span>
-        <Button className={styles.iconButton} tone="secondary" disabled={index === 0} aria-controls={id} aria-label="Предыдущая фотография" onClick={() => move(index - 1)}>←</Button>
-        <Button className={styles.iconButton} tone="secondary" disabled={index === slides.length - 1} aria-controls={id} aria-label="Следующая фотография" onClick={() => move(index + 1)}>→</Button>
+        <Button tone="secondary" disabled={index === 0} aria-controls={id} aria-label="Предыдущая фотография" onClick={() => move(index - 1)}>Назад</Button>
+        <Button tone="secondary" disabled={index === slides.length - 1} aria-controls={id} aria-label="Следующая фотография" onClick={() => move(index + 1)}>Далее</Button>
       </div>
     </section>
   );

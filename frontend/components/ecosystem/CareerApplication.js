@@ -359,7 +359,7 @@ export default function CareerApplication() {
               )
             }
           >
-            Скачать сохранённое резюме ↓
+            Скачать сохранённое резюме
           </LocaleElement>
         )}
         <LocaleElement as="label" className="eco-consent">
@@ -393,7 +393,7 @@ export default function CareerApplication() {
             className="site-button site-button-primary"
             onClick={openMail}
           >
-            Подготовить письмо HR ↗
+            Подготовить письмо HR
           </LocaleElement>
           <LocaleElement
             as="button"

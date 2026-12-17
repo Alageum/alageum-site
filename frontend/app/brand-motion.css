@@ -53,5 +53,5 @@
 }
 
 /* Kit floating control: back to top. */
-.brand-experience .brand-back-top.brand-back-top { border: 0; border-radius: var(--ae-radius); background: var(--ae-white); color: var(--ae-ink); box-shadow: var(--ae-shadow); }
+.brand-experience .brand-back-top.brand-back-top { width: auto; min-width: var(--ae-control-size); padding-inline: 14px; font-size: var(--ae-control-font-size); font-weight: 700; border: 0; border-radius: var(--ae-radius); background: var(--ae-white); color: var(--ae-ink); box-shadow: var(--ae-shadow); }
 .brand-experience .brand-back-top.brand-back-top:hover { background: var(--ae-blush); color: var(--ae-red); }
