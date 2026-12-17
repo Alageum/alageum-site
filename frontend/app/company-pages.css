@@ -89,3 +89,4 @@
 @media (max-width: 760px) {
   .activity-extra-links { grid-template-columns: 1fr; }
 }
+@media(max-width:360px){.corp-stages li,.corp-stages li+li,.corp-stages li:nth-child(3){padding-inline:24px}}
