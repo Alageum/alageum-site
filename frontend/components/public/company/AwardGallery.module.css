@@ -151,3 +151,5 @@
 }
 
 .gallery img { object-fit: contain; }
+/* Archive photos: keep proportions and let their light studio background blend into the white card. */
+:is(.featureImage, .picture, .viewerImage) img { object-fit: contain; mix-blend-mode: multiply; }
