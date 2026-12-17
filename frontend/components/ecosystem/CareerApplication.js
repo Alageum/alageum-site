@@ -57,6 +57,11 @@ export default function CareerApplication() {
   const [resume, setResume] = useState(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [invalid, setInvalid] = useState([]);
+  const invalidProps = (name) =>
+    invalid.includes(name)
+      ? { "aria-invalid": true, "aria-describedby": "career-form-error" }
+      : {};
   const form = editing || {
     ...stored,
     position:
@@ -74,6 +79,7 @@ export default function CareerApplication() {
           ? event.target.checked
           : event.target.value,
     });
+    setInvalid(invalid.filter((name) => name !== event.target.name));
     setNotice("");
   }
   async function save(event) {
@@ -115,11 +121,13 @@ export default function CareerApplication() {
       selected.size > 5 * 1024 * 1024
     ) {
       setError("Выберите PDF, DOC или DOCX размером до 5 МБ.");
+      setInvalid([...invalid, "resume"]);
       event.target.value = "";
       setResume(null);
       return;
     }
     setResume(selected);
+    setInvalid(invalid.filter((name) => name !== "resume"));
     setError("");
   }
   async function remove() {
@@ -140,8 +148,14 @@ export default function CareerApplication() {
   }
   function openMail() {
     setError("");
+    setInvalid([]);
     if (!formRef.current.reportValidity()) return;
     if (!form.name.trim() || !form.email || !form.consent) {
+      setInvalid([
+        !form.name.trim() && "name",
+        !form.email && "email",
+        !form.consent && "consent",
+      ].filter(Boolean));
       setError(
         "Укажите имя, email и отметьте согласие на сохранение данных.",
       );
@@ -178,6 +192,10 @@ export default function CareerApplication() {
         className="eco-form"
         ref={formRef}
         onSubmit={save}
+        onInvalidCapture={(event) => {
+          const { name } = event.target;
+          if (name) setInvalid((list) => (list.includes(name) ? list : [...list, name]));
+        }}
         aria-busy={!ready}
       >
         <LocaleElement as="h2" className="career-form-title">Данные кандидата</LocaleElement>
@@ -187,6 +205,7 @@ export default function CareerApplication() {
             as="input"
             disabled={!ready}
             name="name"
+            {...invalidProps("name")}
             autoComplete="name"
             required
             pattern={"[\\s\\S]*[\\S][\\s\\S]*"}
@@ -201,6 +220,7 @@ export default function CareerApplication() {
             as="input"
             disabled={!ready}
             name="email"
+            {...invalidProps("email")}
             type="email"
             autoComplete="email"
             required
@@ -261,6 +281,7 @@ export default function CareerApplication() {
                 as="input"
                 disabled={!ready}
                 name="education"
+                {...invalidProps("education")}
                 required
                 maxLength={300}
                 value={form.education || ""}
@@ -313,6 +334,7 @@ export default function CareerApplication() {
             type="file"
             ref={fileRef}
             accept=".pdf,.doc,.docx"
+            {...invalidProps("resume")}
             onChange={file}
           />
         </LocaleElement>
@@ -345,6 +367,7 @@ export default function CareerApplication() {
             as="input"
             disabled={!ready}
             name="consent"
+            {...invalidProps("consent")}
             type="checkbox"
             required
             checked={form.consent}
@@ -383,7 +406,7 @@ export default function CareerApplication() {
           </LocaleElement>
         </LocaleElement>
         {error && (
-          <LocaleElement as="p" className="error" role="alert">
+          <LocaleElement as="p" className="error" role="alert" id="career-form-error">
             {error}
           </LocaleElement>
         )}
