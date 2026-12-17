@@ -9,6 +9,7 @@ import ContextSupport from '@/components/public/ContextSupport';
 import SiteFooter from '@/components/SiteFooter';
 import CorporateArrow from '@/components/public/CorporateArrow';
 import readingStyles from '@/components/PageOrientation.module.css';
+import { AlageumUI } from '@/ui-kit/components';
 
 // Route scope keeps technical catalog and printable documents visually stable.
 export default function ExperienceShell({ children }) {
@@ -99,12 +100,12 @@ export default function ExperienceShell({ children }) {
 
   if (designPreview) return children;
 
-  return <LocaleElement as="div" ref={shellRef} className={technical ? `technical-experience${pathname.startsWith('/catalog') ? ` ${readingStyles.pageScope}` : ''}` : `brand-experience${utility ? ' brand-utility' : ` ${readingStyles.pageScope}`}`}>
+  return <AlageumUI><LocaleElement as="div" ref={shellRef} className={technical ? `technical-experience${pathname.startsWith('/catalog') ? ` ${readingStyles.pageScope}` : ''}` : `brand-experience${utility ? ' brand-utility' : ` ${readingStyles.pageScope}`}`}>
     {!technical && <LocaleElement as="div" ref={progressRef} className="brand-scroll-progress" aria-hidden="true" />}
     <SiteHeader />
     <LocaleElement as="main" id="main-content" className="site-main"><LegacyLocalization />{children}</LocaleElement>
     <SiteFooter />
     {ecosystemArea(pathname) === 'catalog' && <ContextSupport />}
     {!technical && <LocaleElement as="button" ref={backTopRef} hidden type="button" className="brand-back-top" aria-label="Вернуться к началу страницы" onClick={() => {window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });}}><LocaleElement as="span" style={{ display: 'flex', transform: 'rotate(180deg)' }}><CorporateArrow direction="down" /></LocaleElement></LocaleElement>}
-  </LocaleElement>;
+  </LocaleElement></AlageumUI>;
 }
