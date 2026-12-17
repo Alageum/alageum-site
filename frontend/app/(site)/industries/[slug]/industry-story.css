@@ -135,3 +135,8 @@
   .industry-story .industry-grid-projects { grid-template-columns: minmax(0, 1fr); }
   .industry-story .industry-supply { margin-top: 24px; }
 }
+
+/* The supply highlight sits on the dark photo hero, like every industry page. */
+.story-hero-dark .industry-supply { border-top-color: rgb(255 255 255 / 28%); }
+.story-hero-dark :is(.industry-supply-values, .industry-supply-links a, .industry-supply-links .story-source) { color: #fff; }
+.story-hero-dark :is(.industry-supply-context, .industry-supply-links .story-source *) { color: rgb(255 255 255 / 78%); }
