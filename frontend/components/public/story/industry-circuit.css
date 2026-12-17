@@ -42,3 +42,6 @@
 @media(max-width:900px){.ic-network-toolbar{align-items:flex-start;flex-direction:column;gap:15px}}
 @media(max-width:760px){.industry-circuit .ic-network{padding:18px 12px 8px}.ic-network .ic-source-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.ic-network .ic-source-controls button{min-width:0;font-size:12px;padding:10px 7px}.ic-network-toolbar{padding-bottom:18px;margin-bottom:24px}.ic-network .ic-diagram-tall{overflow:visible}.ic-network .ic-source-halo{r:31px}}
 @media(prefers-reduced-motion:reduce){.ic-network .ic-source-halo{transition:none}}
+/* Kit chips for source toggles. */
+.ic-network .ic-source-controls button{border-color:transparent;background:var(--ae-secondary-rest);color:var(--ae-ink);font-weight:650}
+.ic-network .ic-source-controls button[aria-pressed=true],.ic-network .ic-source-controls button:hover{border-color:transparent;background:var(--ae-blush);color:var(--ae-red)}

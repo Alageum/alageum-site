@@ -35,3 +35,6 @@
 @keyframes dc-live-light{0%,100%{opacity:.6}50%{opacity:1}}
 @media(max-width:760px){.dc-motion-tools{justify-content:flex-start;margin-bottom:24px}.dc-motion-toggle{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.distribution-circuit :is(.dc-live-trace,.dc-live-windows){animation:none!important}.dc-live-trace,.dc-motion-tools{display:none}}
+/* Kit secondary button for the motion toggle. */
+.distribution-circuit .dc-motion-toggle{min-height:var(--ae-control-size);padding:var(--ae-control-padding);border:0;border-radius:var(--ae-radius);background:var(--ae-secondary-rest);color:var(--ae-ink);font-size:var(--ae-control-font-size);font-weight:700}
+.distribution-circuit .dc-motion-toggle:hover{background:var(--ae-surface-hover)}
