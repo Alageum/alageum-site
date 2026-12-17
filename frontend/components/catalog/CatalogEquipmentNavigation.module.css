@@ -1,7 +1,8 @@
 .navigation {
   color: var(--site-ink);
-  background: #fff;
-  border: 1px solid var(--site-line);
+  background: var(--ae-panel);
+  border: 0;
+  border-radius: var(--ae-card-radius);
 }
 .heading,
 .toggle {
@@ -20,6 +21,7 @@
 .navigation :is(a, summary) {
   display: block;
   padding: 9px 9px 9px 26px;
+  border-radius: var(--ae-radius);
   font-size: 13px;
   line-height: 1.35;
   text-decoration: none;
@@ -31,21 +33,16 @@
   cursor: pointer;
 }
 .navigation summary::-webkit-details-marker { display: none; }
-.navigation summary::before,
-.chevron {
-  width: 6px;
-  height: 6px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(-45deg);
-}
 .navigation summary::before {
   content: '';
   position: absolute;
-  inset: 14px auto auto 10px;
+  inset: 11px auto auto 8px;
+  inline-size: 14px;
+  block-size: 14px;
+  color: var(--ae-red);
+  background: linear-gradient(currentColor, currentColor) center / calc(100% - 2px) 1.4px no-repeat, linear-gradient(currentColor, currentColor) center / 1.4px calc(100% - 2px) no-repeat;
 }
-.navigation details[open] > summary::before,
-.toggle[aria-expanded='true'] .chevron { transform: rotate(45deg); }
+.navigation details[open] > summary::before { background-size: calc(100% - 2px) 1.4px, 1.4px 0; }
 .children {
   margin: 0 0 5px 13px;
   border-inline-start: 1px solid var(--site-line);
@@ -53,11 +50,10 @@
 .navigation .children a { padding-inline-start: 12px; }
 .navigation [aria-current='page'] {
   color: var(--site-red);
-  background: #faf0f1;
-  box-shadow: inset 2px 0 var(--site-red);
+  background: var(--ae-blush);
 }
 .navigation :is([aria-current='page'], .activeBranch) { font-weight: 650; }
-.navigation :is(a, summary):hover { background: #f5f4f2; }
+.navigation :is(a, summary):hover { color: var(--ae-red); background: var(--ae-blush); }
 .navigation :is(a, summary, button):focus-visible {
   outline: 2px solid var(--site-red);
   outline-offset: -2px;
@@ -107,5 +103,5 @@
   }
   .expanded { border-top: 1px solid var(--site-line); }
   .navigation :is(a, summary) { min-height: 44px; padding-block: 12px; }
-  .navigation summary::before { top: 17px; }
+  .navigation summary::before { top: 15px; }
 }

@@ -268,7 +268,7 @@ test("local selection persists repeated adds, bounds quantities, exports and rem
   await page.goto("/catalog/demo-001");
   await page.getByRole("button", { name: "В подборку DEMO-001", exact: true }).click();
   await page.getByRole("button", { name: "В подборку DEMO-001", exact: true }).click();
-  await page.getByRole("link", { name: "Открыть подборку →", exact: true }).click();
+  await page.getByRole("link", { name: "Открыть подборку", exact: true }).click();
   const quantity = page.getByRole("spinbutton", { name: "Количество DEMO-001", exact: true });
   await expect(quantity).toHaveValue("2");
   await quantity.fill("0");
@@ -319,7 +319,7 @@ test("blocked local storage keeps the current selection usable and explains its 
   });
   await page.goto("/catalog/demo-001");
   await page.getByRole("button", { name: "В подборку DEMO-001", exact: true }).click();
-  await page.getByRole("link", { name: "Открыть подборку →", exact: true }).click();
+  await page.getByRole("link", { name: "Открыть подборку", exact: true }).click();
   await expect(page.getByRole("spinbutton", { name: "Количество DEMO-001", exact: true })).toHaveValue("1");
   await expect(page.getByRole("status").filter({ hasText: "Хранилище браузера недоступно" })).toBeVisible();
 });
@@ -400,12 +400,12 @@ test("imported model shows row-specific voltage and original page links", async 
 test("source viewer keeps damaged labels disclosed and supports repeated navigation", async ({ page }) => {
   await page.goto("/catalog/source?page=30");
   await expect(page.getByText(/Две подписи над габаритными чертежами повреждены/)).toBeVisible();
-  await page.getByRole("button", { name: "Далее →", exact: true }).click();
+  await page.getByRole("button", { name: "Далее", exact: true }).click();
   await expect(page.getByLabel("Страница исходного каталога")).toHaveValue("31");
-  await page.getByRole("button", { name: "← Назад", exact: true }).click();
+  await page.getByRole("button", { name: "Назад", exact: true }).click();
   await expect(page.getByLabel("Страница исходного каталога")).toHaveValue("30");
   await page.getByLabel("Страница исходного каталога").selectOption("104");
-  await expect(page.getByRole("button", { name: "Далее →", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Далее", exact: true })).toBeDisabled();
   await expectShell(page);
 });
 
@@ -530,7 +530,7 @@ test("transformer source: physical page175 stays in the2026 PDF across repeated 
   await expect(page.getByLabel("Страница исходного каталога")).toHaveValue("175");
   await expect(page.locator('.source-page-image img')).toHaveAttribute('src', '/catalog-source/transformers-2026/page-175.webp');
   await expectDecodedImage(page.locator('.source-page-image img'));
-  await page.getByRole("button", { name: "Далее →", exact: true }).click();
+  await page.getByRole("button", { name: "Далее", exact: true }).click();
   await expect(page).toHaveURL(/source=transformers-2026&page=176/);
   await expectDecodedImage(page.locator('.source-page-image img'));
   await page.goBack();
@@ -538,7 +538,7 @@ test("transformer source: physical page175 stays in the2026 PDF across repeated 
   await page.goForward();
   await expect(page.getByLabel("Страница исходного каталога")).toHaveValue("176");
   await page.getByLabel("Страница исходного каталога").selectOption("187");
-  await expect(page.getByRole("button", { name: "Далее →", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Далее", exact: true })).toBeDisabled();
   await expectDecodedImage(page.locator('.source-page-image img'));
   await page.getByLabel("Исходное издание").selectOption("substations");
   await expect(page.getByLabel("Страница исходного каталога")).toHaveValue("1");
@@ -588,7 +588,7 @@ test("transformer source: exact power filter opens the admitted card and preserv
   await expectAutomaticModel(page.locator('[data-equipment-model="tr26-corrugated-small"]'));
   await page.getByRole("button", { name: "В подборку ТМГ-16", exact: true }).click();
   await page.getByRole("button", { name: "В подборку ТМГ-16", exact: true }).click();
-  await page.getByRole("link", { name: "Открыть подборку →", exact: true }).click();
+  await page.getByRole("link", { name: "Открыть подборку", exact: true }).click();
   await expect(page.getByRole("spinbutton", { name: "Количество ТМГ-16", exact: true })).toHaveValue("2");
   await page.reload();
   await expect(page.getByRole("spinbutton", { name: "Количество ТМГ-16", exact: true })).toHaveValue("2");
@@ -746,7 +746,7 @@ test('catalog completion: duplicate designations show separate source voltage ev
   }
   await selector.selectOption('alageum-2026-tmpn-p62-r4');
   await expect(page.locator('.family-selected-record .member-evidence-specs')).toContainText('ВН: 1900 В');
-  await page.getByRole('link', { name: 'Открыть отдельную карточку →', exact: true }).click();
+  await page.getByRole('link', { name: 'Открыть отдельную карточку', exact: true }).click();
   await expect(page).toHaveURL(/alageum-2026-tmpn-p62-r4$/);
   await expect(page.locator('.product-summary-text')).toContainText('1900 В');
   await page.goBack();
@@ -798,7 +798,7 @@ test('catalog completion: AsiaTrafo family overview shows technical source data 
   await expectDecodedImage(page.locator('.family-source-document img'));
   await expect(page.locator('.family-source-document')).toContainText('не фотография изделия');
   await expect(page.getByRole('link', { name: 'Обзор завода · стр. 166', exact: true })).toHaveAttribute('href', '/catalog/source?source=transformers-2026&page=166');
-  await page.getByRole('link', { name: 'Открыть техническую страницу 167 →', exact: true }).click();
+  await page.getByRole('link', { name: 'Открыть техническую страницу 167', exact: true }).click();
   await expect(page).toHaveURL(/source=transformers-2026&page=167/);
   await page.goBack();
   await expect(page.locator('[data-family-document-page]')).toHaveAttribute('data-family-document-page', '167');
@@ -836,7 +836,7 @@ test('identity completion: new executions are explicit family members and mixed 
   const construction = page.getByRole('combobox', { name: 'Конструкция для просмотра', exact: true });
   await expect(construction).toHaveValue('');
   await expect(construction.locator('option')).toHaveCount(3);
-  await page.getByRole('link', { name: 'Открыть отдельную карточку →', exact: true }).click();
+  await page.getByRole('link', { name: 'Открыть отдельную карточку', exact: true }).click();
   await expect(page).toHaveURL(/alageum-2026-tsl-a-630$/);
   await expect(page.locator('[data-equipment-model]')).toHaveCount(0);
   await expect(page.locator('.family-back-link a')).toHaveAttribute('href', '/catalog/tr2026-family-tsl-loss-a');
@@ -893,7 +893,7 @@ test('identity completion: reviewed SHR11 panel renders with its scoped caption 
   const viewer = page.locator('[data-equipment-model="open-distribution-panel"]');
   await expectAutomaticModel(viewer);
   await expect(page.locator('.visual-provenance')).toContainText('На ПР и ПР-11 не распространяется');
-  await expect(page.getByRole('link', { name: 'Источник сопоставления ШР11 ↗', exact: true })).toHaveAttribute('href', 'https://alageum.com/ru/katalog/shkafy-upravleniya/shr11');
+  await expect(page.getByRole('link', { name: 'Источник сопоставления ШР11', exact: true })).toHaveAttribute('href', 'https://alageum.com/ru/katalog/shkafy-upravleniya/shr11');
   await expect(viewer).toHaveAttribute('data-model-status', 'ready', { timeout: 30_000 });
   await canvasEvidence(viewer.locator('canvas'), testInfo, 'reviewed-shr11-panel');
   await viewer.getByRole('button', { name: 'Закрыть 3D-модель', exact: true }).click();
@@ -1553,7 +1553,7 @@ for (const familyId of ['tr2026-family-zom', 'tr2026-family-znom']) for (const m
       await canvasEvidence(viewer.locator('canvas'), testInfo, `${mode}-${specimen.id}-family-open`);
       await measurementColumnPanelEvidence(panel, specimen, testInfo, `${mode}-${specimen.id}-family-open`);
       await testInfo.attach(`${mode}-${specimen.id}-family-context.png`, { body: await selected.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
-      await expect(selected.getByRole('link', { name: 'Открыть отдельную карточку →', exact: true }))
+      await expect(selected.getByRole('link', { name: 'Открыть отдельную карточку', exact: true }))
         .toHaveAttribute('href', `/catalog/${specimen.id}${mode === 'api' ? '?source=api' : ''}`);
       await selector.selectOption('');
       await expect(page.locator('[data-equipment-model]')).toHaveCount(0);
@@ -1779,7 +1779,7 @@ for (const mode of ['static', 'api']) test(`protection source examples: ${mode} 
     const selected = page.locator(`[data-selected-member="${id}"]`);
     await expect(selected.locator('.family-selected-heading [data-product-icon]')).toHaveAttribute('data-icon-confidence', 'typical');
     await expect(selected.locator('[data-equipment-model], [data-protection-example], canvas')).toHaveCount(0);
-    await expect(selected.getByRole('link', { name: 'Открыть отдельную карточку →', exact: true })).toHaveAttribute('href', `/catalog/${id}${mode === 'api' ? '?source=api' : ''}`);
+    await expect(selected.getByRole('link', { name: 'Открыть отдельную карточку', exact: true })).toHaveAttribute('href', `/catalog/${id}${mode === 'api' ? '?source=api' : ''}`);
   }
   await expect.poll(() => page.evaluate(() => window.__sourceAssetContexts)).toEqual({ created: 2, lost: 2 });
   await selector.selectOption('');
@@ -2001,7 +2001,7 @@ for (const familyId of ['cat-shnn', 'cat-ptm-tded']) for (const mode of ['static
       const selected = page.locator(`[data-selected-member="${specimen.id}"]`);
       await expect(selected.locator('.family-selected-heading strong')).toHaveText(productById(specimen.id).name);
       await expect(selected.locator('.family-selected-heading [data-product-icon]')).toHaveAttribute('data-icon-confidence', 'typical');
-      await expect(selected.getByRole('link', { name: 'Открыть отдельную карточку →', exact: true })).toHaveAttribute('href', `/catalog/${specimen.id}${mode === 'api' ? '?source=api' : ''}`);
+      await expect(selected.getByRole('link', { name: 'Открыть отдельную карточку', exact: true })).toHaveAttribute('href', `/catalog/${specimen.id}${mode === 'api' ? '?source=api' : ''}`);
       const context = await expectSourceContext(page, specimen, mode);
       await sourceContextReachabilityEvidence(page, context, specimen, testInfo, `${mode}-${specimen.id}-320px-family`);
       await expect(selected.locator('canvas, [data-equipment-model]')).toHaveCount(0);

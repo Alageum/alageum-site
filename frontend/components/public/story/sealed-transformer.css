@@ -1,5 +1,5 @@
-.tmg-explainer{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 48px;background:#fff;border:1px solid #c8cbd0;margin-bottom:48px!important;padding:36px;align-items:center}
-.tmg-drawing{min-width:0;background:#f6f7f8;padding:12px 6px 18px}
+.tmg-explainer{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 48px;background:var(--ae-white);border:0;border-radius:var(--ae-card-radius);margin-bottom:48px!important;padding:36px;align-items:center}
+.tmg-drawing{min-width:0;background:var(--ae-panel);border-radius:var(--ae-radius);padding:12px 6px 18px}
 .tmg-drawing svg{display:block;width:100%;height:auto;max-height:340px}
 .tmg-terminal{stroke:#676d73;stroke-width:3;stroke-linejoin:round}
 .tmg-oil{fill:#f1e2c3}

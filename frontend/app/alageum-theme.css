@@ -1,0 +1,134 @@
+/* Alageum UI Kit theme for the whole site. Imported last from app/layout.js.
+   Kit tokens (--ae-*) are global here so page CSS can use them outside <AlageumUI>.
+   Legacy tokens are remapped to the kit palette so existing pages follow it. */
+@font-face {
+  font-family: Alageum Montserrat;
+  src: url('../ui-kit/fonts/Montserrat.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root,
+.brand-experience,
+.technical-experience {
+  --ae-red: #cc2531;
+  --ae-red-hover: #b31f2a;
+  --ae-gray: #b3b3b3;
+  --ae-white: #fefefe;
+  --ae-ink: #2b2a29;
+  --ae-muted: #596067;
+  --ae-line: #dce0e4;
+  --ae-surface: #edf0f3;
+  --ae-panel: #f5f6f7;
+  --ae-surface-hover: #e0e5e9;
+  --ae-blush: #fceef0;
+  --ae-radius: 6px;
+  --ae-card-radius: 10px;
+  --ae-control-size: 44px;
+  --ae-control-padding: 8px 14px;
+  --ae-control-font-size: .875rem;
+  --ae-control-line-height: 1.3;
+  --ae-primary-rest: color-mix(in srgb, var(--ae-red) 6%, transparent);
+  --ae-secondary-rest: color-mix(in srgb, var(--ae-ink) 5%, transparent);
+  --ae-shadow: 0 16px 48px rgb(30 39 53 / 10%);
+  --ae-motion: 160ms cubic-bezier(.2, .6, .3, 1);
+  --ae-font: Alageum Montserrat, Arial, sans-serif;
+
+  /* Legacy names used across page CSS. */
+  --brand-red: var(--ae-red);
+  --brand-red-hover: var(--ae-red-hover);
+  --brand-red-pressed: #9d1922;
+  --accent: var(--ae-red);
+  --ink: var(--ae-ink);
+  --muted: var(--ae-muted);
+  --line: var(--ae-line);
+  --line-strong: var(--ae-gray);
+  --surface-subtle: var(--ae-panel);
+  --surface-hover: var(--ae-surface-hover);
+  --canvas: var(--ae-white);
+  --graphite: var(--ae-ink);
+  --selection-neutral: var(--ae-gray);
+  --site-red: var(--ae-red);
+  --site-red-hover: var(--ae-red-hover);
+  --site-ink: var(--ae-ink);
+  --site-muted: var(--ae-muted);
+  --site-line: var(--ae-line);
+  --site-surface: var(--ae-panel);
+  --site-font: var(--ae-font);
+  --site-display: var(--ae-font);
+  --site-meta: var(--ae-font);
+}
+
+.site-main .public-story { --story-ink: var(--ae-ink); --story-muted: var(--ae-muted); --story-red: var(--ae-red); --story-paper: var(--ae-panel); --story-line: var(--ae-line); }
+.brand-experience :is(.corp-page, .corp-investor, .public-story) { --corp-navy: var(--ae-ink); --corp-fog: var(--ae-panel); --corp-canvas: var(--ae-white); }
+
+html, body { font-family: var(--ae-font); }
+body { color: var(--ae-ink); font-weight: 500; }
+.brand-experience { background: var(--ae-white); }
+.site-main { font-family: var(--ae-font); }
+:is(button, input, select, textarea) { font-family: inherit; }
+
+/* Headings: slight negative tracking on display sizes (font set in globals.css). */
+.site-main :is(h1, h2) { letter-spacing: -.03em; }
+.site-eyebrow, .site-metadata { font-family: var(--ae-font); letter-spacing: .02em; font-weight: 700; }
+
+/* Focus ring as in the kit. */
+:is(a, button, summary, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--ae-red); outline-offset: 3px; }
+
+/* Shared legacy controls follow kit Button and Field. */
+body :is(.button, .buttonSecondary) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-block-size: var(--ae-control-size); padding: var(--ae-control-padding);
+  border: 0; border-radius: var(--ae-radius);
+  font-size: var(--ae-control-font-size); font-weight: 700; line-height: var(--ae-control-line-height);
+  text-decoration: none; transition: background-color var(--ae-motion), color var(--ae-motion);
+}
+.button { color: var(--ae-red); background: var(--ae-primary-rest); }
+.buttonSecondary { color: var(--ae-ink); background: var(--ae-secondary-rest); }
+@media (hover: hover) {
+  .button:hover:not(:disabled) { color: var(--ae-white); background: var(--ae-red); }
+  .buttonSecondary:hover:not(:disabled) { background: var(--ae-surface-hover); }
+}
+.button:disabled, .buttonSecondary:disabled { color: var(--ae-muted); background: var(--ae-panel); opacity: 1; }
+
+.form input, .form textarea, .form select,
+.site-main :is(input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color]), textarea):not([class*=selection]) {
+  min-height: var(--ae-control-size);
+  border-radius: var(--ae-radius);
+  border-color: transparent;
+  background: var(--ae-panel);
+  color: var(--ae-ink);
+}
+.site-main :is(input, textarea):hover:not(:disabled, [aria-invalid=true]) { border-color: var(--ae-line); }
+.site-main :is(input, textarea, select)[aria-invalid=true]:not([class*=selection]) { background: var(--ae-blush); border-color: var(--ae-red); }
+.form label { color: var(--ae-ink); font-size: .86rem; font-weight: 650; }
+.design-select select { border-color: transparent !important; border-radius: var(--ae-radius) !important; background: var(--ae-panel) !important; }
+.design-select select:hover, .design-select.is-open select { border-color: var(--ae-line) !important; }
+.design-select-menu { border-color: var(--ae-line); border-radius: 0 0 var(--ae-radius) var(--ae-radius); box-shadow: var(--ae-shadow); }
+.design-select-menu > button[aria-selected=true] { background: var(--ae-blush); color: var(--ae-red); }
+
+.card { border: 0; border-radius: var(--ae-card-radius); background: var(--ae-panel); }
+.table th { color: var(--ae-muted); font-size: .8rem; font-weight: 700; }
+.table th, .table td { border-bottom-color: var(--ae-line); }
+.error { color: var(--ae-red); }
+.muted { color: var(--ae-muted); }
+.sidebar a { border-radius: var(--ae-radius); font-weight: 650; }
+.sidebar a:hover, .sidebar a[aria-current=page] { background: var(--ae-blush); color: var(--ae-red); }
+
+/* Shared expand/collapse mark (kit Disclosure): "+" closed, "−" open. Open state follows the nearest control. */
+.ae-toggle-mark { position: relative; display: inline-block; flex: 0 0 14px; inline-size: 14px; block-size: 14px; color: var(--ae-red); pointer-events: none; }
+.ae-toggle-mark::before, .ae-toggle-mark::after { content: ''; position: absolute; inset: calc(50% - .7px) 1px auto; block-size: 1.4px; background: currentColor; }
+.ae-toggle-mark::after { transform: rotate(90deg); transition: transform var(--ae-motion); }
+:is([aria-expanded="true"], .is-open, details[open] > summary) > .ae-toggle-mark::after,
+details[open] > summary .ae-toggle-mark::after { transform: rotate(0deg); }
+/* Plain summaries without their own mark get the same drawing. */
+:is(.catalog-data-warning, .catalog-configuration, .product-original-illustration, .catalog-source-facts, .parametric-spec-details, .eco-details, .public-faq details) > summary { list-style: none; }
+:is(.catalog-data-warning, .catalog-configuration, .product-original-illustration, .catalog-source-facts, .parametric-spec-details, .eco-details, .public-faq details) > summary::-webkit-details-marker { display: none; }
+:is(.catalog-data-warning, .catalog-configuration, .product-original-illustration, .catalog-source-facts, .parametric-spec-details, .eco-details, .public-faq details) > summary::after {
+  content: ''; display: inline-block; inline-size: 14px; block-size: 14px; margin-inline-start: 10px; vertical-align: -2px; color: var(--ae-red);
+  background: linear-gradient(currentColor, currentColor) center / calc(100% - 2px) 1.4px no-repeat, linear-gradient(currentColor, currentColor) center / 1.4px calc(100% - 2px) no-repeat;
+  transition: background-size var(--ae-motion);
+}
+:is(.catalog-data-warning, .catalog-configuration, .product-original-illustration, .catalog-source-facts, .parametric-spec-details, .eco-details, .public-faq details)[open] > summary::after { background-size: calc(100% - 2px) 1.4px, 1.4px 0; }
+@media (prefers-reduced-motion: reduce) { .ae-toggle-mark::after, :is(.catalog-data-warning, .catalog-configuration, .product-original-illustration, .catalog-source-facts, .parametric-spec-details, .eco-details, .public-faq details) > summary::after { transition: none; } }

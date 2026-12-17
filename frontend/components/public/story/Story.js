@@ -33,9 +33,9 @@ export function Source({ href, children = 'Источник', period }) {
   href=localSourceHref(href);
   if(href===null)return period?<E as="p" className="story-source">{period}</E>:null;
   const external=/^https?:/.test(href);
-  return <E as="p" className="story-source"><Link href={href} {...(external?{target:'_blank',rel:'noopener noreferrer'}:{})}>{children} ↗</Link>{period && <E as="span">{period}</E>}</E>;
+  return <E as="p" className="story-source"><Link href={href} {...(external?{target:'_blank',rel:'noopener noreferrer'}:{})}>{children}</Link>{period && <E as="span">{period}</E>}</E>;
 }
 export function ChapterNav({ items }) {
-  return <E as="nav" className="story-chapter-nav" aria-label="На этой странице">{items.map(([href,label])=><Link key={href} href={href}>{label}<span aria-hidden="true">↓</span></Link>)}</E>;
+  return <E as="nav" className="story-chapter-nav" aria-label="На этой странице">{items.map(([href,label])=><Link key={href} href={href}>{label}</Link>)}</E>;
 }
 export function ReadingLinks({ items }) {return <div className="story-reading-links">{items.map(([original,title,text])=>{const href=localResourceHref(original);if(href===null)return null;const external=/^https?:/.test(href);return <Link key={href} href={href} {...(external?{target:'_blank',rel:'noopener noreferrer'}:{})}><E as="h3">{title}</E><E as="p">{text}</E><CorporateArrow /></Link>;})}</div>;}

@@ -96,9 +96,7 @@ function MenuGroup({label, note, children, onNavigate, mobile}) {
     }}>
     <button ref={triggerRef} type="button" className={`${styles.link} ${styles.trigger}`} aria-haspopup={mobile ? 'dialog' : undefined} aria-controls={id} aria-expanded={open} onClick={activate} data-site-menu-link>
       <E as="span">{label}</E>
-      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-        <path d="m4 6 4 4 4-4" />
-      </svg>
+      <span className="ae-toggle-mark" aria-hidden="true" />
     </button>
     <Panel ref={panelRef} id={id} className={styles.dialog} aria-labelledby={`${id}-title`} {...panelProps}>
       <div className={styles.dialogContent}>
@@ -116,9 +114,6 @@ function MenuGroup({label, note, children, onNavigate, mobile}) {
             <li key={childHref}>
               <Link href={childHref} onNavigate={onNavigate}>
                 <E as="span">{childLabel}</E>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                  <path d="M3 8h9m-4-4 4 4-4 4" />
-                </svg>
               </Link>
             </li>
           ))}

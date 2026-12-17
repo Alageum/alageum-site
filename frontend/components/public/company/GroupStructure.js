@@ -23,11 +23,11 @@ export default function GroupStructure({ locations }){return <GroupStructureMoti
   <div className="grp-card-body"><div className="grp-card-caption"><span className="grp-icon"><DirectionIcon id={item.id}/></span><E>{item.label}</E></div><E as="h3">{item.title}</E><E as="p" className="grp-description">{item.text}</E>
    <E as="ul" className="grp-plants" aria-label={item.title}>{item.plants.flatMap(([name,id])=>{
     const location=locations?.find(record=>record.slug===id);
-    return locations&&!location?[]:[<li key={id}><Link href={`/manufacturers/${id}`}>{location?.short_name||name}<span aria-hidden="true">↗</span></Link></li>];
+    return locations&&!location?[]:[<li key={id}><Link href={`/manufacturers/${id}`}>{location?.short_name||name}</Link></li>];
    })}</E>
-   <Link href={item.href} className="grp-direction-link"><E>{item.action}</E><span aria-hidden="true">↗</span></Link>
+   <Link href={item.href} className="grp-direction-link"><E>{item.action}</E></Link>
   </div>
  </article>)}</div>
- <div id="responsibility" className="grp-responsibility"><div><E as="p" className="grp-eyebrow">РАБОТЫ ПО ПРОЕКТУ</E><E as="h3">Кто выполняет работы</E></div><div className="grp-role-summary"><ul>{[['Производитель','Изготавливает оборудование по согласованным параметрам.'],['Проектировщик','Готовит расчёты и проектную документацию.'],['Монтаж и ввод','Устанавливает оборудование и проводит пусконаладку.']].map(([title,text])=><li key={title}><i aria-hidden="true"/><div><E as="strong">{title}</E><E as="p">{text}</E></div></li>)}</ul><E as="p" className="grp-case-note">В описании каждого проекта указано участие предприятий: поставка, строительство или реконструкция.</E><Link href="/projects" className="grp-project-link"><E>Проекты группы</E><span aria-hidden="true">↗</span></Link></div></div>
- <footer className="grp-source"><Link href={localSourceHref(companySource)}><E>Материалы о группе</E><span aria-hidden="true">↗</span></Link><E>На страницах предприятий указаны продукция и контакты.</E></footer>
+ <div id="responsibility" className="grp-responsibility"><div><E as="p" className="grp-eyebrow">РАБОТЫ ПО ПРОЕКТУ</E><E as="h3">Кто выполняет работы</E></div><div className="grp-role-summary"><ul>{[['Производитель','Изготавливает оборудование по согласованным параметрам.'],['Проектировщик','Готовит расчёты и проектную документацию.'],['Монтаж и ввод','Устанавливает оборудование и проводит пусконаладку.']].map(([title,text])=><li key={title}><i aria-hidden="true"/><div><E as="strong">{title}</E><E as="p">{text}</E></div></li>)}</ul><E as="p" className="grp-case-note">В описании каждого проекта указано участие предприятий: поставка, строительство или реконструкция.</E><Link href="/projects" className="grp-project-link"><E>Проекты группы</E></Link></div></div>
+ <footer className="grp-source"><Link href={localSourceHref(companySource)}><E>Материалы о группе</E></Link><E>На страницах предприятий указаны продукция и контакты.</E></footer>
  </GroupStructureMotion>;}

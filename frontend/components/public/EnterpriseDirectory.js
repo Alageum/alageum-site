@@ -85,7 +85,7 @@ export default function EnterpriseDirectory({ groups: enterpriseDirectoryGroups 
         <div className="enterprise-map-toolbar">
           <E as="span" className="corp-map-label site-metadata">{region ? region.title : categoryTitle}</E>
           {region
-            ? <E as="button" className="corp-map-reset" type="button" onClick={() => choose({ type: 'reset' })}>← Вся карта</E>
+            ? <E as="button" className="corp-map-reset" type="button" onClick={() => choose({ type: 'reset' })}>Вся карта</E>
             : <E as="button" className="enterprise-map-motion" type="button" aria-pressed={motionPaused} onClick={() => setMotionPaused(paused => !paused)}>Приостановить анимацию</E>}
         </div>
         <E as="div" className={`corp-map${viewport ? ' is-zoomed' : ''}`} style={{ '--map-scale': scale, '--region-lift': `${-7 / scale}px`, '--pin-scale': 1 / scale }}>

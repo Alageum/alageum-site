@@ -1,0 +1,11 @@
+/* UI kit look for the selection assistant: light header, frameless form, kit fields. */
+.site-main .selection-assistant > header { padding: 0 0 clamp(20px, 3vw, 32px); border-top: 0; background: transparent; color: var(--ae-ink); }
+.site-main .selection-assistant > header .site-eyebrow { color: var(--ae-red); }
+.site-main .selection-assistant h1 { font-weight: 700; }
+.site-main .selection-assistant > header p:last-child { color: var(--ae-muted); }
+.site-main .selection-assistant .eco-form { border: 0; border-radius: var(--ae-card-radius); background: var(--ae-panel); }
+.site-main .selection-assistant .eco-form label { display: grid; gap: 6px; font-size: .86rem; font-weight: 650; }
+.site-main .selection-assistant .eco-form input { background: var(--ae-white); }
+.site-main .selection-assistant .design-select select { background: var(--ae-white) !important; }
+.site-main .selection-assistant-result { border-top-color: var(--ae-line); }
+.site-main:has(> .selection-assistant) { background: var(--ae-white); }

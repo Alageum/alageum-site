@@ -55,7 +55,7 @@ export function LiveProductDetails({ id }) {
   </div> : <>
    <ProductOverview product={product} records={data.items} price={catalogPrice(product)} notice={notice}
     visual={<ProductPhotoVisual key={product.id} product={product} records={data.items}/>}
-    actions={<><AddButton product={product} onAdded={setNotice} primary/>{product.comparable && <Link className="catalog-button" href={productCatalogHref(from, 'api', product.id)}>К сравнению →</Link>}</>}
+    actions={<><AddButton product={product} onAdded={setNotice} primary/>{product.comparable && <Link className="catalog-button" href={productCatalogHref(from, 'api', product.id)}>К сравнению</Link>}</>}
    />
    {isCatalogFamily(product) && <CatalogSourceEvidence product={product} records={data.items}/>}
    <div className="product-detail-sections">
@@ -66,18 +66,18 @@ export function LiveProductDetails({ id }) {
       {product.attributes.map((row, index) => <div key={index}><E as="dt">{row.code}</E><E as="dd">{typeof row.value === 'object' ? JSON.stringify(row.value) : String(row.value ?? '—')}</E><E as="span">{row.unit || '—'}</E></div>)}
      </dl>}
      {!product.technicalSpecs.length && !product.variantSpecs.length && !product.attributes.length && <E as="p">Характеристики ещё не добавлены.</E>}
-     {warnings.length > 0 && <details className="catalog-data-warning"><E as="summary">Примечания источника ({warnings.length})</E><ul>{warnings.map((warning, index) => <E as="li" key={index}>{warning.note}{warning.productId !== product.id && <> <Link href={liveHref(warning.productId)}>Запись: {warning.designation} →</Link></>}</E>)}</ul></details>}
+     {warnings.length > 0 && <details className="catalog-data-warning"><E as="summary">Примечания источника ({warnings.length})</E><ul>{warnings.map((warning, index) => <E as="li" key={index}>{warning.note}{warning.productId !== product.id && <> <Link href={liveHref(warning.productId)}>Запись: {warning.designation}</Link></>}</E>)}</ul></details>}
      <CatalogConfigurations product={product}/>
     </E>
     {(related.length > 0 || (product.familyId && data.items.some(item => item.id === product.familyId))) && <E as="section" className="product-panel">
-     {product.familyId && data.items.some(item => item.id === product.familyId) && <E as="p"><Link href={liveHref(product.familyId)}>Семейство: {displayFamilyName(product) || product.familyId} →</Link></E>}
+     {product.familyId && data.items.some(item => item.id === product.familyId) && <E as="p"><Link href={liveHref(product.familyId)}>Семейство: {displayFamilyName(product) || product.familyId}</Link></E>}
      {related.length > 0 && <><E as="h2">Опубликованные исполнения серии</E><div className="variant-grid">{related.map(item => <Link key={item.id} href={liveHref(item.id)}><ProductIcon product={item} size={40}/><E as="span">{catalogMemberLabel(item)}</E></Link>)}</div></>}
     </E>}
     <E as="section" className="product-panel">
      <E as="h2">Описание и источник</E>
      {product.description && <E as="p">{displayDescription(product, data.items)}</E>}
      <E as="p">{product.sourceTitle || 'Данные владельца каталога'}</E>
-     {product.sourceUrl && <LocalResourceAnchor href={product.sourceUrl} target="_blank" rel="noopener noreferrer">Открыть источник ↗</LocalResourceAnchor>}
+     {product.sourceUrl && <LocalResourceAnchor href={product.sourceUrl} target="_blank" rel="noopener noreferrer">Открыть источник</LocalResourceAnchor>}
      <div className="catalog-source-pages">{product.sourcePages.map(page => {
       const href = sourcePageUrl(product, page);
       return href ? <Link key={page} href={href}>Страница {page}</Link> : null;
@@ -85,7 +85,7 @@ export function LiveProductDetails({ id }) {
     </E>
    </div>
    {!isCatalogFamily(product) && <CatalogSourceEvidence product={product} records={data.items}/>}
-   <div className="catalog-bottom-nav"><Link href={catalogHref}>← Вернуться к каталогу</Link><Link href="/selection?source=api">Моя подборка →</Link></div>
+   <div className="catalog-bottom-nav"><Link href={catalogHref}>Вернуться к каталогу</Link><Link href="/selection?source=api">Моя подборка</Link></div>
   </>)}
  </div>;
 }
@@ -97,7 +97,7 @@ export function LiveComparison(){
  const catalogHref=`/catalog?source=api&compare=${ids.join(',')}`;
  return <div className="catalog-page catalog-comparison">
   <E as="nav" className="breadcrumbs" aria-label="Хлебные крошки"><Link href="/catalog?source=api">Каталог</Link><E as="span" aria-hidden="true">/</E><E as="span">Сравнение</E></E>
-  <div className="catalog-heading compact-heading"><div><E as="p" className="catalog-kicker">АКТУАЛЬНЫЙ КАТАЛОГ</E><E as="h1">Сравнение оборудования</E></div>{selected.length>=2&&<Link className="catalog-button" href={catalogHref}>Изменить выбор →</Link>}</div>
+  <div className="catalog-heading compact-heading"><div><E as="p" className="catalog-kicker">АКТУАЛЬНЫЙ КАТАЛОГ</E><E as="h1">Сравнение оборудования</E></div>{selected.length>=2&&<Link className="catalog-button" href={catalogHref}>Изменить выбор</Link>}</div>
   <LiveStatus data={data}/>
   {data.status==='ready'&&(selected.length<2
    ? <div className="catalog-empty"><E as="h2">Выберите минимум две позиции</E><E as="p">Сравнивайте до четырёх позиций по техническим параметрам.</E><Link className="catalog-button primary" href={catalogHref}>Выбрать в каталоге</Link></div>
@@ -140,13 +140,13 @@ export function LiveSelection(){
     <aside className="selection-summary">
      <E as="p" className="catalog-kicker">СОСТАВ ПОДБОРКИ</E>
      <dl><div><E as="dt">Позиций</E><E as="dd">{selection.items.length}</E></div><div><E as="dt">Единиц оборудования</E><E as="dd">{selection.count}</E></div></dl>
-     <Link className="catalog-button primary" href="/inquiry?source=api">Запросить КП →</Link>
+     <Link className="catalog-button primary" href="/inquiry?source=api">Запросить КП</Link>
      <E as="button" type="button" className="catalog-button" disabled={!available.length} onClick={download}>Скачать CSV</E>
-     <Link className="site-text-link" href="/catalog?source=api">Продолжить подбор →</Link>
+     <Link className="site-text-link" href="/catalog?source=api">Продолжить подбор</Link>
      <E as="p">Скачивание не отправляет заявку и не оформляет заказ. CSV сохраняет исходные наименования каталога.</E>
     </aside>
    </div>
-   : <div className="catalog-empty"><E as="h2">В подборке пока нет оборудования</E><E as="p">Добавьте товары из актуального каталога.</E><Link className="catalog-button primary" href="/catalog?source=api">Перейти в каталог →</Link></div>)}
+   : <div className="catalog-empty"><E as="h2">В подборке пока нет оборудования</E><E as="p">Добавьте товары из актуального каталога.</E><Link className="catalog-button primary" href="/catalog?source=api">Перейти в каталог</Link></div>)}
   <E as="p" role="status" className="catalog-status">{notice}</E>
  </div>;
 }

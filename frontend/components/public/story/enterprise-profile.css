@@ -22,12 +22,13 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   padding: clamp(18px, 3vw, 30px);
-  border-block-start: 1px solid #c5c9cc;
-  background: #fff;
+  border-radius: var(--ae-card-radius);
+  background: var(--ae-white);
   overflow-wrap: anywhere;
 }
 
-.enterprise-profile-products li h3 { font-size: clamp(20px, 2vw, 26px); }
+.enterprise-profile-products li h3 { font-size: clamp(1.08rem, 1.5vw, 1.3rem); }
+.enterprise-profile-products p { color: var(--ae-muted); }
 .enterprise-profile-products p { margin: 0; }
-.enterprise-profile-product-spec { font-weight: 700; }
+.enterprise-profile-products .enterprise-profile-product-spec { color: var(--ae-red); font-weight: 700; }
 .story-factory.factory-enterprise-profile .story-process .story-jump { margin-top: 12px; }

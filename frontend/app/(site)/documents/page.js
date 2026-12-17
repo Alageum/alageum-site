@@ -66,7 +66,7 @@ export default async function Documents({ params }) {
         <div className={styles.questionnaires}>
           {questionnaires.map(({ id, title, files }) => (
             <details key={id} className={styles.questionnaireGroup}>
-              <summary><E>{title}</E><span className={styles.count}>{files.length}</span><span className={styles.chevron} aria-hidden="true" /></summary>
+              <summary><E>{title}</E><span className={styles.count}>{files.length}</span><span className="ae-toggle-mark" aria-hidden="true" /></summary>
               <ul className={styles.files}>
                 {files.map(([name, file]) => (
                   <li key={file}>

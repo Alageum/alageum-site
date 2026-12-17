@@ -5,6 +5,7 @@ import LocaleElement from '@/components/locale/LocaleElement';
 import Link from '@/components/locale/LocaleLink';
 import { categories, officialProducts } from '@/lib/catalog/data';
 import { filterProducts } from '@/lib/catalog/query';
+import './ai.css';
 
 export default function SelectionAssistant() {
   const [category, setCategory] = useState('transformers');
@@ -30,8 +31,8 @@ export default function SelectionAssistant() {
       <div className="selection-assistant-result">
         <LocaleElement as="p" role="status">Найдено позиций: <strong>{found}</strong></LocaleElement>
         <div className="site-actions">
-          <Link className="site-button site-button-primary" href={href}>Открыть подходящие позиции →</Link>
-          <Link className="site-text-link" href="/inquiry?intent=consultation">Запросить помощь с подбором →</Link>
+          <Link className="site-button site-button-primary" href={href}>Открыть подходящие позиции</Link>
+          <Link className="site-text-link" href="/inquiry?intent=consultation">Запросить помощь с подбором</Link>
         </div>
       </div>
     </div>

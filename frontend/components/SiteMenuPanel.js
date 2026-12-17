@@ -1,39 +1,14 @@
 'use client';
 
 import { useId, useState } from 'react';
+import { groupSectionMenuLinks } from '@/lib/public/site-navigation';
 import E from '@/components/locale/LocaleElement';
 import SiteMenuLinks from './SiteMenuLinks';
 import CatalogMenuTree from './CatalogMenuTree';
 import styles from './SiteMenuLinks.module.css';
 
-// Keep the route tuples intact: nested equipment and translated links still use
-// the same shared renderer as the mobile navigation.
-function groupLinks(section) {
-  const links = section.links;
-  if (section.href === '/industries') return [
-    { label: 'Энергетика', links: [links[0], links[6]] },
-    { label: 'Промышленность', links: links.slice(1, 3) },
-    { label: 'Строительство и транспорт', links: links.slice(3, 5) },
-    { label: links[5][0], links: links.slice(5, 6) },
-  ];
-  if (section.href === '/manufacturers') return [
-    { label: 'Трансформаторы', links: links.filter((_, i) => [0, 1, 5, 6].includes(i)) },
-    { label: 'Распределительное оборудование', links: links.filter((_, i) => [2, 3, 4].includes(i)) },
-    { label: 'Проектирование и строительство', links: links.filter((_, i) => i >= 7) },
-  ];
-  if (section.href === '/company') return [
-    { label: 'О компании', links: links.slice(0, 3) },
-    { label: 'Новости', links: links.slice(3, 4) },
-    { label: 'Документы', links: links.slice(4, 5) },
-    { label: 'Социальная ответственность', links: links.slice(5, 6) },
-    { label: 'Карьера', links: links.slice(6, 7) },
-    { label: 'Контакты', links: links.slice(7) },
-  ];
-  return links.map(link => ({ label: link[0], links: [link] }));
-}
-
 function SectionMenuPanel({ section, onNavigate }) {
-  const groups = groupLinks(section).filter(group => group.links.length);
+  const groups = groupSectionMenuLinks(section).filter(group => group.links.length);
   const [selected, setSelected] = useState(0);
   const id = useId();
   const current = Math.min(selected, groups.length - 1);
@@ -51,7 +26,7 @@ function SectionMenuPanel({ section, onNavigate }) {
             if (next === null) return;
             event.preventDefault();
             event.currentTarget.parentElement.children[next].focus();
-          }}><E as="span">{group.label}</E><span aria-hidden="true">›</span></button>)}
+          }}><E as="span">{group.label}</E></button>)}
       </div>
       <div key={current} className={styles.categoryContent} role="tabpanel" id={`${id}-content`} aria-labelledby={`${id}-tab-${current}`}>
         <SiteMenuLinks links={groups[current].links} onNavigate={onNavigate} />

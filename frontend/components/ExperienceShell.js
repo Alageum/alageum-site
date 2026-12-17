@@ -7,12 +7,13 @@ import SiteHeader from '@/components/SiteHeader';
 import { ecosystemArea } from '@/components/locale/EcosystemNavigation';
 import ContextSupport from '@/components/public/ContextSupport';
 import SiteFooter from '@/components/SiteFooter';
-import CorporateArrow from '@/components/public/CorporateArrow';
 import readingStyles from '@/components/PageOrientation.module.css';
+import { AlageumUI } from '@/ui-kit/components';
 
 // Route scope keeps technical catalog and printable documents visually stable.
 export default function ExperienceShell({ children }) {
   const pathname = usePathname() || '/';
+  const designPreview = pathname === '/ui-kit';
   const technical = (pathname.startsWith('/catalog') && pathname !== '/catalog/home' && !pathname.startsWith('/catalog/directions')) || pathname.startsWith('/admin/catalog') || pathname.endsWith('/print');
   const utility = ['/client', '/selection', '/inquiry', '/workspace', '/login', '/account', '/register', '/verify-email', '/forgot-password', '/reset-password', '/b2b', '/ai'].some((route) => pathname === route || pathname.startsWith(`${route}/`));
   const shellRef = useRef(null);
@@ -20,7 +21,7 @@ export default function ExperienceShell({ children }) {
   const backTopRef = useRef(null);
 
   useEffect(() => {
-    if (technical || !shellRef.current) return;
+    if (designPreview || technical || !shellRef.current) return;
     const shell = shellRef.current;
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const seen = new WeakSet();
@@ -94,14 +95,16 @@ export default function ExperienceShell({ children }) {
       for (const animation of animations) animation.cancel();
       delete shell.dataset.scrolled;
     };
-  }, [pathname, technical]);
+  }, [pathname, technical, designPreview]);
 
-  return <LocaleElement as="div" ref={shellRef} className={technical ? `technical-experience${pathname.startsWith('/catalog') ? ` ${readingStyles.pageScope}` : ''}` : `brand-experience${utility ? ' brand-utility' : ` ${readingStyles.pageScope}`}`}>
+  if (designPreview) return children;
+
+  return <AlageumUI><LocaleElement as="div" ref={shellRef} className={technical ? `technical-experience${pathname.startsWith('/catalog') ? ` ${readingStyles.pageScope}` : ''}` : `brand-experience${utility ? ' brand-utility' : ` ${readingStyles.pageScope}`}`}>
     {!technical && <LocaleElement as="div" ref={progressRef} className="brand-scroll-progress" aria-hidden="true" />}
     <SiteHeader />
     <LocaleElement as="main" id="main-content" className="site-main"><LegacyLocalization />{children}</LocaleElement>
     <SiteFooter />
     {ecosystemArea(pathname) === 'catalog' && <ContextSupport />}
-    {!technical && <LocaleElement as="button" ref={backTopRef} hidden type="button" className="brand-back-top" aria-label="Вернуться к началу страницы" onClick={() => {window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });}}><LocaleElement as="span" style={{ display: 'flex', transform: 'rotate(180deg)' }}><CorporateArrow direction="down" /></LocaleElement></LocaleElement>}
-  </LocaleElement>;
+    {!technical && <LocaleElement as="button" ref={backTopRef} hidden type="button" className="brand-back-top" aria-label="Вернуться к началу страницы" onClick={() => {window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });}}>Наверх</LocaleElement>}
+  </LocaleElement></AlageumUI>;
 }

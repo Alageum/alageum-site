@@ -40,9 +40,9 @@ for (const [route, title] of [['/', 'Производство'], ['/company','П
         const rect = await arrow.evaluate(el => ({ width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height }));
         expect(rect).toEqual({ width: 18, height: 18 });
       }
-      // The 2026-10-13 handoff intentionally replaced green-gray with neutral
-      // gray. Keep this independent literal assertion aligned with that design.
-      await expect(page.locator('.corp-cta')).toHaveCSS('background-color', 'rgb(30, 30, 30)');
+      // The UI kit redesign moved the CTA onto the kit panel tone instead of
+      // dark gray. Keep this independent literal assertion aligned with that design.
+      await expect(page.locator('.corp-cta')).toHaveCSS('background-color', 'rgb(245, 246, 247)');
     });
     if (route === '/company') await test.step('all solution cards fit a 320px viewport', async () => {
       await page.setViewportSize({ width: 320, height: 780 });
@@ -63,7 +63,7 @@ for (const [route, title] of [['/', 'Производство'], ['/company','П
         const style = getComputedStyle(document.documentElement);
         return ['--brand-red', '--ink', '--line'].map(name => style.getPropertyValue(name).trim().toLowerCase());
       });
-      expect(palette).toEqual(['#ce1727', '#1d1d1b', '#c6c6c6']);
+      expect(palette).toEqual(['#cc2531', '#2b2a29', '#dce0e4']);
       await page.goto('/catalog/tmg-630');
       await expect(page.locator('.corp-investor')).toHaveCount(0);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

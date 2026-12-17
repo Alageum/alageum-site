@@ -32,7 +32,7 @@ export function DeliveryPowerChart() {
         <p className="site-eyebrow"><E>ОПЫТ ПОСТАВОК</E></p>
         <E as="h2">Поставки Asia Trafo<br />для подстанций</E>
         <E as="p">Трансформаторы для подстанций «Нур-Есил», «Яссы» и «Нура» из референс-листа Asia Trafo за 2019–2023 годы.</E>
-        <Link href="/documents/asia-trafo-references-2019-2023.pdf" className="site-text-link">Референс-лист 2019–2023 →</Link>
+        <Link href="/documents/asia-trafo-references-2019-2023.pdf" className="site-text-link">Референс-лист 2019–2023</Link>
       </div>
       <div>
         <E as="p" className="home-chart-caption">Номинальная мощность одного трансформатора, МВА</E>
@@ -40,7 +40,7 @@ export function DeliveryPowerChart() {
           {deliveries.map((item, index) => <Link key={item.id} href={`/projects/${item.id}`} className="home-power-row" style={{ '--power-width': `${item.power / 167 * 100}%`, '--chart-delay': `${index * 120}ms` }}>
             <div className="home-power-row-heading"><E as="h3">{item.title}</E><strong>{item.power}<E as="small">МВА</E></strong></div>
             <div className="home-power-track" aria-hidden="true"><span /></div>
-            <div className="home-power-row-footer"><E as="span">{item.model} · {item.quantity} единицы оборудования</E><E as="span">Подробнее о поставке ↗</E></div>
+            <div className="home-power-row-footer"><E as="span">{item.model} · {item.quantity} единицы оборудования</E><E as="span">Подробнее о поставке</E></div>
           </Link>)}
         </div>
         <E as="p" className="home-chart-note">На схеме указана номинальная мощность одного трансформатора. Количество поставленных единиц приведено под каждой строкой.</E>
@@ -67,8 +67,8 @@ export function VoltageClassChart() {
         </div>)}
       </div>
       <div className="home-voltage-details">
-        <Link href="/manufacturers/aemz"><E as="span">Распределение и управление</E><E as="strong">Оборудование класса 0,4–35 кВ</E><E as="small">Алматинский электромеханический завод ↗</E></Link>
-        <Link href="/manufacturers/asia-trafo"><E as="span">Передача и преобразование</E><E as="strong">Трансформаторы 110, 220 и 500 кВ</E><E as="small">Asia Trafo ↗</E></Link>
+        <Link href="/manufacturers/aemz"><E as="span">Распределение и управление</E><E as="strong">Оборудование класса 0,4–35 кВ</E><E as="small">Алматинский электромеханический завод</E></Link>
+        <Link href="/manufacturers/asia-trafo"><E as="span">Передача и преобразование</E><E as="strong">Трансформаторы 110, 220 и 500 кВ</E><E as="small">Asia Trafo</E></Link>
       </div>
       <E as="p" className="home-voltage-note">Исполнение и сочетание напряжений подбираются под задачу и согласуются с производителем.</E>
     </div>

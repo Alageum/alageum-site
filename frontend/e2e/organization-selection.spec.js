@@ -492,7 +492,7 @@ test('injected accepted RFQ reply cannot navigate after a real organization swit
   const originalDraftKeys = await page.evaluate(organization => Object.keys(sessionStorage).filter(key => key.startsWith(`alageum.quote.draft.v1:${organization}:`)), a);
   expect(originalDraftKeys).toHaveLength(1);
   const [originalDraftKey] = originalDraftKeys;
-  await page.getByRole('link', { name: 'Мои запросы →', exact: true }).click();
+  await page.getByRole('link', { name: 'Мои запросы', exact: true }).click();
   await expect(page).toHaveURL(/\/b2b\/quotes$/);
   await switchTo(page, b);
   const late = page.waitForResponse(response => response.url() === `${api}/quotes/catalog` && response.status() === 201);

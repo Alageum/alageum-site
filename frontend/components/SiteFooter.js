@@ -56,7 +56,7 @@ export default function SiteFooter() {
       <div className={styles.identityRow}>
         <div className={styles.identity}>
           <Link href="/" className={styles.logoLink} aria-label={text.brand} data-no-translate>
-            <Image src="/brand/logo-full-white.svg" alt="Alageum Electric" width={154} height={36} className={styles.logo}/>
+            <Image src="/brand/logo-header-red.svg" alt="Alageum Electric" width={154} height={36} className={`site-footer-logo ${styles.logo}`}/>
           </Link>
           <div className={styles.identityText}><span className={styles.section}>{section}</span><p>{text.description}</p></div>
         </div>
@@ -65,7 +65,7 @@ export default function SiteFooter() {
           <div className={styles.channels}>
             {!isCareer && <a href={`tel:${sales.tel}`} className={styles.phone}>{sales.phone}</a>}
             <a href={`mailto:${isCareer ? 'cv@alageum.com' : sales.email}`} className={isCareer ? styles.phone : styles.email}>
-              {isCareer ? 'cv@alageum.com' : sales.email}<span aria-hidden="true">↗</span>
+              {isCareer ? 'cv@alageum.com' : sales.email}
             </a>
           </div>
         </div>
@@ -82,8 +82,8 @@ export default function SiteFooter() {
         <span className={styles.copyright}>© 2005–2026 Alageum Electric</span>
         <Link href="/data-policy" className={styles.policy} data-no-translate>{text.policy}</Link>
         <div className={styles.socials}>
-          <a href="https://www.instagram.com/alageumelectric_/" target="_blank" rel="noopener noreferrer">Instagram<span aria-hidden="true">↗</span></a>
-          <a href="https://www.facebook.com/alageum/" target="_blank" rel="noopener noreferrer">Facebook<span aria-hidden="true">↗</span></a>
+          <a href="https://www.instagram.com/alageumelectric_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/alageum/" target="_blank" rel="noopener noreferrer">Facebook</a>
         </div>
       </div>
     </div>

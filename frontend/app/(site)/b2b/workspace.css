@@ -1,169 +1,216 @@
 @media screen {
+  /* B2B cabinet: UI kit admin layout (side nav with blush selection, panel cards). */
+  .brand-utility .site-main:has(> .b2b-shell) { background: var(--ae-white); }
+
   .site-main .b2b-shell {
-    --b2b-paper: #f5f4f1;
-    --b2b-line: #d8d8d3;
-    --b2b-graphite: #232527;
-    grid-template-columns: 236px minmax(0, 1fr);
+    grid-template-columns: 248px minmax(0, 1fr);
     align-items: start;
-    gap: clamp(22px, 4vw, 60px);
-    padding: clamp(26px, 4vw, 58px) clamp(20px, 4vw, 60px) 68px;
+    gap: clamp(22px, 4vw, 56px);
+    padding: clamp(26px, 4vw, 56px) clamp(20px, 4vw, 56px) 72px;
   }
 
-  .b2b-shell .b2b-nav {
+  .site-main .b2b-shell .b2b-nav {
     display: grid;
-    gap: 18px;
+    gap: 14px;
     min-width: 0;
-    padding: 16px;
-    background: var(--b2b-graphite);
-    color: #fff;
+    padding: 0;
+    background: transparent;
+    color: var(--ae-ink);
     position: sticky;
     top: calc(var(--site-header-height, 76px) + 20px);
   }
 
-  .b2b-shell .b2b-nav-organization {
+  .site-main .b2b-shell .b2b-nav-organization {
+    display: grid;
+    gap: 4px;
+    padding: 16px;
     border: 0;
-    border-top: 2px solid #ff6977;
-    padding: 14px 10px 0;
-    border-radius: 0;
+    border-radius: var(--ae-card-radius);
+    background: var(--ae-panel);
   }
 
-  .b2b-shell .b2b-nav-organization .muted { color: #d2d3d2; }
-  .b2b-shell .b2b-nav-organization strong { font-size: 16px; line-height: 1.35; }
-  .b2b-shell .b2b-nav-organization strong + span { color: #d2d3d2; font-size: 11px; }
-  .b2b-shell .b2b-nav-organization .buttonSecondary { min-height: 40px; color: #222; background: #fff; padding: 8px 10px; font-size: 13px; }
-  .b2b-shell .b2b-nav-organization .button { display: flex; justify-content: center; }
-  .b2b-shell .b2b-nav-organization .error { color: #ffbdc4; }
-  .b2b-shell .b2b-nav-links { display: grid; gap: 2px; min-width: 0; }
+  .site-main .b2b-shell .b2b-nav-organization p { margin: 0; }
+  .site-main .b2b-shell .b2b-nav-organization .muted { color: var(--ae-muted); font-size: .8rem; font-weight: 650; }
+  .site-main .b2b-shell .b2b-nav-organization strong { margin: 0; font-size: 1rem; line-height: 1.35; }
+  .site-main .b2b-shell .b2b-nav-organization strong + span { color: var(--ae-muted); font-size: .72rem; }
+  .site-main .b2b-shell .b2b-nav-organization :is(.button, .buttonSecondary) { width: 100%; margin-top: 10px; }
+  .site-main .b2b-shell .b2b-nav-organization .buttonSecondary { background: var(--ae-white); }
+  @media (hover: hover) { .site-main .b2b-shell .b2b-nav-organization .buttonSecondary:hover { background: var(--ae-surface-hover); } }
+  .site-main .b2b-shell .b2b-nav-organization .error { color: var(--ae-red); font-size: .86rem; }
 
-  .b2b-shell .b2b-nav-links > a,
-  .b2b-shell .b2b-nav-account {
-    min-height: 42px;
+  .site-main .b2b-shell .b2b-nav-links { display: grid; gap: 2px; min-width: 0; }
+
+  .site-main .b2b-shell .b2b-nav-links > a,
+  .site-main .b2b-shell .b2b-nav-account {
     display: flex;
     align-items: center;
-    padding: 8px 10px;
+    min-height: var(--ae-control-size);
+    padding: var(--ae-control-padding);
+    border: 0;
+    border-radius: var(--ae-radius);
+    color: var(--ae-ink);
+    font-size: .9rem;
+    font-weight: 600;
     line-height: 1.35;
-    border-left: 2px solid transparent;
+    transition: background-color var(--ae-motion), color var(--ae-motion);
   }
 
-  .b2b-shell .b2b-nav-links > a[aria-current] {
-    background: #fff;
-    color: #202224;
-    border-left-color: var(--site-red);
-    font-weight: 700;
+  @media (hover: hover) {
+    .site-main .b2b-shell .b2b-nav-links > a:hover,
+    .site-main .b2b-shell .b2b-nav-account:hover { background: var(--ae-panel); color: var(--ae-red); }
   }
 
-  .b2b-shell .b2b-nav-account { border-top: 1px solid #535557; }
-  .b2b-shell .b2b-nav :is(a, button):focus-visible { outline-color: #ff99a3; }
-  .b2b-shell .b2b-content { min-width: 0; overflow-wrap: anywhere; }
+  .site-main .b2b-shell .b2b-nav-links > a[aria-current] { background: var(--ae-blush); color: var(--ae-red); font-weight: 700; }
+  .site-main .b2b-shell .b2b-nav-account { border-top: 1px solid var(--ae-line); border-radius: 0 0 var(--ae-radius) var(--ae-radius); padding-top: 12px; }
+  .site-main .b2b-shell .b2b-content { min-width: 0; overflow-wrap: anywhere; }
 
-  .b2b-shell .b2b-heading,
-  .b2b-shell .b2b-overview {
+  .site-main .b2b-shell .b2b-heading,
+  .site-main .b2b-shell .b2b-overview {
     display: flex;
     flex-wrap: wrap;
     align-items: end;
     justify-content: space-between;
     gap: 16px 24px;
-    padding: clamp(20px, 3vw, 34px);
-    margin-bottom: clamp(20px, 3vw, 34px);
-    background: #fff;
-    border: 1px solid var(--b2b-line);
-    border-top: 3px solid var(--site-red);
+    padding: 0 0 clamp(18px, 2.5vw, 28px);
+    margin-bottom: clamp(20px, 3vw, 32px);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--ae-line);
+    color: var(--ae-ink);
   }
 
-  .b2b-shell .b2b-heading-label {
+  .site-main .b2b-shell .b2b-heading-label {
     margin: 0 0 10px;
-    font-size: 12px;
-    font-weight: 650;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: #5c6063;
+    color: var(--ae-red);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .02em;
   }
 
-  .b2b-shell .b2b-heading h1,
-  .b2b-shell .b2b-overview h1 { margin: 0; font-size: clamp(29px, 3.4vw, 48px); line-height: 1.09; }
-  .b2b-shell .b2b-overview { display: block; color: #fff; background: var(--b2b-graphite); }
-  .b2b-shell .b2b-overview .b2b-heading-label { color: #f1c6cb; }
-  .b2b-shell .b2b-overview-company { margin: 16px 0 0; font-size: clamp(17px, 2vw, 24px); line-height: 1.4; }
-  .b2b-shell .b2b-overview-note { margin: 0 0 16px; color: #555b60; }
+  .site-main .b2b-shell .b2b-heading h1,
+  .site-main .b2b-shell .b2b-overview h1 { margin: 0; font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 700; line-height: 1.08; }
+  .site-main .b2b-shell .b2b-overview { display: block; }
+  .site-main .b2b-shell .b2b-overview-company { margin: 12px 0 0; color: var(--ae-red); font-size: clamp(1.05rem, 2vw, 1.4rem); font-weight: 650; line-height: 1.4; }
+  .site-main .b2b-shell .b2b-overview-note { margin: 0 0 20px; color: var(--ae-muted); }
 
-  .b2b-shell .b2b-task-groups { display: grid; gap: 20px; }
-  .b2b-shell .b2b-task-groups > section {
-    padding: clamp(14px, 2.5vw, 24px);
-    background: var(--b2b-paper);
-    border-top: 2px solid var(--b2b-graphite);
+  .site-main .b2b-shell .b2b-task-groups { display: grid; gap: 16px; }
+  .site-main .b2b-shell .b2b-task-groups > section {
+    padding: clamp(16px, 2.5vw, 24px);
+    border-radius: var(--ae-card-radius);
+    background: var(--ae-panel);
   }
-  .b2b-shell .b2b-task-groups h2 { margin: 0 0 14px; font-size: clamp(19px, 2.2vw, 25px); }
+  .site-main .b2b-shell .b2b-task-groups h2 { margin: 0 0 14px; font-size: clamp(1.15rem, 2vw, 1.45rem); }
 
-  .b2b-shell .b2b-overview-links {
+  .site-main .b2b-shell .b2b-overview-links {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-    gap: 12px;
+    gap: 10px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .b2b-shell .b2b-overview-links a {
+  .site-main .b2b-shell .b2b-overview-links a {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 72px;
+    min-height: 64px;
     height: 100%;
     gap: 12px;
-    padding: 16px 20px;
-    background: #fff;
-    border: 1px solid var(--b2b-line);
-    border-top: 2px solid #242628;
-    font-size: 16px;
+    padding: 14px 18px;
+    border: 0;
+    border-radius: var(--ae-radius);
+    background: var(--ae-white);
+    font-size: 1rem;
     font-weight: 650;
+    transition: background-color var(--ae-motion), color var(--ae-motion);
   }
 
-  .b2b-shell .b2b-overview-links a:hover { border-top-color: var(--site-red); color: var(--site-red); }
-  .b2b-shell .b2b-overview-links svg { flex: none; color: var(--site-red); }
+  @media (hover: hover) { .site-main .b2b-shell .b2b-overview-links a:hover { background: var(--ae-blush); color: var(--ae-red); } }
+  .site-main .b2b-shell .b2b-overview-links svg { flex: none; color: var(--ae-red); }
 
-  .b2b-shell .b2b-content .b2b-record-list {
+  /* Cards, lists and messages inside the cabinet. */
+  .site-main .b2b-shell .b2b-content .card {
+    padding: clamp(16px, 2.4vw, 24px);
+    border: 0;
+    border-radius: var(--ae-card-radius);
+    background: var(--ae-panel);
+  }
+  .site-main .b2b-shell .b2b-content .card :is(h2, h3) { font-weight: 700; letter-spacing: -.01em; }
+
+  .site-main .b2b-shell .b2b-content .b2b-record-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-    gap: 14px;
+    gap: 12px;
   }
 
-  .b2b-shell .b2b-content .b2b-record {
-    min-width: 0;
-    border-top: 2px solid #242628;
-    font-variant-numeric: tabular-nums;
+  .site-main .b2b-shell .b2b-content .b2b-record { min-width: 0; font-variant-numeric: tabular-nums; transition: background-color var(--ae-motion); }
+  @media (hover: hover) { .site-main .b2b-shell .b2b-content a.b2b-record:hover { background: var(--ae-blush); } }
+  .site-main .b2b-shell .b2b-content a.b2b-record:hover h3 { color: var(--ae-red); }
+  .site-main .b2b-shell .b2b-record :is(h2, h3) { margin: 0 0 10px; overflow-wrap: anywhere; }
+  .site-main .b2b-shell .b2b-record p { margin: 0 0 8px; }
+
+  /* Record statuses render as static kit chips. */
+  .site-main .b2b-shell .b2b-content .card > span.muted,
+  .site-main .b2b-shell .b2b-content .quote-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 0;
+    border-radius: var(--ae-radius);
+    background: var(--ae-white);
+    color: var(--ae-ink);
+    font-size: .8rem;
+    font-weight: 650;
+    line-height: 1.4;
   }
-  .b2b-shell .b2b-content a.b2b-record:is(:hover, :focus-visible) { border-top-color: var(--site-red); }
-  .b2b-shell .b2b-record :is(h2, h3) { margin: 0 0 12px; overflow-wrap: anywhere; }
-  .b2b-shell .b2b-record p { margin: 0 0 6px; }
-  .b2b-shell .b2b-order-detail .b2b-heading { margin-bottom: 0; }
-  .b2b-shell .b2b-order-facts {
+  .site-main .b2b-shell .b2b-heading .quote-status { background: var(--ae-blush); color: var(--ae-red); }
+
+  .site-main .b2b-shell .b2b-order-detail .b2b-heading { margin-bottom: 0; }
+  .site-main .b2b-shell .b2b-order-facts {
     display: flex;
     align-items: start;
     flex-wrap: wrap;
     gap: 10px clamp(16px, 3vw, 36px);
     font-variant-numeric: tabular-nums;
+    font-weight: 650;
   }
-  .b2b-shell .b2b-order-facts p { margin: 0; }
-  .b2b-shell .b2b-order-item { padding-block: 16px; }
-  .b2b-shell .b2b-heading-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
-  .b2b-shell .b2b-content .b2b-note { padding: 16px 18px; border-left: 2px solid #888b8b; background: var(--b2b-paper); }
-  .b2b-shell .b2b-content .quote-status { border-radius: 0; background: var(--b2b-paper); }
-  .b2b-shell .b2b-content .b2b-access-card { border-top: 3px solid var(--site-red); padding: clamp(22px, 4vw, 40px); }
-  .b2b-shell .b2b-content .b2b-access-card > p { max-width: 58ch; line-height: 1.65; }
-  .b2b-shell .b2b-content .quote-print-controls { padding: 16px; background: #fff; border: 1px solid var(--b2b-line); }
+  .site-main .b2b-shell .b2b-order-facts p { margin: 0; }
+  .site-main .b2b-shell .b2b-content .b2b-order-item { padding-block: 14px; }
+  .site-main .b2b-shell .b2b-heading-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+  .site-main .b2b-shell .b2b-content .b2b-note { padding: 14px 18px; border: 0; border-radius: var(--ae-radius); background: var(--ae-panel); color: var(--ae-muted); }
+  .site-main .b2b-shell .b2b-content .error { color: var(--ae-red); }
+  .site-main .b2b-shell .b2b-content .card > .error:only-child,
+  .site-main .b2b-shell .b2b-content > .error { padding: 12px 16px; border-radius: var(--ae-radius); background: var(--ae-blush); }
+  .site-main .b2b-shell .b2b-content .b2b-access-card { padding: clamp(22px, 4vw, 40px); display: grid; justify-items: start; gap: 4px; }
+  .site-main .b2b-shell .b2b-content .b2b-access-card h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 3vw, 2.6rem); }
+  .site-main .b2b-shell .b2b-content .b2b-access-card > p { max-width: 58ch; margin: 0 0 16px; color: var(--ae-muted); line-height: 1.65; }
+  .site-main .b2b-shell .b2b-content .quote-print-controls { padding: 12px 16px; border: 0; border-radius: var(--ae-card-radius); background: var(--ae-panel); }
+  .site-main .b2b-shell .b2b-content .quote-back { color: var(--ae-red); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Shared legacy controls inside the cabinet keep kit radius and height. */
+  .site-main .b2b-shell :is(.button, .buttonSecondary) { min-height: var(--ae-control-size); border-radius: var(--ae-radius); padding: var(--ae-control-padding); font-size: var(--ae-control-font-size); font-weight: 700; }
+  .site-main .b2b-shell .b2b-content .form { gap: 14px; }
+  .site-main .b2b-shell .b2b-content .form label { color: var(--ae-ink); font-size: .86rem; font-weight: 650; }
+  .site-main .b2b-shell .b2b-content :is(.form, form) :is(input:not([type=checkbox], [type=radio]), textarea, select) { min-height: var(--ae-control-size); border: 1px solid transparent; border-radius: var(--ae-radius); background: var(--ae-panel); }
+  .site-main .b2b-shell .b2b-content .card :is(.form, form) :is(input:not([type=checkbox], [type=radio]), textarea, select) { background: var(--ae-white); }
+  .site-main .b2b-shell .b2b-content .card .design-select select { background: var(--ae-white) !important; }
+  .site-main .b2b-shell .b2b-content :is(.form, form) .muted { margin: 0; font-size: .79rem; }
+  .site-main .b2b-shell .b2b-content :is(.form, form) [aria-invalid=true] { background: var(--ae-blush); border-color: var(--ae-red); }
 }
 
 @media screen and (max-width: 900px) {
   .site-main .b2b-shell { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .b2b-shell .b2b-nav { position: static; gap: 12px; }
-  .b2b-shell .b2b-nav-organization { padding-top: 10px; }
-  .b2b-shell .b2b-nav-organization .buttonSecondary { width: auto; }
-  .b2b-shell .b2b-nav-links {
+  .site-main .b2b-shell .b2b-nav { position: static; gap: 10px; }
+  .site-main .b2b-shell .b2b-nav-organization .buttonSecondary { width: auto; }
+  .site-main .b2b-shell .b2b-nav-links {
     display: flex;
+    gap: 4px;
     overflow-x: auto;
     scrollbar-width: thin;
-    scrollbar-color: #949596 transparent;
-    padding-block: 3px;
+    scrollbar-color: var(--ae-gray) transparent;
+    padding-block: 2px 6px;
   }
-  .b2b-shell .b2b-nav-links > a { flex: none; white-space: nowrap; }
+  .site-main .b2b-shell .b2b-nav-links > a { flex: none; white-space: nowrap; }
+  .site-main .b2b-shell .b2b-nav-account { border-top: 0; padding: 0; justify-self: start; text-decoration: underline; text-underline-offset: 4px; }
 }

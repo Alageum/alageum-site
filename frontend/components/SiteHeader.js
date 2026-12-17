@@ -29,10 +29,6 @@ const catalogSections = [
 { href: '/client/projects', label: 'Проекты', title: 'От подбора до документов', note: 'Локальное рабочее пространство. Черновики сохраняются в этом браузере.', links: [['Мои проекты', '/client/projects', 'Задача и состав оборудования'], ['Запросы и заказы', '/client/orders', 'Этапы локального согласования'], ['Документы', '/client/documents', 'Спецификации и черновики']] },
 { href: '/account', label: 'Кабинет', title: 'Личный кабинет', note: 'Аккаунт и подтверждённый доступ к данным вашей компании.', links: [['Мой аккаунт', '/account', 'Профиль и заявки на доступ'], ['Кабинет компании', '/b2b', 'Данные в рамках выданных прав'], ['Локальные черновики', '/client', 'Сохранены только в этом браузере']] }];
 
-function Chevron({ expanded = false }) {
-  return <svg className={`site-chevron${expanded ? " is-expanded" : ""}`} width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>;
-}
-
 export default function SiteHeader({ selectionCount }) {
   const pathname = usePathname();
   const area = pathname.startsWith('/careers') ? 'careers' : ['/catalog', '/client', '/b2b', '/selection', '/inquiry', '/login', '/account', '/register', '/verify-email', '/forgot-password', '/reset-password'].some((root) => pathname === root || pathname.startsWith(`${root}/`)) ? 'catalog' : 'company';
@@ -153,10 +149,10 @@ export default function SiteHeader({ selectionCount }) {
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget) && !event.currentTarget.querySelector('[data-site-menu-dialog][open]')) closeMenus();
         }}>
-        <LocaleElement as="div" className={`site-header-rail${configuredSections === corporateSections ? " site-header-rail-corporate" : ""}`}>
+        <LocaleElement as="div" className="site-header-rail site-header-rail-corporate">
           <Link href="/" className="site-brand" aria-label="ALAGEUM Electric — главная" onNavigate={() => closeMenus()}>
             <Image src="/brand/logo-header-red.svg" alt="ALAGEUM Electric" width={164} height={38} priority className="site-brand-image" />
-            {configuredSections === corporateSections && <Image src="/brand/logo-emblem-red.svg" alt="" width={36} height={36} className="site-brand-emblem" />}
+            <Image src="/brand/logo-emblem-red.svg" alt="" width={36} height={36} className="site-brand-emblem" />
           </Link>
           <LocaleElement as="nav" className="site-desktop-nav" aria-label="Основная навигация">
             <LocaleElement as="div" className="site-nav-rail">
@@ -168,7 +164,7 @@ export default function SiteHeader({ selectionCount }) {
                   previewSection(index);
                 }
               }} onNavigate={() => closeMenus()}>
-                  <LocaleElement as="span">{section.label}</LocaleElement>{section.links.length > 0 && <Chevron />}
+                  <LocaleElement as="span">{section.label}</LocaleElement>
                 </Link>
               )}
               <LocaleElement as="span" className="site-nav-indicator site-nav-indicator-committed" aria-hidden="true" style={{ "--nav-index": Math.max(currentIndex, 0), opacity: currentIndex < 0 ? 0 : 1 }} />
@@ -183,7 +179,7 @@ export default function SiteHeader({ selectionCount }) {
           <LocaleElement as="div" className="site-header-actions">
             {area === 'company' && <HeaderContact />}
             {area === 'company' && <QuickFeedback onOpen={() => closeMenus()} />}
-            {area !== 'company' && <Link href={area === 'careers' ? '/careers/apply' : '/client/projects'} className={`brand-header-contact${area === 'careers' ? ' career-resume-link' : ''}`} onNavigate={() => closeMenus()}>{area === 'careers' ? 'Оставить резюме' : 'Создать проект'} <LocaleElement as="span" aria-hidden="true">↗</LocaleElement></Link>}
+            {area !== 'company' && <Link href={area === 'careers' ? '/careers/apply' : '/client/projects'} className={`brand-header-contact${area === 'careers' ? ' career-resume-link' : ''}`} onNavigate={() => closeMenus()}>{area === 'careers' ? 'Оставить резюме' : 'Создать проект'} </Link>}
             <div className="site-header-language"><LanguageSwitcher /></div>
             <Link href={accountHref} className="site-account-link" aria-label={accountLabel} title={accountLabel} onNavigate={() => closeMenus()}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2" /></svg>
@@ -207,7 +203,7 @@ export default function SiteHeader({ selectionCount }) {
               <LocaleElement as="div" className="site-mobile-group-heading">
                 <>
                   <Link href={section.href === '/catalog/directions' ? '/catalog' : section.href} aria-current={currentIndex === index ? "page" : undefined} onNavigate={() => closeMenus()}>{section.label}</Link>
-                  {section.links.length > 0 && <LocaleElement as="button" type="button" aria-label={`${groupOpen ? "Свернуть" : "Развернуть"} раздел «${section.label}»`} aria-controls={groupId} aria-expanded={groupOpen} onClick={toggleGroup}><Chevron expanded={groupOpen} /></LocaleElement>}
+                  {section.links.length > 0 && <LocaleElement as="button" type="button" aria-label={`${groupOpen ? "Свернуть" : "Развернуть"} раздел «${section.label}»`} aria-controls={groupId} aria-expanded={groupOpen} onClick={toggleGroup}><span aria-hidden="true">{groupOpen ? "−" : "+"}</span></LocaleElement>}
                 </>
               </LocaleElement>
               {(section.links.length > 0 || section.resources?.length > 0) && <LocaleElement as="div" id={groupId} className="site-mobile-group-links" hidden={!groupOpen}>

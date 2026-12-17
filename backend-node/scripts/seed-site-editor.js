@@ -52,8 +52,8 @@ async function seedRecords() {
     activities: activityDirections.map((item, position) => ({
       slug: item.id, position, title: item.title, description: projectStages[item.stage]?.text, link: projectStages[item.stage]?.href,
     })),
-    awards: [...awards.map(([title, , description], position) => ({
-      slug: `award-${position}`, position, title, description, group: position < trophies.length ? "Кубки и награды" : "Дипломы и сертификаты", year: position === 0 ? "2012" : undefined,
+    awards: [...awards.map(([title, , description, , year], position) => ({
+      slug: `award-${position}`, position, title, description, group: position < trophies.length ? "Кубки и награды" : "Дипломы и сертификаты", year,
     })), ...extraAwards.map((award, position) => ({ ...award, group: "Другие награды", position: awards.length + position }))],
     "catalog-groups": catalogEquipmentGroups.map((group, position) => ({
       slug: group.id, title: group.label, position,

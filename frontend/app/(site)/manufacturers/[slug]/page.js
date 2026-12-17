@@ -18,14 +18,14 @@ import { displayedLocation } from '@/lib/public/site-editor-content';
 import './factory-profile.css';
 
 const profiles = {
-  ktz: { layout: 'editorial', profile: 'Силовые и измерительные трансформаторы', process: 'Трансформаторное производство и обучение' },
-  'asia-trafo': { layout: 'panorama', profile: 'Силовые трансформаторы и реакторы', process: 'От расчёта к производству трансформатора' },
-  utz: { layout: 'reverse', profile: 'Трансформаторы и комплектные подстанции', process: 'Как устроен герметичный трансформатор', processFirst: true },
-  petz: { layout: 'gallery', profile: 'Оборудование для распределительных сетей', process: 'Kaizen на производстве', processFirst: true },
-  aemz: { layout: 'editorial', profile: 'Распределительное оборудование 0,4–35 кВ', process: 'Металлообработка и сборка оборудования', processFirst: true },
-  elmo: { layout: 'panorama', profile: 'Масштаб инженерных работ', process: 'Проектирование, монтаж и пусконаладка', processFirst: true },
-  'batys-electric': { layout: 'gallery', profile: 'Блочные комплектные подстанции', process: 'Бетонный корпус и электротехническая часть' },
-  'ural-electric': { layout: 'reverse', profile: 'Распределительное оборудование и провод', process: 'Корпуса оборудования и эмалированный провод' },
+  ktz: { profile: 'Силовые и измерительные трансформаторы', process: 'Трансформаторное производство и обучение' },
+  'asia-trafo': { profile: 'Силовые трансформаторы и реакторы', process: 'От расчёта к производству трансформатора' },
+  utz: { profile: 'Трансформаторы и комплектные подстанции', process: 'Как устроен герметичный трансформатор', processFirst: true },
+  petz: { profile: 'Оборудование для распределительных сетей', process: 'Kaizen на производстве', processFirst: true },
+  aemz: { profile: 'Распределительное оборудование 0,4–35 кВ', process: 'Металлообработка и сборка оборудования', processFirst: true },
+  elmo: { profile: 'Масштаб инженерных работ', process: 'Проектирование, монтаж и пусконаладка', processFirst: true },
+  'batys-electric': { profile: 'Блочные комплектные подстанции', process: 'Бетонный корпус и электротехническая часть' },
+  'ural-electric': { profile: 'Распределительное оборудование и провод', process: 'Корпуса оборудования и эмалированный провод' },
 };
 
 export function generateStaticParams() {
@@ -66,7 +66,6 @@ export default async function ManufacturerPage({ params }) {
       {contact.mapHref && <Jump href={contact.mapHref}>Открыть в 2ГИС</Jump>}
     </Section>
   </Story>;
-  const variant = profile.layout === 'panorama' ? 'dark' : profile.layout === 'gallery' ? 'wide' : 'split';
   const chapters = [
     ['#factory-profile', 'Профиль'],
     ['#factory-process', dossier.focus],
@@ -110,9 +109,9 @@ export default async function ManufacturerPage({ params }) {
   );
 
   return (
-    <Story name={`factory factory-${item.id} factory-layout-${profile.layout}`}>
+    <Story name={`factory factory-${item.id}`}>
       <Hero label={item.title} kicker={null} parent={{ href: '/manufacturers', label: 'Предприятия' }}
-        title={item.title} lead={entry?.description || dossier.text} photo={getManufacturerPhoto(item.id)} variant={variant}>
+        title={item.title} lead={entry?.description || dossier.text} photo={getManufacturerPhoto(item.id)}>
         <E as="p" className="factory-location">{item.city} · {item.legal}</E>
         <dl className="factory-headline-fact">
           <div>

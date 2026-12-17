@@ -10,7 +10,8 @@ const dateLabel = (value) => new Intl.DateTimeFormat('ru-RU', { day: '2-digit', 
 const shortId = (id) => `DEMO-${id.replace(/-/g, '').slice(0, 6).toUpperCase()}`;
 function Status({ status }) {return <LocaleElement as="span" className={`workspace-status status-${status}`}><LocaleElement as="span" />{getWorkspaceStatus(status).label}</LocaleElement>;}
 function Icon({ kind = 'file' }) {
-  return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">{kind === 'arrow' ? <><path d="M5 12h14M13 6l6 6-6 6" /></> : kind === 'shield' ? <><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" /><path d="m8 12 3 3 5-6" /></> : <><path d="M14 3H6v18h12V7l-4-4Z" /><path d="M14 3v5h4M9 12h6M9 16h6" /></>}</svg>;
+  if (kind === 'arrow') return null;
+  return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">{kind === 'shield' ? <><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" /><path d="m8 12 3 3 5-6" /></> : <><path d="M14 3H6v18h12V7l-4-4Z" /><path d="M14 3v5h4M9 12h6M9 16h6" /></>}</svg>;
 }
 
 function CustomerEditor({ inquiry, onChange }) {

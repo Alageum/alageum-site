@@ -33,7 +33,7 @@ export default async function CatalogDirection({params}) {
     </Hero>
     <ChapterNav items={[["#published-series","Виды оборудования"],["#direction-projects","Проекты"],["#selection-data","Данные для подбора"]]} />
     <Section id="published-series" tone="paper" title="Виды оборудования">
-      {records.length ? <ul className="catalog-series-list">{records.map(product=><li key={product.id}><Link href={`/catalog/${encodeURIComponent(product.id)}`}><span>{displayProductName(product)}</span><span aria-hidden="true">↗</span></Link></li>)}</ul> : <E as="p">Технические карточки пока не опубликованы. Исполнение и возможность поставки уточнит отдел продаж по вашему техническому заданию.</E>}
+      {records.length ? <ul className="catalog-series-list">{records.map(product=><li key={product.id}><Link href={`/catalog/${encodeURIComponent(product.id)}`}><span>{displayProductName(product)}</span></Link></li>)}</ul> : <E as="p">Технические карточки пока не опубликованы. Исполнение и возможность поставки уточнит отдел продаж по вашему техническому заданию.</E>}
     </Section>
     <Section id="direction-projects" title="Проекты по направлению">
       {projects.length ? <ReadingLinks items={projects.map(project=>[`/projects/${project.id}`,project.title,`${project.description} ${project.note || ''}`])}/> : <E as="p">Проекты с опубликованным составом поставки пока отсутствуют.</E>}

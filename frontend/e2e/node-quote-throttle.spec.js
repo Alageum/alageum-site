@@ -54,7 +54,7 @@ test('real quote throttle preserves inquiry and login, then explicitly retries o
   await page.getByRole('button', { name: 'В подборку +', exact: true }).click();
   await page.goto('/selection?source=api');
   await page.getByLabel(`Количество ${product.sku}`, { exact: true }).fill('3');
-  await page.getByRole('link', { name: 'Запросить КП →', exact: true }).click();
+  await page.getByRole('link', { name: 'Запросить КП', exact: true }).click();
   const selectionBeforeLogin = (await inquiryStorage(page)).selection;
   await page.getByRole('link', { name: 'Войти и продолжить', exact: true }).click();
   await page.getByLabel('Email', { exact: true }).fill('buyer@demo.example');
@@ -188,8 +188,8 @@ test('real quote throttle preserves inquiry and login, then explicitly retries o
   expect(afterSave.total).toBe(beforeSave.total + 1);
   expect(afterSave.items.filter(item => item.id === quote.id)).toHaveLength(1);
   expect(afterSave.items.filter(item => item.comment === comment)).toHaveLength(1);
-  await page.getByRole('link', { name: '← Мои запросы КП', exact: true }).click();
-  const ownLink = page.getByRole('link', { name: `Запрос ${quote.id.slice(0, 8)} →`, exact: true });
+  await page.getByRole('link', { name: 'Мои запросы КП', exact: true }).click();
+  const ownLink = page.getByRole('link', { name: `Запрос ${quote.id.slice(0, 8)}`, exact: true });
   await expect(ownLink).toHaveCount(1);
   await expect(ownLink).toHaveAttribute('href', `/b2b/quotes/${quote.id}`);
   await expect(page.getByText(comment, { exact: true })).toHaveCount(1);

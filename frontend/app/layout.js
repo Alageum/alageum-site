@@ -13,6 +13,7 @@ import './partner-marquee.css';
 import './brand-details.css';
 import './ecosystem.css';
 import './design-system.css';
+import './alageum-theme.css';
 import { QUOTE_PRINT_FALLBACK } from '@/lib/quotes/print';
 import { AuthProvider } from '@/components/AuthProvider';
 import { ApiSelectionProvider } from '@/components/catalog/ApiSelectionProvider';

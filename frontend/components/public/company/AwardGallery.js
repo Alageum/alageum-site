@@ -13,6 +13,7 @@ import { coverPath } from '@/lib/public/site-editor-media';
 function AwardPicture({ crop, photo, title }) {
   const path = coverPath(photo);
   if (path) return <Image src={path} width={photo.width} height={photo.height} alt={title} unoptimized />;
+  if (photo?.src) return <Image src={photo.src} width={photo.width} height={photo.height} alt={title} sizes="(max-width: 760px) 50vw, 25vw" />;
   if (!crop) return null;
   const [x, y, cropWidth, cropHeight] = crop;
   const archive = storyPhotos.recognition;
@@ -26,9 +27,10 @@ function AwardPicture({ crop, photo, title }) {
 
 export default function AwardGallery({ records = null }) {
   const originalCrops = [...staticTrophies, ...awardDocuments];
+  // CMS records without an uploaded photo reuse the archive photo of the award with the same title.
   const toCard = record => {
-    const index = /^award-(\d+)$/.exec(record.slug)?.[1];
-    return [record.title, originalCrops[index]?.[1], record.description, record.photo, record.year];
+    const original = originalCrops.find(item => item[0] === record.title);
+    return [record.title, original?.[1], record.description, coverPath(record.photo) ? record.photo : original?.[3], record.year || original?.[4]];
   };
   const trophies = records === null ? staticTrophies : records.filter(item => item.group === 'Кубки и награды').map(toCard);
   const documents = records === null ? awardDocuments : records.filter(item => item.group === 'Дипломы и сертификаты').map(toCard);
@@ -59,13 +61,13 @@ export default function AwardGallery({ records = null }) {
       <button type="button" className={styles.featureImage} onClick={event => openAward(event, featured)}
         aria-haspopup="dialog" aria-label={`Рассмотреть награду «${featuredTitle}»`}>
         <AwardPicture crop={featuredCrop} photo={featuredPhoto} title={featuredTitle} />
-        <span aria-hidden="true">↗</span>
+        
       </button>
       <div className={styles.featureCopy}>
-        {(featuredYear || records === null) && <time>{featuredYear || '2012'}</time>}
+        {featuredYear && <time>{featuredYear}</time>}
         <E as="h3">{`«${featuredTitle}»`}</E>
         <E as="p">{featuredDetails}</E>
-        <E as="button" type="button" onClick={event => openAward(event, featured)} aria-haspopup="dialog">Рассмотреть награду <span aria-hidden="true">↗</span></E>
+        <E as="button" type="button" onClick={event => openAward(event, featured)} aria-haspopup="dialog">Рассмотреть награду </E>
       </div>
     </article>
 
@@ -80,7 +82,7 @@ export default function AwardGallery({ records = null }) {
           <li key={item[0]}>
             <button type="button" className={styles.card} aria-haspopup="dialog" onClick={event => openAward(event, item)}>
               <span className={styles.picture}><AwardPicture crop={item[1]} photo={item[3]} title={item[0]} /></span>
-              <span className={styles.caption}><E>{item[0]}</E><span aria-hidden="true">↗</span></span>
+              <span className={styles.caption}><E>{item[0]}</E></span>
             </button>
           </li>
         ))}
@@ -107,9 +109,9 @@ export default function AwardGallery({ records = null }) {
           </div>
         </div>
         <div className={styles.viewerControls}>
-          <E as="button" type="button" aria-label="Предыдущая награда" onClick={() => move(-1)}>←</E>
+          <E as="button" type="button" aria-label="Предыдущая награда" onClick={() => move(-1)}>Назад</E>
           <span>{awardIndex + 1} / {archiveItems.length}</span>
-          <E as="button" type="button" aria-label="Следующая награда" onClick={() => move(1)}>→</E>
+          <E as="button" type="button" aria-label="Следующая награда" onClick={() => move(1)}>Далее</E>
         </div>
       </div>
     </dialog>

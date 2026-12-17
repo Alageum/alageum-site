@@ -9,18 +9,18 @@
   overflow: auto;
   overscroll-behavior: contain;
   padding: clamp(18px, 4vw, 32px);
-  border: 1px solid #dedbd7;
-  border-top: 3px solid var(--site-red);
-  background: #fff;
+  border: 0;
+  border-radius: var(--ae-card-radius);
+  background: var(--ae-white);
   color: var(--site-ink);
   font: 16px / 1.5 var(--site-font);
   /* The header actions keep their labels on one line. The dialog has its own layout. */
   white-space: normal;
   overflow-wrap: anywhere;
-  box-shadow: 0 24px 80px rgb(20 17 15 / 25%);
+  box-shadow: var(--ae-shadow);
 }
 
-.dialog::backdrop { background: rgb(20 17 15 / 65%); }
+.dialog::backdrop { background: rgb(20 26 34 / 55%); }
 
 .heading {
   display: grid;
@@ -49,13 +49,14 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid #e7e4df;
-  background: #f7f6f4;
+  border: 0;
+  border-radius: var(--ae-radius);
+  background: var(--ae-secondary-rest);
   color: inherit;
   cursor: pointer;
 }
 
-.close:hover { background: #efede9; }
+.close:hover { color: var(--ae-red); background: var(--ae-blush); }
 
 .fields {
   display: grid;
@@ -73,22 +74,19 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  min-height: 48px;
+  min-height: var(--ae-control-size);
   padding: 10px 12px;
-  border: 1px solid #a9a5a0;
-  border-radius: 0;
-  background: #fff;
+  border: 1px solid transparent;
+  border-radius: var(--ae-radius);
+  background: var(--ae-panel);
   color: inherit;
   font: inherit;
 }
 
 .field textarea { resize: vertical; }
 
-.field :is(input, textarea):focus {
-  border-color: var(--site-red);
-  outline: 1px solid var(--site-red);
-  outline-offset: 0;
-}
+.field :is(input, textarea):hover { border-color: var(--ae-line); }
+.field :is(input, textarea):focus { border-color: var(--ae-red); outline: 1px solid var(--ae-red); outline-offset: 0; }
 
 .dialog :is(button, a):focus-visible {
   outline: 2px solid var(--site-red);
@@ -97,7 +95,7 @@
 
 .submit { margin-top: 4px; min-width: 0; white-space: normal; }
 .submit:disabled { opacity: .7; cursor: wait; }
-.success, .error { margin: 16px 0 0; padding: 12px 14px; font-size: 14px; }
+.success, .error { margin: 16px 0 0; padding: 12px 14px; border-radius: var(--ae-radius); font-size: 14px; }
 .success { background: #eaf4ec; color: #244d31; }
-.error { background: #f9edec; color: #91222c; }
+.error { background: var(--ae-blush); color: var(--ae-red-hover); }
 .error a { font-weight: 600; }

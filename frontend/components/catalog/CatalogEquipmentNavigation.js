@@ -28,7 +28,7 @@ export default function CatalogEquipmentNavigation({ activeId }) {
   return <E as="nav" className={styles.navigation} aria-label="Разделы оборудования">
     <E as="h2" className={styles.heading}>Разделы оборудования</E>
     <E as="button" type="button" className={styles.toggle} aria-controls={id} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-      Разделы оборудования <span className={styles.chevron} aria-hidden="true" />
+      Разделы оборудования <span className="ae-toggle-mark" aria-hidden="true" />
     </E>
     <div id={id} className={expanded ? styles.expanded : styles.links}>
       <Link href="/catalog" aria-current={activeId === 'all' ? 'page' : undefined}>Все оборудование</Link>

@@ -1,7 +1,5 @@
 /* Quiet motion: finite entrances, direct feedback, no scroll hijacking. */
-.brand-scroll-progress{position:fixed;z-index:1100;top:0;left:0;width:100%;height:2px;background:var(--site-red);transform:scaleX(0);transform-origin:left;pointer-events:none}
-.brand-experience .site-header{transition:box-shadow 240ms ease,background 240ms ease}
-.brand-experience[data-scrolled=true] .site-header{background:rgba(255,255,255,.98);box-shadow:0 6px 24px #1e1e1e0b}
+.brand-scroll-progress{position:fixed;z-index:1100;top:0;left:0;width:100%;height:2px;background:var(--ae-red);transform:scaleX(0);transform-origin:left;pointer-events:none}
 .brand-experience .site-button,.brand-experience .brand-header-contact{transition:background 220ms ease,box-shadow 220ms ease,transform 220ms ease}
 .brand-experience .site-button-primary:hover{box-shadow:0 6px 16px #ce17271c}
 .brand-experience .site-button:active,.brand-experience .brand-header-contact:active{transform:translateY(1px)}
@@ -32,7 +30,7 @@
 }
 @media print{.brand-scroll-progress{display:none}}
 
-/* The home video extends behind the header until the visitor scrolls. */
+/* The home video starts under the fixed header; the copy keeps clear of it. */
 @media screen {
   .brand-experience .site-main:has(.corp-home) {
     padding-top: 0;
@@ -52,45 +50,8 @@
     margin-block-start: var(--site-header-height);
   }
 
-  .brand-experience:has(.corp-home) .site-header {
-    background: #fff;
-    box-shadow: 0 6px 28px #1d1d1b24;
-    transition: box-shadow 240ms ease, border-color 240ms ease;
-  }
-
-  .brand-experience:has(.corp-home)
-    .site-header:not([data-compact="true"]) {
-    background: #181a1cdb;
-    border-bottom-color: #ffffff35;
-    box-shadow: none;
-  }
-
-  .brand-experience:has(.corp-home)
-    .site-header:not([data-compact="true"]) .site-nav-link {
-    color: #fff;
-  }
-
-  .brand-experience:has(.corp-home)
-    .site-header:not([data-compact="true"]) .site-brand-image {
-    filter: brightness(0) invert(1);
-  }
-
-  .brand-experience:has(.corp-home)
-    .site-header:not([data-compact="true"]) :is(.site-header-phone, .site-feedback-link, .site-account-link, .site-menu-toggle, .ecosystem-language .design-select select) {
-    color: #fff !important;
-    background: #181a1c !important;
-    border: 1px solid #ffffff80 !important;
-  }
-
-  .brand-experience:has(.corp-home)
-    .site-header:not([data-compact="true"]) :is(.site-header-phone, .site-feedback-link, .site-account-link, .site-menu-toggle, .ecosystem-language .design-select select):hover {
-    background: #303437 !important;
-    border-color: #fff !important;
-  }
-
-  .brand-experience:has(.corp-home)
-    .site-header:not([data-compact="true"]) .site-nav-link:is(:hover, :focus-visible, [aria-expanded="true"]) {
-    background: #ffffff14;
-  }
-
 }
+
+/* Kit floating control: back to top. */
+.brand-experience .brand-back-top.brand-back-top { width: auto; min-width: var(--ae-control-size); padding-inline: 14px; font-size: var(--ae-control-font-size); font-weight: 700; border: 0; border-radius: var(--ae-radius); background: var(--ae-white); color: var(--ae-ink); box-shadow: var(--ae-shadow); }
+.brand-experience .brand-back-top.brand-back-top:hover { background: var(--ae-blush); color: var(--ae-red); }
