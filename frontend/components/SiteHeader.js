@@ -149,7 +149,7 @@ export default function SiteHeader({ selectionCount }) {
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget) && !event.currentTarget.querySelector('[data-site-menu-dialog][open]')) closeMenus();
         }}>
-        <LocaleElement as="div" className="site-header-rail site-header-rail-corporate">
+        <LocaleElement as="div" className={`site-header-rail site-header-rail-corporate${configuredSections.length <= 4 ? " site-header-rail-short" : ""}`}>
           <Link href="/" className="site-brand" aria-label="ALAGEUM Electric — главная" onNavigate={() => closeMenus()}>
             <Image src="/brand/logo-header-red.svg" alt="ALAGEUM Electric" width={164} height={38} priority className="site-brand-image" />
             <Image src="/brand/logo-emblem-red.svg" alt="" width={36} height={36} className="site-brand-emblem" />
