@@ -77,7 +77,7 @@ body { color: var(--ae-ink); font-weight: 500; }
 :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--ae-red); outline-offset: 3px; }
 
 /* Shared legacy controls follow kit Button and Field. */
-.button, .buttonSecondary {
+body :is(.button, .buttonSecondary) {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-block-size: var(--ae-control-size); padding: var(--ae-control-padding);
   border: 0; border-radius: var(--ae-radius);
@@ -113,3 +113,5 @@ body { color: var(--ae-ink); font-weight: 500; }
 .table th, .table td { border-bottom-color: var(--ae-line); }
 .error { color: var(--ae-red); }
 .muted { color: var(--ae-muted); }
+.sidebar a { border-radius: var(--ae-radius); font-weight: 650; }
+.sidebar a:hover, .sidebar a[aria-current=page] { background: var(--ae-blush); color: var(--ae-red); }

@@ -28,6 +28,8 @@
 .brand-experience .site-eyebrow{color:var(--ae-red);font-size:.76rem;line-height:1.5;letter-spacing:.02em;font-weight:700}
 /* Kit Button: light tint at rest, fill on hover. */
 .brand-experience .site-button{min-height:var(--ae-control-size);padding:var(--ae-control-padding);border:0;border-radius:var(--ae-radius);font-size:var(--ae-control-font-size);font-weight:700;line-height:var(--ae-control-line-height);gap:8px;text-decoration:none;transition:background-color var(--ae-motion),color var(--ae-motion)}
+.brand-experience .site-button:not(.site-button-primary){background:var(--ae-secondary-rest);color:var(--ae-ink)}
+.brand-experience .site-button:not(.site-button-primary):hover{background:var(--ae-surface-hover)}
 .brand-experience .site-button-primary{background:var(--ae-primary-rest);color:var(--ae-red)}
 .brand-experience .site-button-primary:hover{background:var(--ae-red);color:var(--ae-white)}
 .brand-experience .site-button-primary:active{background:var(--ae-red-hover);color:var(--ae-white);transform:none}
@@ -223,45 +225,33 @@
 .brand-experience .corp-investor .corp-office>a{font-size:15px;min-height:44px}
 .brand-experience .corp-investor .corp-contact-faq{background:transparent;padding:40px 0;border:0;border-top:1px solid var(--site-line);gap:80px}
 /* Forms and operational screens: same brand, denser working surfaces. */
-.brand-utility .site-main{background:#f3f3f3;min-height:65vh}
 .brand-utility .catalog-page{max-width:1504px;padding:36px 56px 80px;font-size:15px}
 .brand-utility .catalog-heading{margin:48px 0 40px;gap:48px}
 .brand-utility .catalog-heading h1{font-size:clamp(38px,4.3vw,64px);line-height:1.05;font-weight:400;letter-spacing:-.045em}
 .brand-utility .catalog-kicker{font-size:11px;letter-spacing:.12em}
 .brand-utility .catalog-heading>p,.brand-utility .catalog-heading>div>p{font-size:16px;line-height:1.75}
-.brand-utility .card,.brand-utility .workspace-panel{border-radius:0;background:#fff;padding:28px;border-color:#dcdcdc}
 .brand-utility .card h2,.brand-utility .workspace-panel h3{font-weight:500;letter-spacing:-.03em}
 .brand-utility .form{gap:20px}
 .brand-utility .form label{font-size:14px;line-height:1.5;color:#3d3d3d}
-.brand-utility .form input,.brand-utility .form textarea,.brand-utility .form select{min-height:48px;border-radius:0;border-color:#c5c5c5;padding:12px 14px}
 .brand-utility .shell{max-width:1504px;padding:48px 56px 80px;gap:40px;grid-template-columns:228px minmax(0,1fr)}
 .brand-utility .shell>section{min-width:0}
-.brand-utility .sidebar{background:#1e1e1e;color:#e9e9e9;padding:24px 16px;gap:6px;align-self:start;position:sticky;top:100px}
-.brand-utility .sidebar a{padding:14px 12px;border-radius:0;font-size:14px}
-.brand-utility .sidebar a:hover{background:#353535;color:#fff}
-.brand-utility .sidebar>section .muted{color:#d2d2d2}
 .brand-utility .shell h1{font-size:clamp(30px,3vw,44px);letter-spacing:-.045em;font-weight:400}
 .brand-utility .table th,.brand-utility .table td{padding:16px;font-size:14px;line-height:1.6}
 .brand-utility .selection-summary{background:#fff;border:1px solid var(--site-line);padding:32px}
 .brand-utility .selection-summary h2{font-size:26px;font-weight:400}
 .brand-utility .selection-item{padding-block:24px}
-.brand-utility .catalog-empty{background:#fff;border:1px solid var(--site-line);padding:64px 32px}
+.brand-utility .catalog-empty{background:var(--ae-panel);border:0;border-radius:var(--ae-card-radius);padding:64px 32px}
 .brand-utility .catalog-empty h1,.brand-utility .catalog-empty h2{font-size:32px;font-weight:400;letter-spacing:-.04em}
 .brand-utility .catalog-empty p{font-size:16px;line-height:1.7}
 .brand-utility .inquiry-field>span{font-size:14px}
-.brand-utility .inquiry-field input,.brand-utility .inquiry-field textarea{min-height:48px;border-radius:0;padding:14px;font-size:15px}
 .brand-utility .inquiry-panel{background:#fff;padding:32px;border:1px solid var(--site-line)}
 .brand-utility .inquiry-panel h2{font-size:27px;font-weight:400;letter-spacing:-.035em}
-.brand-utility .inquiry-note,.brand-utility .workspace-safety{background:#ececec;border-color:#d3d3d3;font-size:14px;line-height:1.75}
 .brand-utility .workspace-safety p{font-size:14px;line-height:1.75}
 .brand-utility .workspace-toolbar{padding-block:24px}
-.brand-utility .workspace-role{border-radius:0}
-.brand-utility .workspace-list-item{border-radius:0;padding:22px}
 .brand-utility .workspace-heading h1>span{color:#787878}
 .brand-utility .workspace-heading>div>p{max-width:480px}
 .brand-utility .workspace-local-label,.brand-utility .workspace-fine{font-size:12px;line-height:1.75}
 .brand-utility .workspace-section-heading h3{font-size:25px;font-weight:400}
-.brand-utility .workspace-form input,.brand-utility .workspace-form textarea,.brand-utility .workspace-form select{border-radius:0;min-height:48px;font-size:15px}
 /* Login has a deliberate two-part composition, preserving the existing auth flow. */
 /* Full-width closing brand statement and a legible utility footer. */
 .brand-experience .site-footer{max-width:none;width:100%;background:#1e1e1e;padding:72px 0 28px}
@@ -457,11 +447,8 @@
 }
 
 /* Working screen details and state pages. */
-.brand-utility .inquiry-steps li,.brand-utility .inquiry-sales p{color:#d2d2d2;font-size:14px;line-height:1.7}
-.brand-utility .inquiry-sales a:last-child{color:#d2d2d2;font-size:12px}
 .brand-utility .inquiry-section legend{font-size:24px;letter-spacing:-.025em}
 .brand-utility .inquiry-section>p,.brand-utility .inquiry-submit p,.brand-utility .inquiry-local-save p{font-size:14px;line-height:1.75}
-.brand-utility .sidebar a[aria-current=page]{background:#353535;border-left:2px solid #ffabb4;color:#fff}
 @media(min-width:1181px) and (max-width:1320px){
  :is(.brand-experience,.technical-experience) .site-header-rail{--site-tab-width:116px;gap:24px;padding-inline:40px}
  .brand-experience .brand-header-contact{padding-inline:14px;gap:14px}
