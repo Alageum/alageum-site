@@ -3,7 +3,7 @@
 import { useId, useState } from 'react';
 import E from '@/components/locale/LocaleElement';
 import Link from '@/components/locale/LocaleLink';
-import { catalogDirectionById, catalogDirectionHref } from '@/lib/public/catalog-directions';
+import { catalogDirectionById } from '@/lib/public/catalog-directions';
 import { useEditorialCatalogGroups } from './EditorialCatalogGroups';
 import styles from './CatalogEquipmentNavigation.module.css';
 
@@ -20,7 +20,7 @@ export default function CatalogEquipmentNavigation({ activeId }) {
   const [expanded, setExpanded] = useState(false);
 
   function directionLink({ id, label = catalogDirectionById(id).title }) {
-    return <Link href={catalogDirectionHref(id)} aria-current={activeId === id ? 'page' : undefined}>
+    return <Link href={`/catalog?direction=${encodeURIComponent(id)}`} aria-current={activeId === id ? 'page' : undefined}>
       {label}
     </Link>;
   }

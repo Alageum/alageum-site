@@ -14,12 +14,12 @@ const matched = officialProducts.filter(product => getProductPhotograph(product)
 
 test('photographs have local verified bytes and bounded provenance', () => {
   for (const photo of [...Object.values(photographyManifest.assets), ...Object.values(productPhotographyManifest.photos)]) {
-    assert.match(photo.path, /^\/photography\/[a-z/-]+\.webp$/);
+    assert.match(photo.path, /^\/photography\/[a-z0-9/-]+\.webp$/);
     const bytes = readFileSync(new URL(`../public${photo.path}`, import.meta.url));
     assert.equal(digest(bytes), photo.sha256);
     assert.ok(photo.width > 0 && photo.height > 0);
     assert.ok(photo.alt && photo.caption);
-    assert.match(photo.sourcePage, /^https:\/\/(alageum\.com|asiatrafo\.kz|www\.gov\.kz|aemz\.kz)\//);
+    assert.match(photo.sourcePage, /^https:\/\/(alageum\.com|alageum-trade\.kz|asiatrafo\.kz|www\.gov\.kz|aemz\.kz)\//);
     assert.equal(photo.historical, true);
   }
 });
@@ -36,7 +36,7 @@ test('all six real enterprise profiles and three verified project photos are map
 
 test('photo coverage is an explicit record allow-list, never a category guess', () => {
   assert.equal(matched.length, Object.keys(productPhotographyManifest.records).length);
-  assert.equal(matched.length, 94);
+  assert.equal(matched.length, 175);
   for (const product of demoProducts) assert.equal(getProductPhotograph(product), null);
   assert.equal(getProductPhotograph({...matched[0], id:'unreviewed-product'}), null);
   assert.equal(getProductPhotograph(Object.create(matched[0])), null);
@@ -79,10 +79,11 @@ test('TM conservator photo and KSO photo cannot leak to different series', () =>
   assert.equal(getProductPhotograph(tm).id,'aemz-tm-series');
   assert.notEqual(getProductPhotograph(officialProducts.find(p=>p.id==='tmg-630')).id,'aemz-tm-series');
   assert.equal(getProductPhotograph(officialProducts.find(p=>p.id==='kso-2-10')).id,'aemz-kso2-10-series');
-  for(const id of ['kso-292','kso-366']) assert.equal(getProductPhotograph(officialProducts.find(p=>p.id===id)),null);
+  assert.equal(getProductPhotograph(officialProducts.find(p=>p.id==='kso-292')).id,'trade-kso-292');
+  assert.equal(getProductPhotograph(officialProducts.find(p=>p.id==='kso-366')),null);
 });
 
-test('all 94 photos survive the actual Node catalog source and public DTO contract', () => {
+test('all 175 photos survive the actual Node catalog source and public DTO contract', () => {
   for (const id of Object.keys(productPhotographyManifest.records)) {
     const api = normalizeApiProduct(photoPublicDto(id));
     assert.ok(getProductPhotograph(api), id);

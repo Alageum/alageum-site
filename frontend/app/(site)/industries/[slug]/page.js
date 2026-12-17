@@ -68,6 +68,15 @@ const gridEquipment = [
   ['substations', 'high-voltage-switchgear'],
 ];
 
+// Group factories that make each grid equipment type, as listed by Alageum.
+const gridManufacturers = {
+  'power-transformers': [['asia-trafo', 'ТОО «Asia Trafo»'], ['ktz', 'АО «КТЗ»'], ['utz', 'ТОО «УТЗ»'], ['petz', 'ТОО «ПЭТЗ»']],
+  autotransformers: [['asia-trafo', 'ТОО «Asia Trafo»']],
+  reactors: [['asia-trafo', 'ТОО «Asia Trafo»']],
+  substations: [['ktz', 'АО «КТЗ»'], ['aemz', 'ТОО «АЭМЗ»'], ['batys-electric', 'ТОО «Batys Electric»'], ['utz', 'ТОО «УТЗ»'], ['ural-electric', 'ТОО «Ural Electric»']],
+  'high-voltage-switchgear': [['ktz', 'АО «Кентауский трансформаторный завод»'], ['asia-trafo', 'ТОО «Asia Trafo»']],
+};
+
 export async function generateMetadata({ params }) {
   const { slug, locale = 'ru' } = await params;
   const item = industryById(slug);
@@ -101,7 +110,12 @@ function EquipmentSection({ item, copy }) {
       <div className="industry-network">
         {gridEquipment.map((ids, index) => <section className="industry-network-stage" key={ids[0]}>
           <E as="h3" data-no-translate>{copy.tasks[index]}</E>
-          <ul>{ids.map(id => <li key={id}><EquipmentLink id={id} label={equipmentNames.get(id)} /></li>)}</ul>
+          <ul>{ids.map(id => <li key={id}>
+            <EquipmentLink id={id} label={equipmentNames.get(id)} />
+            <ul className="industry-network-makers" aria-label={`${equipmentNames.get(id)}: производители`}>
+              {gridManufacturers[id].map(([slug, name]) => <li key={slug}><Link href={`/manufacturers/${slug}`}>{name}</Link></li>)}
+            </ul>
+          </li>)}</ul>
         </section>)}
       </div>
     ) : <ul className="industry-equipment-list">{item.equipment.map(([label, id]) =>

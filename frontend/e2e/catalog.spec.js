@@ -112,9 +112,8 @@ test("search persists in the URL and handles empty results and reset", async ({ 
 });
 
 test("category and parameter filters survive reload and back-forward navigation", async ({ page }) => {
-  await page.goto("/catalog?source=demo");
-  const filters = await openFilters(page);
-  await filters.getByRole("button", { name: /^Трансформаторы/ }).click();
+  await page.goto("/catalog?source=demo&category=transformers");
+  await openFilters(page);
   await expect(foundCount(page)).toHaveText("Найдено: 5");
   const cooling = await openCatalogFacet(page, "Охлаждение");
   await catalogFacetOption(cooling, "Сухое").check();
@@ -419,18 +418,23 @@ test("comparison retains exact 12 V versus 24 V differences", async ({ page }) =
 });
 
 
-test("category navigation preserves individual models and global search", async ({ page }) => {
+test("equipment sections filter the catalog and keep global search", async ({ page }) => {
   await page.goto("/catalog");
   await expect(foundCount(page)).toHaveText(`Найдено: ${catalogRelease.recordCount}`);
-  const filters = await openFilters(page);
-  await expect(filters.getByRole("button", { name: `Все оборудование ${catalogRelease.recordCount}`, exact: true })).toBeVisible();
-  await filters.getByRole("button", { name: /^Трансформаторы/ }).click();
-  await expect(foundCount(page)).toHaveText("Найдено: 590");
-  await filters.getByRole("button", { name: /^Масляные трансформаторы/ }).click();
-  await expect(page).toHaveURL(/equipmentType=oil-transformer/);
-  await expect(catalogRows(page)).toHaveCount(12);
-  await filters.getByRole("button", { name: `Все оборудование ${catalogRelease.recordCount}`, exact: true }).click();
+  const sections = page.getByRole("navigation", { name: "Разделы оборудования" });
+  const toggle = sections.getByRole("button", { name: "Разделы оборудования" });
+  if (await toggle.isVisible() && await toggle.getAttribute("aria-expanded") === "false") await toggle.click();
+  await sections.locator("summary", { hasText: "Силовые трансформаторы" }).click();
+  await sections.getByRole("link", { name: "Силовые масляные трансформаторы 6–20 кВ", exact: true }).click();
+  await expect(page).toHaveURL(/direction=oil-transformers-6-20/);
+  await expect(page).toHaveURL(/\/catalog\?/);
+  await expect(foundCount(page)).toHaveText("Найдено: 230");
+  await expect(page.getByRole("columnheader", { name: "Охлаждение" })).toHaveCount(0);
+  if (await toggle.isVisible() && await toggle.getAttribute("aria-expanded") === "false") await toggle.click();
+  await sections.getByRole("link", { name: "Все оборудование", exact: true }).click();
   await expect(foundCount(page)).toHaveText(`Найдено: ${catalogRelease.recordCount}`);
+  await expect(page).toHaveURL(/\/catalog$/);
+  await page.waitForLoadState("networkidle");
   await page.getByLabel("Поиск по каталогу").fill("ЯТП-0.25-220-12У3");
   await page.getByLabel("Поиск по каталогу").press("Enter");
   await expect(page.locator('tr[data-product-id="cat-yatp-v001"]')).toBeVisible();
