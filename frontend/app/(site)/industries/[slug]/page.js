@@ -10,12 +10,10 @@ import { getProjectPhoto, getManufacturerPhoto, getCorporatePhoto } from '@/lib/
 import CorporatePhoto from '@/components/public/CorporatePhoto';
 import CorporateArrow from '@/components/public/CorporateArrow';
 import ProjectGraphic from '@/components/public/ProjectGraphic';
-import SolutionCircuit from '@/components/public/story/SolutionCircuit';
 import { companyPageMetadata } from '@/lib/public/company-metadata';
 import './industry-story.css';
 
 const guides = {
-  'power-grid': 'distribution',
   'industry-mining': 'industry',
   'civil-construction': 'infrastructure',
   'infrastructure-transport': 'infrastructure',
@@ -39,34 +37,10 @@ const chapterLinks = {
 };
 
 const gridCopy = {
-  ru: {
-    supply: 'Поставка Asia Trafo для подстанции «Нура»',
-    project: 'О проекте «Нура»',
-    network: 'Оборудование по задаче сети',
-    related: 'Другие поставки для сетей',
-    tasks: ['Преобразование напряжения', 'Регулирование режима сети', 'Распределение электроэнергии'],
-  },
-  en: {
-    supply: 'Asia Trafo supply for the Nura substation',
-    project: 'About the Nura project',
-    network: 'Equipment by grid function',
-    related: 'Other grid supplies',
-    tasks: ['Voltage transformation', 'Grid operating conditions', 'Power distribution'],
-  },
-  kk: {
-    supply: 'Asia Trafo компаниясының «Нұра» қосалқы станциясына жеткізілімі',
-    project: '«Нұра» жобасы туралы',
-    network: 'Желі міндеттеріне сай жабдық',
-    related: 'Электр желілеріне басқа жеткізілімдер',
-    tasks: ['Кернеуді түрлендіру', 'Желі режимін реттеу', 'Электр энергиясын тарату'],
-  },
+  ru: { network: 'Оборудование', related: 'Проекты' },
+  en: { network: 'Equipment', related: 'Projects' },
+  kk: { network: 'Жабдық', related: 'Жобалар' },
 };
-
-const gridEquipment = [
-  ['power-transformers', 'autotransformers'],
-  ['reactors'],
-  ['substations', 'high-voltage-switchgear'],
-];
 
 // Group factories that make each grid equipment type, as listed by Alageum.
 const gridManufacturers = {
@@ -74,7 +48,7 @@ const gridManufacturers = {
   autotransformers: [['asia-trafo', 'ТОО «Asia Trafo»']],
   reactors: [['asia-trafo', 'ТОО «Asia Trafo»']],
   substations: [['ktz', 'АО «КТЗ»'], ['aemz', 'ТОО «АЭМЗ»'], ['batys-electric', 'ТОО «Batys Electric»'], ['utz', 'ТОО «УТЗ»'], ['ural-electric', 'ТОО «Ural Electric»']],
-  'high-voltage-switchgear': [['ktz', 'АО «Кентауский трансформаторный завод»'], ['asia-trafo', 'ТОО «Asia Trafo»']],
+  'high-voltage-switchgear': [['ktz', 'АО «КТЗ»'], ['asia-trafo', 'ТОО «Asia Trafo»']],
 };
 
 export async function generateMetadata({ params }) {
@@ -83,45 +57,41 @@ export async function generateMetadata({ params }) {
   return item ? companyPageMetadata({ title: item.title, description: item.description }, item.href, locale) : {};
 }
 
-function SupplyHighlight({ project, copy }) {
-  return <div className="industry-supply">
-    <E as="p" className="industry-supply-label" data-no-translate>{copy.supply}</E>
-    <div className="industry-supply-values">
-      <strong>{project.voltage}</strong>
-      <strong>{project.metric}</strong>
-    </div>
-    <E as="p" className="industry-supply-context">{project.location}</E>
-    <div className="industry-supply-links">
-      <Jump href={`/projects/${project.id}`}><E data-no-translate>{copy.project}</E></Jump>
-      <Source href={project.source} period={project.period}>{project.sourceLabel}</Source>
-    </div>
-  </div>;
-}
-
 function EquipmentLink({ id, label }) {
   return <Link href={`/catalog/directions/${id}`}><E>{label}</E><CorporateArrow /></Link>;
 }
 
 function EquipmentSection({ item, copy }) {
   const isGrid = item.id === 'power-grid';
-  const equipmentNames = new Map(item.equipment.map(([label, id]) => [id, label]));
   return <Section id="industry-equipment" title={isGrid ? <E data-no-translate>{copy.network}</E> : 'Оборудование для этой отрасли'}>
     {isGrid ? (
-      <div className="industry-network">
-        {gridEquipment.map((ids, index) => <section className="industry-network-stage" key={ids[0]}>
-          <E as="h3" data-no-translate>{copy.tasks[index]}</E>
-          <ul>{ids.map(id => <li key={id}>
-            <EquipmentLink id={id} label={equipmentNames.get(id)} />
-            <ul className="industry-network-makers" aria-label={`${equipmentNames.get(id)}: производители`}>
-              {gridManufacturers[id].map(([slug, name]) => <li key={slug}><Link href={`/manufacturers/${slug}`}>{name}</Link></li>)}
-            </ul>
-          </li>)}</ul>
-        </section>)}
-      </div>
+      <ul className="industry-network">
+        {item.equipment.map(([label, id]) => <li className="industry-network-stage" key={id}>
+          <EquipmentLink id={id} label={label} />
+          <ul className="industry-network-makers" aria-label={`${label}: производители`}>
+            {gridManufacturers[id].map(([slug, name]) => <li key={slug}><Link href={`/manufacturers/${slug}`}>{name}</Link></li>)}
+          </ul>
+        </li>)}
+      </ul>
     ) : <ul className="industry-equipment-list">{item.equipment.map(([label, id]) =>
       <li key={id}><EquipmentLink id={id} label={label} /></li>
     )}</ul>}
   </Section>;
+}
+
+// Grid page: only the substation and what was supplied to it, no links out.
+function SupplyCard({ project }) {
+  const photo = getProjectPhoto(project.id);
+  return <article className="public-card industry-supply-card">
+    <div className="project-case-visual">
+      {photo ? <CorporatePhoto photo={photo} caption={false} /> : <ProjectGraphic project={project} />}
+    </div>
+    <div className="corp-project-card-body">
+      <E as="h3">{project.title}</E>
+      <E as="p">{project.metricLabel}: {project.metric}</E>
+      <E as="p">{project.contribution}</E>
+    </div>
+  </article>;
 }
 
 function ProjectCard({ project }) {
@@ -148,7 +118,7 @@ function ProjectsSection({ item, cases, copy }) {
   return <Section id="industry-projects" title={title} tone="paper">
     {item.note && <E as="p" className="story-note">{item.note}</E>}
     {cases.length > 0 && <div className={`public-grid two project-case-grid${isGrid ? ' industry-grid-projects' : ''}`}>
-      {cases.map(project => <ProjectCard key={project.id} project={project} />)}
+      {cases.map(project => isGrid ? <SupplyCard key={project.id} project={project} /> : <ProjectCard key={project.id} project={project} />)}
     </div>}
     {item.evidence?.length > 0 && <div className="industry-evidence">
       {item.evidence.map(evidence => <article key={evidence.source}>
@@ -185,15 +155,13 @@ export default async function IndustryPage({ params }) {
   const copy = gridCopy[locale] || Object.fromEntries(Object.entries(gridCopy.ru).map(([key, value]) => [key, translateText(value, locale)]));
   const getPhoto = { projects: getProjectPhoto, corporate: getCorporatePhoto, manufacturers: getManufacturerPhoto }[item.photoGroup];
   const photo = getPhoto(item.photoId);
-  const highlight = item.id === 'power-grid' ? projectById('nura') : null;
-  const cases = item.projectIds.map(projectById).filter(project => project && project.id !== highlight?.id);
+  const cases = item.projectIds.map(projectById).filter(Boolean);
   const guide = guides[item.id];
   const sections = {
     equipment: <>
       <EquipmentSection item={item} copy={copy} />
-      {guide && <Section title="Схема электроснабжения" className="industry-guide" tone={item.id === 'power-grid' ? 'dark' : ''}>
+      {guide && <Section title="Схема электроснабжения" className="industry-guide">
         <E as="p">Посмотрите, как связаны ввод, трансформатор и распределение электроэнергии на объекте.</E>
-        {item.id === 'power-grid' && <SolutionCircuit id={guide} />}
         <Jump href={`/solutions/${guide}`}>Открыть схему и рекомендации по подбору</Jump>
       </Section>}
     </>,
@@ -202,9 +170,7 @@ export default async function IndustryPage({ params }) {
     partners: item.partners && <Section id="industry-partners" title="Инжиниринг и проектирование"><ReadingLinks items={item.partners} /></Section>,
   };
   return <Story name={`industry-${item.id} industry-story`}>
-    <Hero label={item.title} kicker={null} parent={{ href: '/industries', label: 'Отрасли' }} title={item.title} lead={item.description} photo={photo} variant="dark">
-      {highlight && <SupplyHighlight project={highlight} copy={copy} />}
-    </Hero>
+    <Hero label={item.title} kicker={null} parent={{ href: '/industries', label: 'Отрасли' }} title={item.title} lead={item.description} photo={photo} variant="dark" />
     <ChapterNav items={layout.order.map(section => chapterLinks[section])} />
     {layout.order.map(section => <Fragment key={section}>{sections[section]}</Fragment>)}
   </Story>;
