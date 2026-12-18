@@ -14,11 +14,11 @@ export function ProductThumbnail({ product }) {
   </figure>;
 }
 
-export default function ProductPhotograph({ product }) {
+export default function ProductPhotograph({ product, caption = true }) {
   const photo = getProductPhotograph(product);
   if (!photo) return null;
   return <figure className={styles.figure} data-product-photograph={photo.id}>
     <div className={styles.frame}><Image src={photo.path} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 620px) calc(100vw - 32px), (max-width: 1100px) 45vw, 560px" style={{ objectFit: photo.fit || 'contain', objectPosition: photo.objectPosition || 'center' }}/></div>
-    <E as="figcaption"><E as="span" className={styles.label}>{photo.shortCaption}</E><E as="strong">{photo.caption}</E><E as="p">{photo.disclaimer}</E><LocalResourceAnchor href={photo.sourcePage} target="_blank" rel="noopener noreferrer">Источник фотографии</LocalResourceAnchor></E>
+    {caption && <E as="figcaption"><E as="span" className={styles.label}>{photo.shortCaption}</E><E as="strong">{photo.caption}</E><E as="p">{photo.disclaimer}</E><LocalResourceAnchor href={photo.sourcePage} target="_blank" rel="noopener noreferrer">Источник фотографии</LocalResourceAnchor></E>}
   </figure>;
 }

@@ -6,7 +6,7 @@ import { officialProducts } from '@/lib/catalog/data';
 import ProductIcon from './ProductIcon';
 import CatalogConfigurations from './CatalogConfigurations';
 import ProductSpecificationRows from './ProductSpecificationRows';
-import { catalogFamilyMembers, catalogMemberLabel, displayFamilyName, catalogSourceWarnings } from '@/lib/catalog/presentation';
+import { catalogFamilyMembers, catalogMemberLabel, displayFamilyName} from '@/lib/catalog/presentation';
 
 export function SourcePageLink({ page, product }) {
  const href = sourcePageUrl(product, page);
@@ -16,15 +16,10 @@ export function SourcePageLink({ page, product }) {
 export function ImportedSpecifications({ product }) {
  if (product.sourceKind !== 'supplied-pdf') return null;
  const variants = catalogFamilyMembers(product, officialProducts);
- const warnings = catalogSourceWarnings(product, officialProducts);
  return <div className="imported-specifications">
-  <div className="catalog-source-line"><E as="span">{product.sourceTitle}</E><E as="span">{product.sourcePages.map(page => <SourcePageLink product={product} page={page} key={page}/>)}</E></div>
   {product.familyId && <E as="p" className="family-back-link"><Link href={`/catalog/${product.familyId}`}>Все исполнения серии {displayFamilyName(product)}</Link></E>}
-  {!!warnings.length && <details className="catalog-data-warning"><E as="summary">Примечания и ограничения источника ({warnings.length})</E><ul>{warnings.map((warning,i)=><E as="li" key={i}>{warning.note}{warning.productId !== product.id && <> <Link href={`/catalog/${warning.productId}`}>Запись: {warning.designation}</Link></>}</E>)}</ul></details>}
-  <E as="h3">Параметры из печатного каталога</E>
-  <E as="p" className="filter-help">Значения сохранены с единицами источника. Табличные варианты и диапазоны не означают подтверждённую комплектацию или готовый артикул заказа. Несогласованности исходного издания указаны в примечаниях.</E>
   <ProductSpecificationRows product={product} records={officialProducts}/>
-  {variants.length>0 && <E as="section" className="catalog-variants"><E as="h3">Модели и обозначения в каталоге <E as="span">({variants.length})</E></E><E as="p" className="filter-help">Обозначения приведены из таблиц, подписей или составлены по напечатанному шаблону; особенности указаны в примечаниях. Наличие, актуальность и код заказа уточняются.</E><div className="variant-grid">{variants.map(variant=><Link key={variant.id} href={`/catalog/${variant.id}`}><ProductIcon product={variant} size={40}/><E as="strong">{variant.designation || variant.sku || variant.name}</E><E as="span">{catalogMemberLabel(variant)}</E><E as="span">Открыть характеристики</E></Link>)}</div></E>}
+  {variants.length>0 && <E as="section" className="catalog-variants"><E as="h3">Модели и обозначения в каталоге <E as="span">({variants.length})</E></E><div className="variant-grid">{variants.map(variant=><Link key={variant.id} href={`/catalog/${variant.id}`}><ProductIcon product={variant} size={40}/><E as="strong">{variant.designation || variant.sku || variant.name}</E><E as="span">{catalogMemberLabel(variant)}</E><E as="span">Открыть характеристики</E></Link>)}</div></E>}
   <CatalogConfigurations product={product}/>
  </div>;
 }
