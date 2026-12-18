@@ -37,6 +37,9 @@
 }
 
 .industry-network {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
@@ -101,7 +104,13 @@
 .industry-guide > .distribution-circuit { margin-top: 26px; }
 .industry-guide > .story-jump { margin-top: 18px; }
 
-.industry-story .industry-grid-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.industry-story .industry-grid-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.industry-supply-card { min-width: 0; }
+.industry-supply-card .project-case-visual { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--ae-card-radius); background: var(--ae-panel); }
+.industry-supply-card .project-case-visual > * { width: 100%; height: 100%; min-height: 0; margin: 0; aspect-ratio: auto; }
+.public-story .industry-supply-card .project-case-visual .corp-photo img, .industry-supply-card .project-case-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.industry-supply-card h3 { margin: 16px 0 8px; font-size: clamp(20px, 1.6vw, 24px); }
+.industry-supply-card p { margin: 6px 0 0; color: var(--ae-muted); font-size: 14px; line-height: 1.5; }
 .industry-story .project-case-grid { margin-block: 26px 18px; }
 .industry-story .corp-project-card-body h3 { font-size: clamp(20px, 2vw, 29px); }
 .industry-story .corp-project-card-body > p { margin-block: 10px; }
