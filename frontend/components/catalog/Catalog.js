@@ -1,5 +1,5 @@
 'use client';import LocaleElement from "@/components/locale/LocaleElement";
-import { displayProductName, displayExecution, displaySubtype, displayExecutionValue, catalogSourceWarnings } from '@/lib/catalog/presentation';
+import { displayProductName, displayExecution, displaySubtype, displayExecutionValue } from '@/lib/catalog/presentation';
 import SelectionIndicator from '@/components/ui/SelectionIndicator';
 import QuickProductDetails from './QuickProductDetails';
 import ParametricFilters from './ParametricFilters';
@@ -16,12 +16,13 @@ import { useUrlComparison } from './useUrlComparison';
 import { useSearchParams } from 'next/navigation';import { usePathname, useRouter } from "@/components/locale/navigation";
 import { categories, products as allProducts, demoProducts, officialProducts, valueOrDash, recordKindLabel } from '@/lib/catalog/data';
 import { sortProducts, paginationWindow } from '@/lib/catalog/query';
+import { prepareSearch, rankProducts, searchSections } from '@/lib/catalog/search';
 import { loadApiCatalog } from '@/lib/catalog/source';
 import { useSelection } from './SelectionProvider';
 import CatalogNotice from './CatalogNotice';
 import CatalogEquipmentNavigation from './CatalogEquipmentNavigation';
 import equipmentNavigationStyles from './CatalogEquipmentNavigation.module.css';
-import { catalogDirectionById } from '@/lib/public/catalog-directions';
+import { catalogDirectionById, catalogDirectionHref } from '@/lib/public/catalog-directions';
 import { ProductThumbnail } from './ProductPhotograph';
 import { equipmentTypeFor, categorySpecRows, categoryDisplayRows, getCatalogSpecSummary, compactCatalogSpecValue } from '@/lib/catalog/grouping';
 import { equipmentModelName } from '@/lib/catalog/models/types';
@@ -76,7 +77,13 @@ export default function Catalog() {
   const direction = params.direction ? catalogDirectionById(params.direction) : null;
   // A section with subsections lists the products of its children too.
   const directionIds = useMemo(() => direction ? new Set([direction, ...(direction.children || []).map(catalogDirectionById)].flatMap(item => item?.productIds || [])) : null, [direction]);
-  const results = useMemo(() => sortProducts(filterProducts(products, Object.fromEntries(searchParams), '', tx).filter(product => !directionIds || directionIds.has(product.id) || directionIds.has(product.familyId)), searchParams.get('sort')), [products, searchParams, tx, directionIds]);
+  const smartQuery = params.searchMode === 'exact' ? '' : params.q || '';
+  const search = useMemo(() => prepareSearch(products, smartQuery, tx), [products, smartQuery, tx]);
+  const results = useMemo(() => {
+    const found = filterProducts(products, Object.fromEntries(searchParams), '', tx).filter(product => !directionIds || directionIds.has(product.id) || directionIds.has(product.familyId));
+    return smartQuery && !searchParams.get('sort') ? rankProducts(found, search, tx) : sortProducts(found, searchParams.get('sort'));
+  }, [products, searchParams, tx, directionIds, smartQuery, search]);
+  const sections = useMemo(() => smartQuery && (results.length < 5 || search.ignored.length) ? searchSections(smartQuery, tx) : [], [smartQuery, results, search, tx]);
   const PAGE_SIZE = [12,24,48].includes(Number(params.pageSize)) ? Number(params.pageSize) : 12;
   const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const page = Math.min(pageCount, Math.max(1, Number.parseInt(params.page || '1', 10) || 1));
@@ -138,9 +145,14 @@ export default function Catalog() {
           {availableMedia.length > 0 && <MediaFilters key={`${params.hasPhoto||''}:${params.has3d||''}`} params={params} update={update} options={availableMedia}/>}
         </div>
         <LocaleElement as="div" className="parametric-view-controls"><LocaleElement as="label">На странице <LocaleElement as="select" aria-label="Позиций на странице" value={String(PAGE_SIZE)} onChange={event=>update({pageSize:event.target.value})}>{[12,24,48].map(size=><option key={size} value={size}>{size}</option>)}</LocaleElement></LocaleElement><LocaleElement as="button" type="button" aria-pressed={compact} onClick={()=>setCompact(!compact)}>Компактные строки</LocaleElement></LocaleElement>
-        <LocaleElement as="div" className="results-toolbar"><LocaleElement as="div"><LocaleElement as="h2">{direction ? direction.title : params.category ? categories.find((entry) => entry.id === params.category)?.name || 'Результаты' : 'Все оборудование'}</LocaleElement><LocaleElement as="span" className="catalog-meta" role="status">Найдено: {results.length}</LocaleElement></LocaleElement><LocaleElement as="label" className="sort-control"><LocaleElement as="span">Сортировка</LocaleElement><LocaleElement as="select" aria-label="Сортировка" value={params.sort || 'name'} onChange={(event) => update({ sort: event.target.value })}><LocaleElement as="option" value="name">По наименованию</LocaleElement><LocaleElement as="option" value="power-asc">Мощность: по возрастанию</LocaleElement><LocaleElement as="option" value="power-desc">Мощность: по убыванию</LocaleElement></LocaleElement></LocaleElement></LocaleElement>
+        <LocaleElement as="div" className="results-toolbar"><LocaleElement as="div"><LocaleElement as="h2">{direction ? direction.title : params.category ? categories.find((entry) => entry.id === params.category)?.name || 'Результаты' : 'Все оборудование'}</LocaleElement><LocaleElement as="span" className="catalog-meta" role="status">Найдено: {results.length}</LocaleElement></LocaleElement><LocaleElement as="label" className="sort-control"><LocaleElement as="span">Сортировка</LocaleElement><LocaleElement as="select" aria-label="Сортировка" value={params.sort || (smartQuery ? 'relevance' : 'name')} onChange={(event) => update({ sort: event.target.value === 'relevance' ? '' : event.target.value })}>{smartQuery && <LocaleElement as="option" value="relevance">Подходящие</LocaleElement>}<LocaleElement as="option" value="name">По наименованию</LocaleElement><LocaleElement as="option" value="power-asc">Мощность: по возрастанию</LocaleElement><LocaleElement as="option" value="power-desc">Мощность: по убыванию</LocaleElement></LocaleElement></LocaleElement></LocaleElement>
         {!apiMode && !demoMode && <LocaleElement as="p" className="catalog-icon-legend">Иконки передают общую форму серии. <LocaleElement as="span">≈</LocaleElement> — условная схема типа без подтверждённого вида исполнения.</LocaleElement>}
         {activeFilters.length > 0 && <LocaleElement as="div" className="active-filters" aria-label="Активные фильтры">{activeFilters.map((key) => <LocaleElement as="button" key={key} onClick={() => update({ [key]: '' })} aria-label={`${tx('Удалить')}: ${key === 'q' ? params[key] : tx(displayExecutionValue(params[key]))}`}>{key==='hasPhoto' ? tx('С фотографией') : key==='has3d' ? tx('С 3D-моделью') : key.startsWith('f_') ? `${tx(key==='f_manufacturer'?'Производитель':facets.find(facet=>`f_${facet.key}`===key)?.label||key.slice(2))}: ${readFacetSelection(params[key]).map(value => tx(displayExecutionValue(value))).join(' / ')}` : key === 'direction' ? direction?.title || params[key] : key === 'category' ? categories.find((entry) => entry.id === params[key])?.name || params[key] : key === 'equipmentType' ? equipmentModelName(params[key]) : displayExecutionValue(params[key])} <LocaleElement as="span" aria-hidden="true">×</LocaleElement></LocaleElement>)}<LocaleElement as="button" className="reset-all" onClick={resetFilters}>Сбросить все</LocaleElement></LocaleElement>}
+        {smartQuery && (search.corrected || search.ignored.length > 0) && <p className="catalog-search-note" role="status">
+          {search.corrected && <><LocaleElement>Показаны результаты по запросу</LocaleElement> «<strong>{search.corrected}</strong>». </>}
+          {search.ignored.length > 0 && <><LocaleElement>В каталоге не нашлось</LocaleElement>: {search.ignored.join(', ')}. <LocaleElement>Показаны похожие товары.</LocaleElement></>}
+        </p>}
+        {sections.length > 0 && <div className="catalog-search-sections"><span><LocaleElement>Подходящие разделы</LocaleElement>:</span> {sections.map(section => <Link key={section.id} href={catalogDirectionHref(section.id)}>{section.title}</Link>)}</div>}
         {apiMode && remote.status === 'loading' ? <LocaleElement as="div" className="catalog-empty" role="status"><LocaleElement as="h3">Загрузка из API…</LocaleElement><LocaleElement as="p">Ожидаем ответ существующего сервера каталога.</LocaleElement></LocaleElement> : apiMode && remote.status === 'error' ? <LocaleElement as="div" className="catalog-empty" role="alert"><LocaleElement as="span" className="empty-icon">!</LocaleElement><LocaleElement as="h3">Не удалось загрузить каталог</LocaleElement><LocaleElement as="p">Актуальный список оборудования недоступен. Попробуйте загрузить его снова.</LocaleElement><LocaleElement as="p" className="catalog-meta">{remote.error}</LocaleElement><LocaleElement as="div" className="inline-actions"><LocaleElement as="button" className="catalog-button" onClick={() => {setRemote({ items: [], status: 'loading', error: '' });setRetry(retry + 1);}}>Повторить</LocaleElement>{process.env.NEXT_PUBLIC_CATALOG_SOURCE !== 'api' && <Link className="catalog-button primary" href="/catalog">Открыть справочный каталог</Link>}</LocaleElement></LocaleElement> : visible.length === 0 ? <LocaleElement as="div" className="catalog-empty"><LocaleElement as="span" className="empty-icon" aria-hidden="true">⌕</LocaleElement><LocaleElement as="h3">По этим параметрам ничего не найдено</LocaleElement><LocaleElement as="p">Измените запрос или уберите часть фильтров.</LocaleElement><LocaleElement as="button" className="catalog-button" onClick={resetFilters}>Сбросить фильтры</LocaleElement></LocaleElement> : <>
           <LocaleElement as="p" className="catalog-scroll-hint">Прокрутите таблицу вбок, чтобы увидеть все параметры</LocaleElement><LocaleElement as="div" className="catalog-table-wrap" tabIndex={0} role="region" aria-label="Таблица оборудования, прокрутка по горизонтали"><LocaleElement as="table" className="catalog-table"><LocaleElement as="thead"><LocaleElement as="tr"><LocaleElement as="th" scope="col"><LocaleElement as="span" className="sr-only">Выбор для сравнения</LocaleElement></LocaleElement><LocaleElement as="th" scope="col">Оборудование / обозначение</LocaleElement><>{columns.map((column) => <LocaleElement as="th" scope="col" key={column.key}>{column.label}{column.unit && demoMode && <><br /><LocaleElement as="span">{column.unit}</LocaleElement></>}</LocaleElement>)}</>{apiMode && <LocaleElement as="th" scope="col">Цена</LocaleElement>}<LocaleElement as="th" scope="col"><LocaleElement as="span" className="sr-only">Действия</LocaleElement></LocaleElement></LocaleElement></LocaleElement><LocaleElement as="tbody">{visible.map((product) => {
             const summary = demoMode ? [] : getCatalogSpecSummary(product, products, params.category || '');
@@ -161,7 +173,6 @@ export default function Catalog() {
                     <div className="product-note">
                       {designation && designation !== title && <LocaleElement as="span" className="product-sku">{designation}</LocaleElement>}
                       <LocaleElement as="span" className="catalog-meta">{displayExecution(product)}</LocaleElement>
-                      {catalogSourceWarnings(product, products).length > 0 && <LocaleElement as="span" className="catalog-meta">Есть примечания и ограничения источника</LocaleElement>}
                       <LocaleElement as="span" className="product-kind">{product.source === 'demo' ? 'Синтетический пример' : `${recordKindLabel(product)} · ${displaySubtype(product) || 'Каталог'}`}</LocaleElement>
                     </div>
                   </div>

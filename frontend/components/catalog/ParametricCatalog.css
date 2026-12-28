@@ -53,3 +53,6 @@
   .parametric-catalog .catalog-technical-filters:not(.is-open) { display: none; }
   .parametric-catalog .filter-toggle { min-height: 44px; }
 }
+.parametric-catalog .catalog-search-note { margin: 0 0 12px; color: var(--ae-ink); font-size: 14px; line-height: 1.5; }
+.parametric-catalog .catalog-search-sections { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 16px; font-size: 14px; line-height: 1.5; }
+.parametric-catalog .catalog-search-sections a { color: var(--ae-red); text-decoration: underline; text-underline-offset: 3px; }
