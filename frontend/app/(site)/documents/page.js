@@ -1,7 +1,7 @@
 import E from '@/components/locale/LocaleElement';
 import Link from '@/components/locale/LocaleLink';
 import CorporateArrow from '@/components/public/CorporateArrow';
-import CorporatePhoto from '@/components/public/CorporatePhoto';
+import { ChapterNav, Hero, Story } from '@/components/public/story/Story';
 import { designerCatalogues, designerQuestionnaires, transformerQuestionnaireArchive } from '@/lib/public/designer-questionnaires';
 import { loadSiteSection } from '@/lib/api/siteEditorServer';
 import { getManufacturerPhoto } from '@/lib/public/photography';
@@ -31,29 +31,17 @@ export default async function Documents({ params }) {
   const archives = records === null
     ? [{ title: 'Скачать опросные листы 35–110 кВ', file_url: transformerQuestionnaireArchive }]
     : records.filter(item => item.group === 'Архив опросных листов');
-  return <div className={`site-container ${styles.page}`}>
-    <header className={styles.hero}>
-      <div className={styles.heroCopy}>
-        <E as="nav" className={styles.breadcrumbs} aria-label="Хлебные крошки">
-          <Link href="/">Alageum</Link><span aria-hidden="true">/</span><E aria-current="page">Проектировщикам</E>
-        </E>
-        <E as="h1">Проектировщикам</E>
-        <E as="p">Подберите оборудование, скачайте опросный лист или запросите документацию для проекта.</E>
+  return <>
+    <Story>
+      <Hero label="Проектировщикам" kicker={null} title="Проектировщикам" lead="Подберите оборудование, скачайте опросный лист или запросите документацию для проекта." photo={getManufacturerPhoto('asia-trafo')} variant="dark">
         <div className={styles.actions}>
-          <Link className="site-button site-button-primary" href="#documentation-request">Запросить документацию <CorporateArrow /></Link>
-          <Link className="site-button" href="#questionnaires">Опросные листы <CorporateArrow direction="down" /></Link>
+          <Link className="site-button site-button-primary" href="#documentation-request">Запросить документацию</Link>
+          <Link className="site-button" href="#questionnaires">Опросные листы</Link>
         </div>
-      </div>
-      <CorporatePhoto photo={getManufacturerPhoto('asia-trafo')} className={styles.heroPhoto} priority sizes="(max-width: 800px) 100vw, 42vw" />
-    </header>
-
-    <E as="nav" className={styles.sectionNav} aria-label="На этой странице">
-      <Link href="#technical-catalogs">Оборудование</Link>
-      <Link href="#questionnaires">Опросные листы</Link>
-      <Link href="#corporate-materials">Каталоги и список поставок</Link>
-      <Link href="#documentation-request">Заявка на документацию</Link>
-    </E>
-
+      </Hero>
+      <ChapterNav items={[['#technical-catalogs', 'Оборудование'], ['#questionnaires', 'Опросные листы'], ['#corporate-materials', 'Каталоги и список поставок'], ['#documentation-request', 'Заявка на документацию']]} />
+    </Story>
+    <div className={`site-container ${styles.page}`}>
     <DesignerWorkspace>
       <section id="questionnaires" className={styles.section} aria-labelledby="designer-questionnaires">
         <div className={styles.sectionHeading}>
@@ -93,5 +81,6 @@ export default async function Documents({ params }) {
         <E as="p" className={styles.note}>Габариты, схемы и комплектация зависят от исполнения. Для рабочей документации запросите чертежи по параметрам вашего проекта.</E>
       </section>
     </DesignerWorkspace>
-  </div>;
+    </div>
+  </>;
 }
