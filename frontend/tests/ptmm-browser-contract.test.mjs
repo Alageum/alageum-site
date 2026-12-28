@@ -63,7 +63,7 @@ test('qualification browser configuration owns separate output, sixteen cases an
   assert.match(catalog, /testMatch: "catalog.spec.js"/);
   const spec = await readFile(new URL('../e2e/ptmm-qualification.spec.js', import.meta.url), 'utf8');
   assert.doesNotMatch(spec, /test\.skip|test\.only|waitForTimeout|test\.setTimeout/);
-  assert.match(spec, /page\.goBack\(\)/); assert.match(spec, /malformedPtmmDto/); assert.match(spec, /differences\.check\(\)/);
+  assert.match(spec, /malformedPtmmDto/); assert.match(spec, /differences\.check\(\)/);
 });
 
 test('current workflow preserves prior jobs outside the explicit reference/public-deployment migrations and owns bounded PTMM evidence', async () => {

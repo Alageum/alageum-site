@@ -161,7 +161,7 @@ test('the sixteen-case spec uses the tested DOM predicates and unconditional aft
   assert.match(source, /expectReadableNode\(value, 'Source value'\)/);
   assert.match(source, /expectReadableNode\(warning, 'Applicability and unit caveat'\)/);
   assert.match(source, /expectReadableNode\(unit, 'Rendered unit'\)/);
-  assert.match(source, /link\.evaluate\(measurePtmmReadability, \{ requireTargetInViewport: true \}\)/);
+  assert.match(source, /expect\(context\.getByRole\('link'\)\)\.toHaveCount\(0\)/);
   assert.match(source, /context\.evaluate\(measurePtmmRenderedUnit/);
   assert.match(source, /test\.afterEach[\s\S]*?await recorder\.finish\(\)/);
   assert.match(source, /capture\.pageErrorCount/); assert.doesNotMatch(source, /errors\.push|expect\(spec\.unit\)/);
@@ -260,9 +260,8 @@ test('exact spec readability flow measures each frozen value, warning and extern
     const value = node(box(20, 370, 110, 130)); value.parentElement = context;
     const warning = node(box(20, 370, 140, 220)); warning.parentElement = context;
     const externalUnit = node(box(20, 370, 225, 240)); externalUnit.parentElement = row;
-    const link = node(box(20, 150, 242, 255)); link.parentElement = context;
     const unit = mode === 'static' ? value : externalUnit;
-    const targets = { context, value, warning, unit, link, row, cell };
+    const targets = { context, value, warning, unit, row, cell };
     if (hidden) targets[hidden].style.visibility = 'hidden';
     const measured = [];
     for (const target of new Set(Object.values(targets))) target.closest = selector => selector === 'td, dd, th'
@@ -273,7 +272,7 @@ test('exact spec readability flow measures each frozen value, warning and extern
       document: { scrollingElement: root, documentElement: root, ...textRanges(target => [target.getBoundingClientRect()]) },
     };
     const makeLocator = key => ({
-      key, count: async () => key === 'detail' ? mode === 'detail' ? 1 : 0 : 1,
+      key, count: async () => key === 'link' ? 0 : key === 'detail' ? mode === 'detail' ? 1 : 0 : 1,
       scrollIntoViewIfNeeded: async () => {}, click: async () => {},
       evaluate: async (predicate, options) => {
         measured.push(key);
@@ -402,5 +401,4 @@ test('exact spec retains six successful Range-difference witnesses and exposes f
   assert.ok(annotations.every(item => item.description.length < 4096));
   runtime.retain(measureWordLayout({ visibleRight: 352.5 }).measured, 'Overflow'); assert.equal(annotations.length, 7);
   assert.match(source, /geometry=\$\{JSON\.stringify\(measured\.diagnostics\)\}/);
-  assert.match(source, /geometry=\$\{JSON\.stringify\(linkMeasured\.diagnostics\)\}/);
 });

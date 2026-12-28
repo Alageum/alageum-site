@@ -61,7 +61,7 @@ function ModelViewer({ type, className, previewIconType, previewIconReason }) {
       <LocaleElement as="button" type="button" className={styles.reset} disabled={status !== 'ready'} onClick={() => viewerRef.current?.reset()}>Сброс</LocaleElement>
       <LocaleElement as="button" type="button" className={styles.close} onClick={() => {restoreFocusRef.current = true;setStatus('idle');}} aria-label="Закрыть 3D-модель">Закрыть</LocaleElement>
     </LocaleElement>}
-    <LocaleElement as="p" id={helpId} className={styles.help}>{active ? 'Вращайте мышью или пальцем. Масштаб: два пальца или + / −. С клавиатуры: стрелки, + / −, Home для сброса.' : 'Одна модель для всего типа оборудования. Доступна после открытия.'}</LocaleElement>
+    <LocaleElement as="p" id={helpId} className="sr-only">{active ? 'Вращайте мышью или пальцем. Масштаб: два пальца или + / −. С клавиатуры: стрелки, + / −, Home для сброса.' : 'Одна модель для всего типа оборудования. Доступна после открытия.'}</LocaleElement>
     <LocaleElement as="p" className={styles.disclosure}>{MODEL_DISCLOSURE}</LocaleElement>
   </LocaleElement>;
 }

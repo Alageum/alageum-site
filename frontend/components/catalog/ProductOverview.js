@@ -46,7 +46,7 @@ export function ProductOverview({ product, records, visual, classification, acti
   const description = !product.description && isCatalogFamily(product) ? '' : displayDescription(product, records);
   const generatedPrefix = `${name}${execution ? ` · ${execution}` : ''}. `;
   const intro = (description.startsWith(generatedPrefix) ? description.slice(generatedPrefix.length) : description).split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z])/u)
-    .filter(sentence => !/^(Каталожное обозначение|Полная комплектация)/.test(sentence)).join(' ');
+    .filter(sentence => !/^(Каталожное обозначение|Полная комплектация|Комплектация и код заказа|Запись печатного каталога|Ограничения и несогласованности источника)/.test(sentence)).join(' ');
   return <div className="product-overview product-overview-refined" data-product-presentation={kind}>
     <div className="product-visual-pane">
       {visual}

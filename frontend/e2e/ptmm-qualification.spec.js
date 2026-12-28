@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ptmmIds, ptmmPublicDtos, malformedPtmmDto, ptmmUnitCaveat, ptmmSourceHref, dimensionLabels } from './helpers/ptmm-qualification-fixtures.mjs';
+import { ptmmIds, ptmmPublicDtos, malformedPtmmDto, ptmmUnitCaveat, dimensionLabels } from './helpers/ptmm-qualification-fixtures.mjs';
 import { measurePtmmReadability, measurePtmmRenderedUnit } from './helpers/ptmm-qualification-dom.mjs';
 import { capturePtmmBrowserEvents } from './helpers/ptmm-browser-events.mjs';
 
@@ -51,11 +51,7 @@ async function expectReadable(context, mode) {
   const unit = await detail.count() ? detail.locator('xpath=..').locator(':scope > span.catalog-spec-text')
     : mode === 'static' ? value : context.locator('xpath=ancestor::tr[1]').locator(':scope > th');
   if (unit !== value) await expectReadableNode(unit, 'Rendered unit');
-  const link = context.getByRole('link', { name: 'Стр. 68', exact: true });
-  await link.scrollIntoViewIfNeeded();
-  const linkMeasured = await link.evaluate(measurePtmmReadability, { requireTargetInViewport: true });
-  expect(linkMeasured.violations, `The source link must be visible after ordinary scrolling; geometry=${JSON.stringify(linkMeasured.diagnostics)}`).toEqual([]);
-  await link.click({ trial: true });
+  await expect(context.getByRole('link')).toHaveCount(0);
 }
 async function expectQualified(page, dto, mode) {
   const contexts = contextFor(page, dto.public_key);
@@ -68,7 +64,6 @@ async function expectQualified(page, dto, mode) {
     await expect(context).toContainText(spec.value);
     await expect(context).toContainText(`Применимость этих размеров к ${dto.translations.ru.name} не подтверждена.`);
     await expect(context).toContainText(ptmmUnitCaveat);
-    await expect(context.getByRole('link', { name: 'Стр. 68', exact: true })).toHaveAttribute('href', ptmmSourceHref);
     expect(await context.evaluate(element => !element.closest('details'))).toBe(true);
     const rendered = await context.evaluate(measurePtmmRenderedUnit, { mode, label: spec.label, value: spec.value, family });
     expect(rendered.actual, `${rendered.kind}: stored unit must be rendered outside the caveat`).toBe(rendered.expected);
@@ -78,16 +73,6 @@ async function expectQualified(page, dto, mode) {
 }
 async function expectNoPageOverflow(page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
-}
-async function visitSourceAndReturn(page, id) {
-  await contextFor(page, id).first().getByRole('link', { name: 'Стр. 68', exact: true }).click();
-  await expect(page).toHaveURL(/\/catalog\/source\?page=68$/);
-  await expect(page.getByLabel('Страница исходного каталога')).toHaveValue('68');
-  const image = page.locator('img[src="/catalog-source/page-068.webp"]');
-  await expect(image).toBeVisible();
-  await expect.poll(() => image.evaluate(element => element.complete && element.naturalWidth > 0)).toBe(true);
-  await page.goBack();
-  await expect(contextFor(page, id)).toHaveCount(2);
 }
 async function installApiFixture(page, state) {
   await page.route('**/api/v1/catalog/products?*', route => route.fulfill({ json: { total: state.rows.length, items: state.rows } }));
@@ -103,7 +88,6 @@ for (const mode of ['static', 'api']) {
     await expectQualified(page, original, mode);
     await expect(page.locator('details.catalog-data-warning[open]')).toHaveCount(0);
     await expectNoPageOverflow(page);
-    await visitSourceAndReturn(page, id);
     await expectQualified(page, original, mode);
     if (mode === 'api') {
       // Three distinct owner edits, exercised across the three existing cases.
@@ -149,7 +133,6 @@ for (const mode of ['static', 'api']) {
       await page.reload();
       await expect(page.locator('[data-ptmm-dimension-context]')).toHaveCount(6);
     }
-    await visitSourceAndReturn(page, originals[0].public_key);
     await expectQualified(page, originals[0], mode);
   });
 }

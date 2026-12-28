@@ -16,13 +16,12 @@
 .controls button:hover,.retry:hover { color:var(--ae-red); background:var(--ae-blush); }
 .controls .reset,.controls .close,.retry { padding:8px 11px; font-size:12px; line-height:1.2; }
 .controls .close { background:transparent; }
-.help { margin:0; padding:8px 20px 12px; text-align:center; font-size:11px; line-height:1.55; color:var(--ae-muted); }
 .disclosure { margin:0; padding:13px 20px; color:var(--ae-muted); background:var(--ae-surface); border-top:0; font-size:11px; line-height:1.55; }
 .fallback { position:absolute; inset:auto 16px 0; padding:10px; text-align:center; color:var(--ae-muted); }
 .fallback p { margin:0 0 9px; font-size:11px; line-height:1.4; }
 .viewer[data-model-status="error"] .preview { padding-bottom:123px; }
 .viewer[data-model-status="error"] .preview>svg { width:105px; height:105px; }
-@media(max-width:640px) { .viewport { height:300px; } .topline { padding:14px 16px 0; } .help,.disclosure { padding-left:16px; padding-right:16px; } .controls { gap:4px; padding-left:8px; padding-right:8px; } .controls button { min-width:38px; } }
+@media(max-width:640px) { .viewport { height:300px; } .topline { padding:14px 16px 0; } .disclosure { padding-left:16px; padding-right:16px; } .controls { gap:4px; padding-left:8px; padding-right:8px; } .controls button { min-width:38px; } }
 
 /* This accepted icon has opaque occlusion layers. Its new type uses a solid
    preview surface so every fill matches exactly, including no-WebGL fallback. */
