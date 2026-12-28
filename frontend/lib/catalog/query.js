@@ -1,84 +1,24 @@
 import { facetValues } from './grouping.js';
+import { prepareSearch, searchScore } from './search.js';
 export { normalizeSelection } from './selection.js';
 
 export const PAGE_SIZE = 6;
 export const filterKeys = ['category', 'equipmentType', 'recordKind', 'power', 'voltage', 'cooling', 'installation', 'current', 'subtype', 'function'];
 export const normalizeQuery = (value) => String(value ?? '').normalize('NFKC').trim().toLocaleLowerCase('ru')
   .replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s*-\s*/g, '-').replace(/\s+/g, ' ');
-const searchAliases = { transformer:'трансформатор', transformers:'трансформатор', oil:'маслян', dry:'сух', substation:'подстанци', substations:'подстанци', switchgear:'распределитель', cabinet:'шкаф', cabinets:'шкаф', reactor:'реактор', reactors:'реактор', ktz:'ктз', utz:'утз', petz:'пэтз', aemz:'аэмз', kva:'ква', kv:'кв', kvar:'квар', kw:'квт', ka:'ка', v:'в', a:'а', тарату:'распределитель', құрғақ:'сух', майлы:'маслян', қосалқы:'подстанци', станция:'подстанци', станциялар:'подстанци', реакторлар:'реактор' };
-function searchWords(value) { return normalizeQuery(value).split(/\s+/).filter(Boolean).map(word => searchAliases[word] || word.replace(/^(\d+(?:[.,]\d+)?)(kva|kvar|kv|kw|ka|v|a)$/i, (_,number,unit) => number + searchAliases[unit.toLowerCase()])); }
-const compactQuery = (value) => normalizeQuery(value).replace(/[\s-]+/g, '');
-const electricalUnits = new Set(['квар', 'ква', 'квт', 'кв', 'ка', 'в', 'а']);
-const electricalUnitPattern = 'квар|ква|квт|кв|ка|в|а';
-const hasSearchValue = (value) => value !== null && value !== undefined && !/^[\s\-\u2010-\u2015\u2212]*$/.test(String(value));
-const escapePattern = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-function searchEvidence(product) {
-  const evidence = [];
-  const add = (value, unit = '') => {
-    if (!hasSearchValue(value)) return;
-    const normalizedUnit = normalizeQuery(unit);
-    if (electricalUnits.has(normalizedUnit)) {
-      evidence.push({ value: normalizeQuery(value), unit: normalizedUnit });
-    } else if (!normalizedUnit) {
-      // Mixed-unit prose is split at its explicit units; never assign the final unit to every number.
-      const pattern = new RegExp(`(\\d[\\d\\s.,;:/()→+−–-]*)\\s*(${electricalUnitPattern})(?![\\p{L}\\p{N}])`, 'gu');
-      for (const match of normalizeQuery(value).matchAll(pattern)) evidence.push({ value: match[1].trim(), unit: match[2] });
-    }
-  };
-  if (hasSearchValue(product.power)) add(product.power, 'кВА');
-  if (hasSearchValue(product.voltage)) add(product.voltage, product.voltageUnit ?? 'кВ');
-  for (const spec of [...(product.technicalSpecs || []), ...(product.configurations || []).flatMap((configuration) => configuration.specifications || [])]) add(spec.value, spec.unit);
-  for (const current of facetValues(product, 'current')) add(current);
-  return evidence;
-}
-
-function hasQuantity(evidence, value, unit) {
-  const number = new RegExp(`(^|[^\\d.,])${escapePattern(normalizeQuery(value))}(?![\\d.,])`, 'u');
-  return evidence.some((entry) => entry.unit === unit && number.test(entry.value));
-}
-
-function matchesSearch(product, words, translate) {
-  if (!words.length) return true;
-  // Full original designations keep their identity even when they include unit-like suffixes.
-  if (compactQuery(words.join(' ')) === compactQuery(product.sku)) return true;
-  const evidence = (product.source === 'official' || product.source === 'api') ? searchEvidence(product) : [];
-  const haystack = normalizeQuery([
-    product.id, product.name, product.designation, product.execution, product.sku, product.category, product.voltage, product.power,
-    product.cooling, product.installation, product.subtype, product.manufacturer,
-    product.familyName, product.series, product.sourceRow?.variant, product.description,
-    ...(translate ? [product.name, product.description, product.execution, product.familyName, product.subtype, product.cooling, product.installation].map(value => translate(value)) : []),
-    ...(product.configurations || []).map((configuration) => configuration.designation),
-    ...evidence.map((entry) => `${entry.value} ${entry.unit}`),
-  ].join(' '));
-  const compact = compactQuery(haystack);
-  return words.every((word, index) => {
-    if ((product.source === 'official' || product.source === 'api')) {
-      const attached = word.match(new RegExp(`^(\\d+(?:[.,]\\d+)?)(${electricalUnitPattern})$`, 'u'));
-      if (attached) return hasQuantity(evidence, attached[1], attached[2]);
-      if (electricalUnits.has(word)) {
-        const previous = words[index - 1];
-        if (previous && /^\d[\d.,/()→+-]*$/.test(previous)) return hasQuantity(evidence, previous, word);
-        return evidence.some((entry) => entry.unit === word);
-      }
-    }
-    return haystack.includes(word) || compact.includes(compactQuery(word));
-  });
-}
-
 export function filterProducts(products, params = {}, omit = '', translate) {
   if (products.some((product) => product.isCatalogGroup)) return filterCatalogGroups(products, params, omit, translate);
-  const words = searchWords(params.q);
-  return products.filter((product) => matchesSearch(product, words, translate) && filterKeys.every((key) => key === omit || !params[key]
+  const search = prepareSearch(products, params.q, translate);
+  return products.filter((product) => searchScore(product, search, translate) > 0 && filterKeys.every((key) => key === omit || !params[key]
     || String(product[key]) === String(params[key]) || ((product.source === 'official' || product.source === 'api') && facetValues(product, key).includes(String(params[key])))));
 }
 
 /** Every active condition must match the same original member; a series is emitted once. */
 export function filterCatalogGroups(groups, params = {}, omit = '', translate) {
-  const words = searchWords(params.q);
+  const search = prepareSearch(groups, params.q, translate);
   return groups.flatMap((group) => {
     const members = group.members || [group];
-    const matchingMembers = members.filter((member) => matchesSearch(member, words, translate) && filterKeys.every((key) => {
+    const matchingMembers = members.filter((member) => searchScore(member, search, translate) > 0 && filterKeys.every((key) => {
       if (key === omit || !params[key]) return true;
       const value = String(params[key]);
       // The exact raw field keeps old bookmarked URLs (e.g. voltage=380/220) working.

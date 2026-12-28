@@ -7,6 +7,7 @@ import { useRouter } from '@/components/locale/navigation';
 import { useTranslate } from '@/components/locale/LocaleProvider';
 import { categories, officialProducts } from '@/lib/catalog/data';
 import { filterProducts } from '@/lib/catalog/query';
+import { prepareSearch, rankProducts } from '@/lib/catalog/search';
 import { displayProductName } from '@/lib/catalog/presentation';
 import { getProductPhotograph } from '@/lib/catalog/photography';
 import ProductIcon from './ProductIcon';
@@ -17,7 +18,7 @@ const featured = ['transformers','substations','switchgear','cabinets'].map(cate
 export default function CatalogHome() {
   const [query,setQuery]=useState(''); const [focused,setFocused]=useState(false); const [added,setAdded]=useState('');
   const router=useRouter(); const tx=useTranslate(); const selection=useSelection();
-  const matches=useMemo(()=>query.trim()?filterProducts(officialProducts,{q:query},'',tx).slice(0,5):[],[query,tx]);
+  const matches=useMemo(()=>query.trim()?rankProducts(filterProducts(officialProducts,{q:query},'',tx),prepareSearch(officialProducts,query,tx),tx).slice(0,5):[],[query,tx]);
   function search(event){event.preventDefault();router.push(`/catalog${query.trim()?`?q=${encodeURIComponent(query.trim())}`:''}`);}
   return <E as="div" className="parts-home"><div className="parts-container">
     <E as="section" className="parts-search-zone" aria-label="Поиск оборудования"><div><E as="span" className="parts-kicker">ALAGEUM / КАТАЛОГ ОБОРУДОВАНИЯ</E><E as="h1">Каталог продукции</E></div>
