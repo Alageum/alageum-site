@@ -66,14 +66,14 @@ test('live photo mapping requires exact importer UUID and unchanged source media
   assert.equal(getProductPhotograph({...api,technicalSpecs:[]}),null);
 });
 
-test('every catalog photo is explicitly illustrative and preserves existing technical images', () => {
+test('every catalog photo is explicitly illustrative; product pages show the photo or the type icon', () => {
   for (const photo of Object.values(productPhotographyManifest.photos)) {
     assert.ok(['manufacturer-context','equipment-type','series-example'].includes(photo.representation));
     assert.ok(photo.shortCaption && photo.disclaimer);
   }
   const wrapper = readFileSync(new URL('../components/catalog/ProductPhotoVisual.js',import.meta.url),'utf8');
-  assert.match(wrapper, /<ProductPhotograph\s+product=\{product\}\s*\/>/);
-  assert.match(wrapper, /<FamilyProductVisual\s+product=\{product\}\s+records=\{records\}\s*\/>/);
+  assert.match(wrapper, /getProductPhotograph\(product\) \? <ProductPhotograph product=\{product\} caption=\{false\}\/>/);
+  assert.match(wrapper, /: <div className="product-visual"><ProductIcon product=\{product\}/);
   const visual = readFileSync(new URL('../components/catalog/ProductVisual.js',import.meta.url),'utf8');
   assert.ok(visual.includes('<EquipmentModel'));
   assert.ok(visual.includes('<CatalogSourceContext'));

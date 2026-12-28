@@ -145,7 +145,6 @@ async function component(name) {
     .replace("import EquipmentModel from './EquipmentModel';", 'const EquipmentModel = ({type, previewIconType}) => <div data-real-viewer-type={type} data-preview-type={previewIconType}/>;')
     .replace("import sourceContextAssetProof from '@/lib/catalog/source-context/sourceContextBuildProof';", `const sourceContextAssetProof = ${JSON.stringify(JSON.parse(JSON.stringify(proof)))};`)
     .replace("import styles from './CatalogSourceContext.module.css';", 'const styles = new Proxy({}, { get: (_, name) => name });');
-  if (name === 'FamilyProductVisual') source = source.replace("import { useState } from 'react';", "export const state = { selected: '' }; const useState = () => [state.selected, value => { state.selected = value; }];");
   for (const [relative, child] of [["'./ProductVisual'", 'ProductVisual'], ["'./source-context/CatalogSourceContext'", 'source-context/CatalogSourceContext']]) {
     if (source.includes(relative)) source = source.replace(relative, JSON.stringify(await component(child)));
   }
@@ -182,23 +181,5 @@ test('actual ProductVisual passes all24 original static/API products to persiste
       if (figure.exemplarId) assert.ok(html.includes(`/catalog/${figure.exemplarId}${value.source === 'api' ? '?source=api' : ''}`));
     }
     assert.doesNotMatch(await render({ ...value, name: 'changed source record' }), /data-source-context-for=/);
-  }
-});
-
-test('actual family switching renders exactly the selected eligible record, preserves API links and resets without authority leakage', async () => {
-  const { default: Family, state } = await import(await component('FamilyProductVisual'));
-  for (const mode of ['static', 'api']) for (const familyId of ['cat-shnn', 'cat-ptm-tded']) {
-    const records = mode === 'api' ? officialProducts.map(api) : officialProducts, family = records.find(row => row.id === familyId);
-    const draw = () => renderToStaticMarkup(createElement(Family, { product: family, records }));
-    const eligible = Object.keys(sourceContextManifest.records).filter(id => id.startsWith(`${familyId}-`));
-    for (const id of ['', eligible[0], eligible.at(-1), eligible[0], familyId === 'cat-ptm-tded' ? 'cat-ptm-tded-v002' : '', '']) {
-      state.selected = id; const html = draw();
-      assert.equal((html.match(/data-source-context-for=/g) || []).length, eligible.includes(id) ? 1 : 0);
-      if (eligible.includes(id)) { assert.ok(html.includes(`data-source-context-for="${id}"`)); assert.ok(html.includes(`data-selected-member="${id}"`)); }
-      if (id || familyId !== 'cat-shnn') assert.doesNotMatch(html, /data-real-viewer-type=/);
-    }
-    for (const id of familyId === 'cat-ptm-tded' ? ['cat-ptm-tded-v012', 'cat-ptm-tded-v013'] : []) {
-      state.selected = id; const html = draw(); assert.ok(html.includes(bindings.records[id].reason)); assert.doesNotMatch(html, /data-source-context-for=/);
-    }
   }
 });

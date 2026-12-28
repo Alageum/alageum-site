@@ -194,30 +194,7 @@ test('release amendment rejects pending status, absent hashes, source/shape expa
 });
 
 
-test('family-selected large previews retain the visible X4K3 discrepancy and reset without a default binding', async () => {
-  await renderVisual(rows[0]);
-  const file = new URL('../components/catalog/FamilyProductVisual.js', import.meta.url);
-  const source = fs.readFileSync(file, 'utf8')
-    .replace("import { useState } from 'react';", "export const state = { selected: '' }; const useState = () => [state.selected, value => { state.selected = value; }];")
-    .replace("import Image from 'next/image';", 'const Image = props => <img {...props}/>;')
-    .replace("import Link from 'next/link';", 'const Link = props => <a {...props}/>;')
-    .replace("import ProductIcon from './ProductIcon';", 'const ProductIcon = () => <span/>;')
-    .replace("'./ProductVisual'", JSON.stringify(productVisualUrl))
-    .replace(/(['"])@\/([^'"]+)\1/g, (_, quote, relative) => JSON.stringify(new URL(`../${relative}.js`, import.meta.url).href));
-  const { transform, loadBindings } = require('next/dist/build/swc'); await loadBindings();
-  const compiled = await transform(stubRenderBoundaries(source), { filename: file.pathname, jsc: { parser: { syntax: 'ecmascript', jsx: true }, transform: { react: { runtime: 'automatic' } } }, module: { type: 'es6' } });
-  const code = compiled.code.replaceAll('"react/jsx-runtime"', JSON.stringify(pathToFileURL(require.resolve('react/jsx-runtime')).href));
-  const { default: Family, state } = await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
-  for (const row of rows) {
-    const family = officialProducts.find(record => record.id === row.familyId), entry = manifest.records[row.id];
-    state.selected = row.id;
-    const selected = renderToStaticMarkup(createElement(Family, { product: family, records: officialProducts }));
-    assert.ok(selected.includes(`data-selected-member="${row.id}"`));
-    assert.ok(selected.includes(`<p>${entry.reason}</p>`));
-    assert.ok(selected.includes(`data-real-viewer-type="${entry.type}"`));
-    state.selected = '';
-    assert.doesNotMatch(renderToStaticMarkup(createElement(Family, { product: family, records: officialProducts })), /data-real-viewer-type=|data-selected-member=/);
-  }
+test('comparison uses icons only and the X4K3 icon keeps its visible discrepancy', async () => {
   const comparison = fs.readFileSync(new URL('../components/catalog/Comparison.js', import.meta.url), 'utf8');
   assert.match(comparison, /<ProductIcon product=\{product\} size=\{52\}/);
   assert.doesNotMatch(comparison, /EquipmentModel|ProductVisual/);
