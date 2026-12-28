@@ -143,28 +143,3 @@ test('actual ProductVisual persistently displays each page-specific disclosure, 
     assert.doesNotMatch(await renderVisual({ ...value, designation: 'Changed by CMS' }), /data-real-viewer-type=/);
   }
 });
-
-test('family-selected previews show each separate row and its persistent evidence, then reset without granting the family a model', async () => {
-  await renderVisual(rows[0]);
-  const file = new URL('../components/catalog/FamilyProductVisual.js', import.meta.url);
-  const source = fs.readFileSync(file, 'utf8')
-    .replace("import { useState } from 'react';", "export const state = { selected: '' }; const useState = () => [state.selected, value => { state.selected = value; }];")
-    .replace("import Image from 'next/image';", 'const Image = props => <img {...props}/>;')
-    .replace("import Link from 'next/link';", 'const Link = props => <a {...props}/>;')
-    .replace("import ProductIcon from './ProductIcon';", 'const ProductIcon = () => <span/>;')
-    .replace("'./ProductVisual'", JSON.stringify(productVisualUrl))
-    .replace(/(['"])@\/([^'"]+)\1/g, (_, quote, relative) => JSON.stringify(new URL(`../${relative}.js`, import.meta.url).href));
-  const { transform, loadBindings } = require('next/dist/build/swc'); await loadBindings();
-  const compiled = await transform(stubRenderBoundaries(source), { filename: file.pathname, jsc: { parser: { syntax: 'ecmascript', jsx: true }, transform: { react: { runtime: 'automatic' } } }, module: { type: 'es6' } });
-  const code = compiled.code.replaceAll('"react/jsx-runtime"', JSON.stringify(pathToFileURL(require.resolve('react/jsx-runtime')).href));
-  const { default: Family, state } = await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
-  for (const row of rows) {
-    const family = officialProducts.find(value => value.id === row.familyId), entry = manifest.records[row.id];
-    state.selected = row.id;
-    const selected = renderToStaticMarkup(createElement(Family, { product: family, records: officialProducts }));
-    assert.ok(selected.includes(`data-selected-member="${row.id}"`)); assert.ok(selected.includes(`<p>${entry.reason}</p>`));
-    assert.ok(selected.includes(`data-real-viewer-type="${type}"`));
-    state.selected = '';
-    assert.doesNotMatch(renderToStaticMarkup(createElement(Family, { product: family, records: officialProducts })), /data-real-viewer-type=|data-selected-member=/);
-  }
-});

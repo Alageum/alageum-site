@@ -143,12 +143,15 @@ test('API read aliases require the original canonical UUID and never fall back o
   }
 });
 
-test('the product route preserves alias context and fresh comparison links use resolved product IDs', async () => {
+test('the product route preserves alias context and selection and comparison use resolved product IDs', async () => {
   const route = await readFile(new URL('../app/(site)/catalog/[slug]/page.js', import.meta.url), 'utf8');
   assert.match(route, /ProductDetails id=\{slug\}/);
   assert.doesNotMatch(route, /id=\{resolveCatalogReadId/);
   const details = await readFile(new URL('../components/catalog/ProductDetails.js', import.meta.url), 'utf8');
-  assert.match(details, /productCatalogHref\(from, source, product\.id\)/);
+  assert.match(details, /const product = productById\(id\);/);
+  assert.match(details, /selection\.add\(product\.id\)/);
+  const live = await readFile(new URL('../components/catalog/LiveCatalog.js', import.meta.url), 'utf8');
+  assert.match(live, /productCatalogHref\(from, 'api', product\.id\)/);
 });
 
 test('legacy family selectors retain all original reciprocal variants including the distinct PTM and TDE cabinets', () => {
