@@ -32,7 +32,6 @@
 .product-overview-refined[data-product-presentation="family"] .product-summary { background: var(--ae-panel); }
 .product-page .product-overview-refined[data-product-presentation="configuration"] .product-key-facts { grid-template-columns: minmax(0, 1fr); }
 .product-overview-refined[data-product-presentation="brief"] .product-summary { background: var(--ae-panel); }
-@media (min-width: 761px) { .product-page .product-overview-refined[data-product-presentation="brief"] { grid-template-columns: minmax(0, 1.38fr) minmax(0, .62fr); } }
 .product-series-specifications { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 12px; }
 .product-overview-refined[data-product-presentation="variant"] [data-equipment-model] > div:has(> canvas) { height: clamp(190px, 19vw, 270px); }
 .product-module-list { margin: 0; padding-inline-start: 1.25rem; }
@@ -74,3 +73,7 @@
 .product-page .family-back-link a { font-size: 14px; }
 .product-page .related-product strong { font-size: 14px; }
 .product-page .related-value { font-size: 13px; }
+.product-page .catalog-configuration summary > span.configuration-designation,
+.product-page .catalog-configuration summary > span.configuration-qualifier,
+.product-page .catalog-configuration dl :is(dt, dd, span) { font-size: 14px; line-height: 1.5; }
+.product-page .catalog-configuration .configuration-meta { font-size: 13px; }

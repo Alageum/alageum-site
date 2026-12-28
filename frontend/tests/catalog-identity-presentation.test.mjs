@@ -217,8 +217,7 @@ test('manual API configuration preserves exact designation and multiline value i
   assert.match(html, /<span class="configuration-designation">CMS fixture configuration<\/span>/);
   assert.equal(html.match(/<dd class="catalog-spec-text">([\s\S]*?)<\/dd>/)?.[1], literal);
   assert.match(html, /<span>мм<\/span>/);
-  assert.match(html, /href="\/catalog\/source\?source=transformers-2026&amp;page=32"/);
-  assert.doesNotMatch(html.match(/<summary[\s\S]*?<\/summary>/)?.[0], /стр\./);
+  assert.doesNotMatch(html, /стр\.|page=/);
   for (const page of [undefined, null, 0, -1, 1.5, '32', 188]) {
     const invalid = { ...product, configurations: [{ designation: 'CMS fixture configuration', page, specifications: [{ label: 'Literal', value: literal, unit: 'мм', page }] }] };
     const rendered = await render('CatalogConfigurations', invalid);

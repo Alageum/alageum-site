@@ -100,7 +100,7 @@ test('only the six reviewed PTM/TDE source values across 843 static and normaliz
   }
 });
 
-test('all three actual static and API cards show both warnings with page 68 links outside collapsed notes', async () => {
+test('all three actual static and API cards show both warnings outside collapsed notes, without source links', async () => {
   for (const [name, products] of [['StaticProductDetails', data.officialProducts], ['LiveProductDetails', liveProducts]]) {
     for (const id of affectedIds) {
       const product = products.find(row => row.id === id);
@@ -110,7 +110,7 @@ test('all three actual static and API cards show both warnings with page 68 link
         const block = html.split('<div>').find(part => part.includes(`<dt class="catalog-spec-text">${row.label}</dt>`));
         assert.ok(block?.includes(row.value), `${name}: ${row.label}`);
         assert.ok(block.includes(`Применимость этих размеров к ${product.name} не подтверждена.`));
-        assert.match(block, /href="\/catalog\/source\?page=68"/);
+        assert.doesNotMatch(block, /catalog\/source/);
         assert.match(block, /мм/);
         assert.ok(block.includes(unitCaveat));
       }
@@ -126,7 +126,7 @@ test('actual comparisons qualify each affected cell, and equal PTM/PTMM numbers 
     assert.equal((html.match(/data-ptmm-dimension-context=/g) || []).length, 6);
     assert.equal(html.split(unitCaveat).length - 1, 6);
     for (const id of affectedIds) assert.equal((html.match(new RegExp(`data-ptmm-dimension-context="${id}"`, 'g')) || []).length, 2);
-    assert.equal((html.match(/href="\/catalog\/source\?page=68"/g) || []).length, 6);
+    assert.doesNotMatch(html, /catalog\/source/);
     assert.match(html, /ПТМ в таблице источника: 950×600×410/);
     assert.match(html, /ТДЕ в таблице источника: 650×700×330/);
   }
